@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Neon Dodge">
 <link id="pwa-manifest" rel="manifest">
 <link id="apple-icon" rel="apple-touch-icon">
-<title>NEON DODGE // OVERDRIVE v1.8.0</title>
+<title>NEON DODGE // OVERDRIVE v1.8.1</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -112,47 +112,70 @@
     border-color: #555;
   }
 
-  /* Tracker Parola CASALOTTI (9 slot nell'HUD) */
+  /* Tracker Parola CASALOTTI (9 slot centrati in basso, non copre le barre dall'alto) */
   .casalotti-wrap {
-    margin-top: 8px;
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
     pointer-events: none;
+    z-index: 11;
   }
   .casalotti-bar {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    background: rgba(10, 12, 26, 0.82);
-    border: 1px solid rgba(0, 243, 255, 0.35);
-    backdrop-filter: blur(6px);
+    background: rgba(10, 12, 26, 0.72);
+    border: 1px solid rgba(0, 243, 255, 0.32);
+    backdrop-filter: blur(5px);
     padding: 5px 9px;
     border-radius: 11px;
-    box-shadow: 0 0 14px rgba(0, 243, 255, 0.15);
+    box-shadow: 0 0 14px rgba(0, 243, 255, 0.14);
     transition: border-color 0.25s, box-shadow 0.25s;
   }
   .casalotti-bar.bonus-active {
     border-color: var(--gold);
-    box-shadow: 0 0 24px rgba(255, 215, 0, 0.65);
+    background: rgba(24, 18, 6, 0.85);
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.7);
     animation: bonusPulseBar 0.45s infinite alternate;
   }
   @keyframes bonusPulseBar {
     from { transform: scale(1); }
     to { transform: scale(1.05); }
   }
+  .casalotti-timer-tag {
+    display: none;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--gold);
+    background: rgba(10, 12, 26, 0.85);
+    border: 1px solid rgba(255, 215, 0, 0.5);
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6);
+  }
+  .casalotti-timer-tag.visible {
+    display: inline-block;
+  }
   .c-slot {
-    width: 22px;
-    height: 24px;
+    width: 21px;
+    height: 23px;
     border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 900;
     letter-spacing: 0.5px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    color: rgba(255, 255, 255, 0.28);
+    color: rgba(255, 255, 255, 0.3);
     transition: all 0.22s ease;
   }
   .c-slot.collected {
@@ -179,7 +202,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    width: 220px;
+    width: 210px;
   }
   .bar-row {
     background: rgba(10, 12, 26, 0.82);
@@ -614,43 +637,51 @@
       font-size: 19px;
       border-radius: 11px;
     }
+    .casalotti-wrap {
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
     .casalotti-bar {
-      gap: 3px;
-      padding: 4px 7px;
+      gap: 2px;
+      padding: 3px 5px;
     }
     .c-slot {
-      width: 24px;
-      height: 26px;
-      font-size: 13px;
+      width: 16px;
+      height: 19px;
+      font-size: 9.5px;
+      border-radius: 4px;
     }
     .hud-bottom {
-      left: 12px;
-      right: 12px;
+      left: 8px;
+      right: 8px;
       bottom: 14px;
     }
     .bars-wrap {
-      width: 215px;
-      gap: 7px;
+      width: 112px;
+      gap: 5px;
     }
     .bar-row {
-      padding: 7px 10px;
+      padding: 5px 7px;
     }
     .bar-head {
-      font-size: 11px;
+      font-size: 8.5px;
+      letter-spacing: 0.4px;
     }
     .bar-track {
-      height: 8px;
+      height: 6px;
     }
     .ver-hud {
-      font-size: 10.5px;
+      font-size: 8.5px;
+      letter-spacing: 0.3px;
     }
     #mobile-dash-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 78px;
-      height: 78px;
-      font-size: 15px;
+      width: 68px;
+      height: 68px;
+      font-size: 13px;
     }
     .card {
       padding: 20px 16px;
@@ -714,8 +745,9 @@
     </div>
   </div>
 
-  <!-- Tracker 9 Lettere CASALOTTI -->
+  <!-- Tracker 9 Lettere CASALOTTI centrato in basso sopra il footer -->
   <div class="casalotti-wrap">
+    <div class="casalotti-timer-tag" id="casalotti-timer-tag">BONUS CASALOTTI: 12.0s</div>
     <div class="casalotti-bar" id="casalotti-bar">
       <span class="c-slot" data-idx="0">C</span>
       <span class="c-slot" data-idx="1">A</span>
@@ -732,14 +764,14 @@
   <div class="hud-bottom">
     <div class="bars-wrap">
       <div class="bar-row">
-        <div class="bar-head"><span>Dash (Spazio/Click)</span><span id="dash-txt">PRONTO</span></div>
+        <div class="bar-head"><span>Dash</span><span id="dash-txt">PRONTO</span></div>
         <div class="bar-track"><div class="bar-fill" id="dash-bar"></div></div>
       </div>
       <div class="bar-row">
-        <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
+        <div class="bar-head"><span>Overdrive</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">NEON DODGE v1.8.0 &bull; &copy; 2026 AlbiCash</div>
+      <div class="ver-hud">v1.8.1 &bull; &copy; 2026 AlbiCash</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -749,10 +781,10 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v1.8.0</span>
+      Overdrive Edition <span class="ver-pill">v1.8.1</span>
     </div>
     <h1>NEON DODGE</h1>
-    <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola <strong>CASALOTTI</strong> per scatenare la scarica d'urto e sopravvivi oltre il Livello 25.</p>
+    <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola <strong>CASALOTTI</strong> per scatenare 12 secondi di scarica d'urto e sopravvivi oltre il Livello 25.</p>
 
     <div class="stats-row">
       <div class="stat-pill"><span>Record</span><strong id="menu-best">0</strong></div>
@@ -778,7 +810,7 @@
         </button>
         <a href="index.html" class="link-btn">&#127760; Sito &amp; Tutorial</a>
       </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.0</div>
+      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.1</div>
     </div>
   </div>
 </div>
@@ -828,7 +860,7 @@
         <strong>1. Proprietà Intellettuale:</strong> NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash) è un software originale protetto da copyright. È vietata la redistribuzione commerciale non autorizzata.
       </div>
       <div class="rules-item">
-        <strong>2. Bonus Arcade CASALOTTI:</strong> Raccogli in ordine sparso tutte e 9 le lettere di <code>CASALOTTI</code> (incluse le doppie A e T) prima che svaniscano per attivare la scarica d'urto, +15 Nuclei, Scudo e la variante musicale dedicata!
+        <strong>2. Bonus Arcade CASALOTTI:</strong> Raccogli in ordine sparso tutte e 9 le lettere di <code>CASALOTTI</code> (incluse le doppie A e T) prima che svaniscano per attivare 12 secondi di scarica d'urto, +15 Nuclei, Scudo e la variante musicale dedicata! Nei livelli avanzati le lettere durano meno e possono uscire lettere già prese.
       </div>
       <div class="rules-item">
         <strong>3. Fair Play &amp; Partite:</strong> I punteggi, i livelli raggiunti e i Nuclei raccolti vengono salvati localmente nel tuo browser tramite <code>localStorage</code>.
@@ -850,7 +882,7 @@
     </div>
     <div class="progress-wrap">
       <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
-        <span>Stato Build: v1.8.0 (CASALOTTI Arcade Edition)</span>
+        <span>Stato Build: v1.8.1 (CASALOTTI Centrato &amp; 12s Bonus)</span>
         <span style="color:var(--green);" id="prog-pct">96%</span>
       </div>
       <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
@@ -860,7 +892,8 @@
     <div id="checklist-container" style="margin-bottom:14px;"></div>
 
     <div style="font-size:12px;font-weight:700;color:var(--pink);margin-bottom:6px;text-transform:uppercase;">Cronologia Versioni</div>
-    <div class="release-note"><strong>v1.8.0:</strong> Aggiunto sistema bonus arcade CASALOTTI (9 lettere a ordine sparso con durata 5-8s, scarica d'urto pulisci-schermo, combo punti/nuclei/scudo e variante musicale dedicata per tutta la durata del bonus).</div>
+    <div class="release-note"><strong>v1.8.1:</strong> Tracker CASALOTTI spostato centrato in basso per liberare la visuale superiore, bonus e variante musicale estesi a 12 secondi con conto alla rovescia e difficoltà progressiva delle lettere nei livelli alti.</div>
+    <div class="release-note"><strong>v1.8.0:</strong> Aggiunto sistema bonus arcade CASALOTTI (9 lettere a ordine sparso, scarica d'urto pulisci-schermo, combo punti/nuclei/scudo e variante musicale dedicata).</div>
     <div class="release-note"><strong>v1.7.4:</strong> Copyright &copy; 2026 AlbiCash, scala responsiva mobile (uiScale) potenziata per navicella, nuclei, ostacoli, testi e HUD touch.</div>
     <div class="release-note"><strong>v1.7.2:</strong> Accettazione obbligatoria e salvata delle regole, fix avvio e compatibilità PWA/Mobile.</div>
     <div class="release-note"><strong>v1.6.0:</strong> Livelli da 15s fino a LV. 25+, barriere oscillanti, laser incrociati, droni d'élite ed economia Hangar ribilanciata.</div>
@@ -1390,12 +1423,18 @@
   /* ================= GESTIONE PAROLA CASALOTTI ================= */
   const cSlotEls = document.querySelectorAll('#casalotti-bar .c-slot');
   const casalottiBarEl = document.getElementById('casalotti-bar');
+  const casalottiTimerTagEl = document.getElementById('casalotti-timer-tag');
 
   function updateCasalottiHUD() {
     cSlotEls.forEach((el, idx) => {
       el.classList.toggle('collected', Boolean(game.casalottiSlots[idx]));
     });
-    casalottiBarEl.classList.toggle('bonus-active', game.casalottiBonusTimer > 0);
+    const isBonus = game.casalottiBonusTimer > 0;
+    casalottiBarEl.classList.toggle('bonus-active', isBonus);
+    casalottiTimerTagEl.classList.toggle('visible', isBonus);
+    if (isBonus) {
+      casalottiTimerTagEl.textContent = 'BONUS CASALOTTI: ' + game.casalottiBonusTimer.toFixed(1) + 's';
+    }
   }
 
   function getMissingCasalottiLetters() {
@@ -1406,19 +1445,45 @@
     return missing;
   }
 
+  function getCompletedCasalottiLetters() {
+    const completed = [];
+    for (let i = 0; i < CASALOTTI_WORD.length; i++) {
+      if (game.casalottiSlots[i]) completed.push(CASALOTTI_WORD[i]);
+    }
+    return completed;
+  }
+
   function spawnCasalottiLetter() {
     if (game.letters.length >= 2) return;
     const missing = getMissingCasalottiLetters();
-    // Se mancano lettere le privilegia (90%), altrimenti sceglie una lettera casuale della parola
-    const pool = (missing.length > 0 && Math.random() < 0.9) ? missing : CASALOTTI_WORD;
-    const char = pool[Math.floor(Math.random() * pool.length)];
+    const completed = getCompletedCasalottiLetters();
+
+    // Difficoltà crescente con il livello: dal LV.4 aumenta la chance di generare lettere già completate (15% -> 45%)
+    let duplicateChance = 0;
+    if (game.level >= 4 && completed.length > 0 && missing.length > 0) {
+      duplicateChance = Math.min(0.45, 0.15 + (game.level - 4) * 0.02);
+    }
+
+    let char;
+    if (missing.length === 0) {
+      char = CASALOTTI_WORD[Math.floor(Math.random() * CASALOTTI_WORD.length)];
+    } else if (Math.random() < duplicateChance) {
+      char = completed[Math.floor(Math.random() * completed.length)];
+    } else {
+      char = missing[Math.floor(Math.random() * missing.length)];
+    }
 
     const marginX = 48 * uiScale;
-    const minY = 105;
-    const maxY = Math.max(minY + 80, H - 110);
+    const minY = 95;
+    const maxY = Math.max(minY + 80, H - 125);
     const lx = marginX + Math.random() * Math.max(40, W - marginX * 2);
     const ly = minY + Math.random() * (maxY - minY);
-    const maxLife = 5.0 + Math.random() * 3.0; // Durata variabile tra 5.0s e 8.0s
+
+    // Permanenza nell'arena più breve man mano che sale il livello (da 6.0-8.5s al LV.1 fino a 3.5-5.0s ai livelli alti)
+    const lvRatio = Math.min(1, (game.level - 1) / 20);
+    const minDur = 6.0 - lvRatio * 2.5;
+    const spanDur = 2.5 - lvRatio * 1.0;
+    const maxLife = minDur + Math.random() * spanDur;
 
     game.letters.push({
       char,
@@ -1434,8 +1499,8 @@
 
   function triggerCasalottiCompletion() {
     const ship = getCurrentShip();
-    game.casalottiBonusTimer = 6.5;
-    player.invulnTimer = Math.max(player.invulnTimer, 2.2);
+    game.casalottiBonusTimer = 12.0;
+    player.invulnTimer = Math.max(player.invulnTimer, 2.5);
 
     // 1. Combo Mista: Punti + Nuclei + Ripristino Scudo
     const bonusPts = Math.round(2500 * game.level * ship.scoreMult);
@@ -1447,8 +1512,8 @@
     game.shake = 18;
     const maxR = Math.hypot(W, H);
     game.shockwaves.push(
-      { x: player.x, y: player.y, r: 10, maxR, color: '#ffd700', width: 7 * uiScale, life: 0.75, maxLife: 0.75 },
-      { x: player.x, y: player.y, r: 2, maxR: maxR * 0.85, color: '#00f3ff', width: 4 * uiScale, life: 0.65, maxLife: 0.65 }
+      { x: player.x, y: player.y, r: 10, maxR, color: '#ffd700', width: 7 * uiScale, life: 0.85, maxLife: 0.85 },
+      { x: player.x, y: player.y, r: 2, maxR: maxR * 0.85, color: '#00f3ff', width: 4 * uiScale, life: 0.72, maxLife: 0.72 }
     );
 
     game.bars.forEach(b => spawnBurst(b.x + b.w * 0.5, b.y + b.h * 0.5, '#ffd700', 10));
@@ -1458,11 +1523,11 @@
     game.drones = [];
     spawnBurst(player.x, player.y, '#ffd700', 36);
 
-    // 3. Stacco & Variante musicale
+    // 3. Stacco & Variante musicale di 12s
     audio.sfxCasalottiFanfare();
 
     // Testi celebrativi
-    addFloatText(W * 0.5, H * 0.34, 'CASALOTTI OVERDRIVE!', '#ffd700');
+    addFloatText(W * 0.5, H * 0.34, 'CASALOTTI OVERDRIVE (12s)!', '#ffd700');
     addFloatText(player.x, player.y - 36 * uiScale, '+' + bonusPts.toLocaleString('it-IT') + ' PT • +15 NUCLEI • SCUDO!', '#00f3ff');
 
     // Reset parola per consentire nuovi cicli in run lunghe
@@ -1635,10 +1700,10 @@
       }
     }
 
-    // Limiti arena
+    // Limiti arena (la parte superiore ora è libera, in basso lasciamo margine per l'HUD)
     const pad = 20 * uiScale;
     player.x = Math.max(pad, Math.min(W - pad, player.x));
-    player.y = Math.max(pad + 82, Math.min(H - pad, player.y));
+    player.y = Math.max(pad + 56, Math.min(H - pad - 44, player.y));
 
     player.trail.push({ x: player.x, y: player.y, life: 0.22 });
     for (let i = player.trail.length - 1; i >= 0; i--) {
@@ -1744,11 +1809,11 @@
         r: 13.5 * uiScale
       });
     }
-
-    // 6. Lettere CASALOTTI (ogni ~4.2s)
+    // 6. Lettere CASALOTTI (intervallo leggermente più lungo ai livelli alti)
     game.spawnTimers.letter -= dt;
     if (game.spawnTimers.letter <= 0) {
-      game.spawnTimers.letter = 3.8 + Math.random() * 1.4;
+      const lvDelay = Math.min(2.2, (game.level - 1) * 0.11);
+      game.spawnTimers.letter = 3.6 + lvDelay + Math.random() * 1.4;
       spawnCasalottiLetter();
     }
 
@@ -1844,8 +1909,10 @@
             addFloatText(lt.x, lt.y - 18 * uiScale, 'LETTERA [' + lt.char + ']! (' + collectedCount + '/9)', '#00f3ff');
           }
         } else {
+          const dupPts = Math.round(150 * ship.scoreMult);
+          game.score += (dupPts - pts);
           audio.sfxCore();
-          addFloatText(lt.x, lt.y - 18 * uiScale, 'EXTRA [' + lt.char + '] +' + pts, '#ffd700');
+          addFloatText(lt.x, lt.y - 18 * uiScale, 'GIÀ PRESA [' + lt.char + '] +' + dupPts, '#ffd700');
         }
         continue;
       }
@@ -1983,6 +2050,10 @@
       : Math.min(100, ((game.mult - 1) / 11) * 100);
     document.getElementById('od-bar').style.width = odPct + '%';
     document.getElementById('od-txt').textContent = game.overdriveTimer > 0 ? 'ATTIVO!' : Math.round(odPct) + '%';
+
+    if (game.casalottiBonusTimer > 0) {
+      casalottiTimerTagEl.textContent = 'BONUS CASALOTTI: ' + game.casalottiBonusTimer.toFixed(1) + 's';
+    }
   }
 
   /* ================= RENDERING SCALATO SU CANVAS ================= */
@@ -2094,10 +2165,10 @@
         ctx.shadowBlur = 0;
       });
 
-      // Lettere CASALOTTI nell'arena (lampeggio negli ultimi 1.5s)
+      // Lettere CASALOTTI nell'arena (lampeggio negli ultimi 1.3s)
       game.letters.forEach(lt => {
         ctx.save();
-        if (lt.life < 1.5 && Math.floor(lt.life * 12) % 2 === 0) {
+        if (lt.life < 1.3 && Math.floor(lt.life * 12) % 2 === 0) {
           ctx.globalAlpha = 0.32;
         }
         ctx.shadowBlur = 16 * uiScale;
@@ -2235,6 +2306,18 @@
         ctx.beginPath();
         ctx.arc(0, 0, 25 * uiScale, 0, Math.PI * 2);
         ctx.stroke();
+      }
+
+      // Aura celebrativa rotante durante i 12s di BONUS CASALOTTI
+      if (game.casalottiBonusTimer > 0) {
+        const pulse = 1 + Math.sin(game.time * 10) * 0.08;
+        ctx.strokeStyle = '#ffd700';
+        ctx.lineWidth = 2.4 * uiScale;
+        ctx.setLineDash([7 * uiScale, 5 * uiScale]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 31 * uiScale * pulse, game.time * 3, game.time * 3 + Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
       ctx.restore();
     }
