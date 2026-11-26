@@ -1,2085 +1,1253 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#00f3ff">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Neon Dodge">
-<link id="pwa-manifest" rel="manifest">
-<link id="apple-icon" rel="apple-touch-icon">
-<title>NEON DODGE // OVERDRIVE v1.7.4</title>
-<style>
-  :root {
-    --cyan: #00f3ff;
-    --pink: #ff007f;
-    --gold: #ffd700;
-    --purple: #a855f7;
-    --green: #10b981;
-    --amber: #f59e0b;
-    --bg: #070711;
-    --panel: rgba(12, 13, 28, 0.94);
-  }
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: none;
-  }
-  html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: var(--bg);
-    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    color: #fff;
-  }
-  canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070711">
+    <title>NEON DODGE // OVERDRIVE v1.7.4 — Sito Ufficiale &amp; Tutorial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Arcade & UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00f3ff;
+            --pink: #ff007f;
+            --gold: #ffd700;
+            --purple: #a855f7;
+            --bg: #070711;
+        }
 
-  /* ================= HUD IN PARTITA ================= */
-  #hud {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-    display: none;
-    padding: 14px 18px;
-  }
-  .hud-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .hud-box {
-    background: rgba(10, 12, 26, 0.78);
-    border: 1px solid rgba(0, 243, 255, 0.32);
-    backdrop-filter: blur(6px);
-    padding: 8px 14px;
-    border-radius: 12px;
-    box-shadow: 0 0 15px rgba(0, 243, 255, 0.14);
-  }
-  .hud-label {
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #8ba3c7;
-  }
-  .hud-val {
-    font-size: 22px;
-    font-weight: 800;
-    color: #fff;
-    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
-  }
-  .hud-sub {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--gold);
-  }
-  .hud-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    pointer-events: auto;
-  }
-  .icon-btn {
-    background: rgba(14, 17, 36, 0.88);
-    border: 1px solid rgba(0, 243, 255, 0.45);
-    color: #fff;
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    cursor: pointer;
-    font-size: 17px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: 0.15s;
-  }
-  .icon-btn:hover {
-    background: rgba(0, 243, 255, 0.2);
-    transform: translateY(-1px);
-  }
-  .icon-btn.muted {
-    opacity: 0.45;
-    border-color: #555;
-  }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
 
-  /* Barra Overdrive & Dash */
-  .hud-bottom {
-    position: fixed;
-    left: 18px;
-    right: 18px;
-    bottom: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    pointer-events: none;
-  }
-  .bars-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    width: 220px;
-  }
-  .bar-row {
-    background: rgba(10, 12, 26, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 9px;
-    padding: 6px 9px;
-  }
-  .bar-head {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-    color: #cbd5e1;
-    font-weight: 700;
-  }
-  .bar-track {
-    width: 100%;
-    height: 6px;
-    background: rgba(255, 255, 255, 0.12);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .bar-fill {
-    height: 100%;
-    width: 0%;
-    transition: width 0.08s linear;
-  }
-  #dash-bar { background: linear-gradient(90deg, var(--cyan), #38bdf8); }
-  #od-bar { background: linear-gradient(90deg, var(--pink), var(--gold)); }
+        .font-arcade {
+            font-family: 'Orbitron', sans-serif;
+        }
 
-  .ver-hud {
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.5);
-    letter-spacing: 0.8px;
-    margin-top: 2px;
-  }
+        /* Effetti Neon */
+        .neon-cyan {
+            text-shadow: 0 0 12px rgba(0, 243, 255, 0.8), 0 0 28px rgba(0, 243, 255, 0.45);
+        }
+        .neon-pink {
+            text-shadow: 0 0 12px rgba(255, 0, 127, 0.8), 0 0 28px rgba(255, 0, 127, 0.45);
+        }
+        .neon-gold {
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.85), 0 0 28px rgba(255, 215, 0, 0.45);
+        }
 
-  #mobile-dash-btn {
-    pointer-events: auto;
-    background: radial-gradient(circle at 30% 30%, rgba(0, 243, 255, 0.42), rgba(0, 243, 255, 0.14));
-    border: 2.5px solid var(--cyan);
-    color: #fff;
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    font-weight: 900;
-    font-size: 14px;
-    letter-spacing: 1.2px;
-    box-shadow: 0 0 22px rgba(0, 243, 255, 0.45);
-    cursor: pointer;
-    display: none;
-    transition: transform 0.1s ease, opacity 0.15s ease;
-  }
-  #mobile-dash-btn:active {
-    transform: scale(0.92);
-  }
-  @media (pointer: coarse) {
-    #mobile-dash-btn { display: flex; align-items: center; justify-content: center; }
-  }
+        .glass-panel {
+            background: rgba(12, 14, 30, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(0, 243, 255, 0.05);
+        }
 
-  /* ================= OVERLAY & MENU ================= */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(circle at center, rgba(13, 15, 36, 0.86), rgba(5, 6, 15, 0.96));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 20;
-    padding: 16px;
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid rgba(0, 243, 255, 0.35);
-    border-radius: 20px;
-    padding: 26px 24px;
-    max-width: 480px;
-    width: 100%;
-    text-align: center;
-    box-shadow: 0 0 40px rgba(0, 243, 255, 0.18), inset 0 0 25px rgba(255, 0, 127, 0.08);
-    position: relative;
-    max-height: 92vh;
-    overflow-y: auto;
-  }
-  .title-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 0, 127, 0.16);
-    border: 1px solid rgba(255, 0, 127, 0.45);
-    color: #ff77b7;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-  }
-  .ver-pill {
-    background: rgba(0, 243, 255, 0.18);
-    border: 1px solid rgba(0, 243, 255, 0.5);
-    color: var(--cyan);
-    padding: 1px 7px;
-    border-radius: 999px;
-    font-size: 10px;
-  }
-  h1 {
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: 2px;
-    background: linear-gradient(90deg, #fff, var(--cyan), var(--pink));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 6px;
-  }
-  .subtitle {
-    color: #9cb2d6;
-    font-size: 13px;
-    margin-bottom: 18px;
-    line-height: 1.45;
-  }
-  .stats-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-  .stat-pill {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 11px;
-    padding: 9px 6px;
-  }
-  .stat-pill span {
-    display: block;
-    font-size: 10px;
-    color: #8ba3c7;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-  .stat-pill strong {
-    font-size: 17px;
-    color: #fff;
-  }
+        .btn-play-glow {
+            background: linear-gradient(90deg, #00f3ff 0%, #38bdf8 50%, #ff007f 100%);
+            background-size: 200% auto;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.55);
+            transition: all 0.25s ease;
+        }
+        .btn-play-glow:hover {
+            background-position: right center;
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 38px rgba(255, 0, 127, 0.75);
+        }
 
-  .btn-primary {
-    width: 100%;
-    padding: 14px 18px;
-    border: none;
-    border-radius: 13px;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    cursor: pointer;
-    color: #050712;
-    background: linear-gradient(90deg, var(--cyan), #38bdf8);
-    box-shadow: 0 0 22px rgba(0, 243, 255, 0.45);
-    transition: 0.18s;
-    margin-bottom: 10px;
-  }
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
-  }
-  .btn-primary.locked {
-    background: linear-gradient(90deg, var(--amber), #fbbf24);
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
-    color: #160d00;
-    font-size: 13.5px;
-  }
+        /* Livelli Parallasse Hero */
+        .parallax-layer {
+            will-change: transform;
+            transition: transform 0.08s linear;
+        }
 
-  .btn-secondary {
-    width: 100%;
-    padding: 12px 16px;
-    border-radius: 13px;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    cursor: pointer;
-    color: #fff;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(0, 243, 255, 0.35);
-    transition: 0.18s;
-    margin-bottom: 10px;
-  }
-  .btn-secondary:hover {
-    background: rgba(0, 243, 255, 0.14);
-  }
+        .synth-sun {
+            background: linear-gradient(180deg, #ffd700 0%, #ff6b00 45%, #ff007f 100%);
+            box-shadow: 0 0 80px rgba(255, 0, 127, 0.65), 0 0 140px rgba(255, 215, 0, 0.35);
+            -webkit-mask-image: linear-gradient(to bottom,
+                black 0%, black 52%,
+                transparent 52%, transparent 55%,
+                black 55%, black 63%,
+                transparent 63%, transparent 67%,
+                black 67%, black 75%,
+                transparent 75%, transparent 80%,
+                black 80%, black 88%,
+                transparent 88%, transparent 93%,
+                black 93%, black 100%
+            );
+            mask-image: linear-gradient(to bottom,
+                black 0%, black 52%,
+                transparent 52%, transparent 55%,
+                black 55%, black 63%,
+                transparent 63%, transparent 67%,
+                black 67%, black 75%,
+                transparent 75%, transparent 80%,
+                black 80%, black 88%,
+                transparent 88%, transparent 93%,
+                black 93%, black 100%
+            );
+        }
 
-  .controls-hint {
-    font-size: 11.5px;
-    color: #8ba3c7;
-    background: rgba(0, 0, 0, 0.28);
-    padding: 10px 12px;
-    border-radius: 11px;
-    margin-bottom: 14px;
-    line-height: 1.45;
-  }
-  .controls-hint b { color: var(--cyan); }
+        /* Griglia 3D prospettica animata */
+        .perspective-grid-wrap {
+            perspective: 420px;
+            overflow: hidden;
+        }
+        .perspective-grid {
+            position: absolute;
+            inset: -60% -50% 0 -50%;
+            background-image:
+                linear-gradient(to right, rgba(0, 243, 255, 0.28) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 0, 127, 0.28) 1px, transparent 1px);
+            background-size: 48px 48px;
+            transform: rotateX(68deg);
+            transform-origin: center top;
+            animation: gridMove 2.4s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 48px; }
+        }
 
-  .menu-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: center;
-  }
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-  }
-  .link-btn {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #e2e8f0;
-    font-size: 11.5px;
-    font-weight: 600;
-    padding: 6px 11px;
-    border-radius: 9px;
-    cursor: pointer;
-    transition: 0.15s;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .link-btn:hover {
-    border-color: var(--cyan);
-    color: #fff;
-  }
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--amber);
-    display: inline-block;
-  }
-  .status-dot.ok {
-    background: var(--green);
-    box-shadow: 0 0 8px var(--green);
-  }
-  .copyright-text {
-    font-size: 11.5px;
-    color: #94a3b8;
-    font-weight: 600;
-  }
+        /* Canvas interattivi */
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
 
-  /* ================= MODALI ================= */
-  .modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(4, 5, 14, 0.88);
-    backdrop-filter: blur(6px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 40;
-    padding: 16px;
-  }
-  .modal.open { display: flex; }
-  .modal-card {
-    background: var(--panel);
-    border: 1px solid rgba(0, 243, 255, 0.4);
-    border-radius: 18px;
-    max-width: 520px;
-    width: 100%;
-    max-height: 88vh;
-    overflow-y: auto;
-    padding: 22px;
-    text-align: left;
-    box-shadow: 0 0 35px rgba(0, 243, 255, 0.22);
-  }
-  .modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .modal-header h2 {
-    font-size: 18px;
-    color: var(--cyan);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .close-modal {
-    background: rgba(255, 255, 255, 0.08);
-    border: none;
-    color: #fff;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-size: 18px;
-  }
-
-  /* Hangar Grid */
-  .ship-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-  .ship-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-  }
-  .ship-card.equipped {
-    border-color: var(--cyan);
-    background: rgba(0, 243, 255, 0.08);
-  }
-  .ship-info h3 {
-    font-size: 14px;
-    margin-bottom: 3px;
-  }
-  .ship-info p {
-    font-size: 12px;
-    color: #a5b8d8;
-    line-height: 1.38;
-  }
-  .ship-action {
-    padding: 9px 13px;
-    border-radius: 9px;
-    border: none;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .ship-action.equip { background: rgba(0, 243, 255, 0.2); color: var(--cyan); border: 1px solid var(--cyan); }
-  .ship-action.active { background: var(--green); color: #04130b; }
-  .ship-action.buy { background: var(--gold); color: #1b1200; }
-  .ship-action.locked { background: rgba(255, 255, 255, 0.08); color: #777; cursor: not-allowed; }
-
-  /* Regole & Changelog */
-  .rules-list {
-    font-size: 13px;
-    color: #cbd5e1;
-    line-height: 1.55;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-  .rules-item {
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 3px solid var(--cyan);
-    padding: 9px 12px;
-    border-radius: 0 8px 8px 0;
-  }
-  .progress-wrap {
-    margin-bottom: 14px;
-  }
-  .progress-bar-bg {
-    height: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 6px;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--cyan), var(--green));
-    width: 92%;
-  }
-  .check-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 12.5px;
-    padding: 7px 9px;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 8px;
-    margin-bottom: 6px;
-    cursor: pointer;
-  }
-  .check-item input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--cyan);
-  }
-  .release-note {
-    font-size: 12px;
-    color: #94a3b8;
-    margin-bottom: 8px;
-    padding-left: 10px;
-    border-left: 2px solid var(--pink);
-    line-height: 1.4;
-  }
-
-  /* ================= ADATTAMENTO SCALA RESPONSIVA MOBILE ================= */
-  @media (max-width: 600px) {
-    #hud {
-      padding: 12px 12px;
-    }
-    .hud-box {
-      padding: 9px 12px;
-      border-radius: 12px;
-    }
-    .hud-label {
-      font-size: 11px;
-      letter-spacing: 1.2px;
-    }
-    .hud-val {
-      font-size: 26px;
-      line-height: 1.15;
-    }
-    .hud-sub {
-      font-size: 13px;
-      margin-top: 2px;
-    }
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      font-size: 20px;
-      border-radius: 12px;
-    }
-    .hud-bottom {
-      left: 12px;
-      right: 12px;
-      bottom: 14px;
-    }
-    .bars-wrap {
-      width: 215px;
-      gap: 7px;
-    }
-    .bar-row {
-      padding: 7px 10px;
-    }
-    .bar-head {
-      font-size: 11px;
-    }
-    .bar-track {
-      height: 8px;
-    }
-    .ver-hud {
-      font-size: 10.5px;
-    }
-    #mobile-dash-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 78px;
-      height: 78px;
-      font-size: 15px;
-    }
-    .card {
-      padding: 22px 18px;
-    }
-    h1 {
-      font-size: 32px;
-    }
-    .subtitle {
-      font-size: 14px;
-    }
-    .stat-pill span {
-      font-size: 11px;
-    }
-    .stat-pill strong {
-      font-size: 19px;
-    }
-    .btn-primary {
-      padding: 16px 18px;
-      font-size: 16px;
-    }
-    .btn-primary.locked {
-      font-size: 14px;
-    }
-    .btn-secondary {
-      padding: 14px 16px;
-      font-size: 14px;
-    }
-    .controls-hint {
-      font-size: 12.5px;
-    }
-    .link-btn {
-      font-size: 12px;
-      padding: 8px 12px;
-    }
-    .copyright-text {
-      font-size: 12px;
-    }
-  }
-</style>
+        /* Effetto card hover */
+        .hover-lift {
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 243, 255, 0.6);
+            box-shadow: 0 14px 36px rgba(0, 243, 255, 0.16);
+        }
+    </style>
 </head>
-<body>
-
-<canvas id="gameCanvas"></canvas>
-
-<!-- HUD IN PARTITA -->
-<div id="hud">
-  <div class="hud-top">
-    <div class="hud-box">
-      <div class="hud-label">Punteggio</div>
-      <div class="hud-val" id="hud-score">0</div>
-      <div class="hud-sub" id="hud-mult">x1.0 &bull; LV. 1</div>
-    </div>
-    <div class="hud-box" style="text-align:center;">
-      <div class="hud-label">Nuclei</div>
-      <div class="hud-val" style="color:var(--gold);" id="hud-cores">0</div>
-      <div class="hud-sub" id="hud-ship-name" style="color:var(--cyan);">MK-I</div>
-    </div>
-    <div class="hud-right">
-      <button class="icon-btn" id="btn-music" title="Musica Synthwave">&#9835;</button>
-      <button class="icon-btn" id="btn-sfx" title="Effetti Sonori">&#128266;</button>
-    </div>
-  </div>
-
-  <div class="hud-bottom">
-    <div class="bars-wrap">
-      <div class="bar-row">
-        <div class="bar-head"><span>Dash (Spazio/Click)</span><span id="dash-txt">PRONTO</span></div>
-        <div class="bar-track"><div class="bar-fill" id="dash-bar"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
-        <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
-      </div>
-      <div class="ver-hud">NEON DODGE v1.7.4 &bull; &copy; 2026 AlbiCash</div>
-    </div>
-    <button id="mobile-dash-btn">DASH</button>
-  </div>
-</div>
-
-<!-- MENU PRINCIPALE -->
-<div class="overlay" id="menu-overlay">
-  <div class="card">
-    <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v1.7.4</span>
-    </div>
-    <h1>NEON DODGE</h1>
-    <p class="subtitle" id="menu-subtitle">Schiva i laser, sfiora i pericoli per il bonus Graze e sopravvivi fino all'endgame oltre il Livello 25.</p>
-
-    <div class="stats-row">
-      <div class="stat-pill"><span>Record</span><strong id="menu-best">0</strong></div>
-      <div class="stat-pill"><span>Nuclei</span><strong id="menu-cores" style="color:var(--gold);">0</strong></div>
-      <div class="stat-pill"><span>Livello Max</span><strong id="menu-maxlv" style="color:var(--cyan);">1</strong></div>
-    </div>
-
-    <button class="btn-primary" id="btn-start">GIOCA</button>
-    <button class="btn-secondary" id="btn-hangar">&#128640; Hangar &amp; Navicelle</button>
-
-    <div class="controls-hint">
-      <b>Mouse / Touch:</b> muovi la navicella &bull; <b>Frecce / WASD:</b> guida manuale<br>
-      <b>Spazio / Click / Doppio Tap:</b> Dash invulnerabile &bull; <b>Graze:</b> sfiora i laser per +150 pt
-    </div>
-
-    <div class="menu-footer">
-      <div class="footer-links">
-        <button class="link-btn" id="btn-rules">
-          <span class="status-dot" id="rules-dot"></span> Regole &amp; Copyright
-        </button>
-        <button class="link-btn" id="btn-progress">
-          &#128202; Avanzamento &amp; Versione
-        </button>
-      </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.7.4</div>
-    </div>
-  </div>
-</div>
-
-<!-- GAME OVER -->
-<div class="overlay" id="gameover-overlay" style="display:none;">
-  <div class="card">
-    <div class="title-badge" style="border-color:var(--pink);color:#ff77b7;">Sistema Compromesso</div>
-    <h1 style="font-size:30px;">GAME OVER</h1>
-    <p class="subtitle" id="go-reason">Impatto rilevato sul nucleo centrale.</p>
-
-    <div class="stats-row">
-      <div class="stat-pill"><span>Punti</span><strong id="go-score">0</strong></div>
-      <div class="stat-pill"><span>Record</span><strong id="go-best" style="color:var(--cyan);">0</strong></div>
-      <div class="stat-pill"><span>Nuclei +</span><strong id="go-cores" style="color:var(--gold);">0</strong></div>
-    </div>
-
-    <button class="btn-primary" id="btn-retry">RIGIOCA</button>
-    <button class="btn-secondary" id="btn-go-hangar">&#128640; Hangar Navicelle</button>
-    <button class="btn-secondary" id="btn-go-menu" style="border-color:rgba(255,255,255,0.2);">Menu Principale</button>
-  </div>
-</div>
-
-<!-- MODALE HANGAR -->
-<div class="modal" id="modal-hangar">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h2>Hangar Navicelle</h2>
-      <button class="close-modal" data-close="modal-hangar">&times;</button>
-    </div>
-    <p style="font-size:12.5px;color:#9cb2d6;margin-bottom:12px;">
-      Nuclei disponibili: <strong style="color:var(--gold);" id="hangar-cores">0</strong>. Ogni telaio offre abilità passive uniche.
-    </p>
-    <div class="ship-grid" id="ship-list"></div>
-  </div>
-</div>
-
-<!-- MODALE REGOLE & COPYRIGHT -->
-<div class="modal" id="modal-rules">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h2>Regole &amp; Copyright</h2>
-      <button class="close-modal" data-close="modal-rules">&times;</button>
-    </div>
-    <div class="rules-list">
-      <div class="rules-item">
-        <strong>1. Proprietà Intellettuale:</strong> NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash) è un software originale protetto da copyright. È vietata la redistribuzione commerciale non autorizzata.
-      </div>
-      <div class="rules-item">
-        <strong>2. Fair Play &amp; Partite:</strong> I punteggi, i livelli raggiunti e i Nuclei raccolti vengono salvati localmente nel tuo browser tramite <code>localStorage</code>.
-      </div>
-      <div class="rules-item">
-        <strong>3. Avviso Fotosensibilità:</strong> Il gioco contiene luci al neon, bagliori strobo in modalità Overdrive ed effetti visivi ad alto contrasto. Fai pause regolari durante sessioni prolungate.
-      </div>
-      <div class="rules-item">
-        <strong>4. Privacy &amp; Dati Offline:</strong> Nessun dato personale viene inviato a server esterni; tutti i progressi restano sul tuo dispositivo.
-      </div>
-    </div>
-    <button class="btn-primary" id="btn-accept-rules">ACCETTO LE REGOLE</button>
-  </div>
-</div>
-
-<!-- MODALE AVANZAMENTO & VERSIONE -->
-<div class="modal" id="modal-progress">
-  <div class="modal-card">
-    <div class="modal-header">
-      <h2>Avanzamento &amp; Versione</h2>
-      <button class="close-modal" data-close="modal-progress">&times;</button>
-    </div>
-    <div class="progress-wrap">
-      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
-        <span>Stato Build: v1.7.4 (Mobile &amp; PWA Ready)</span>
-        <span style="color:var(--green);" id="prog-pct">95%</span>
-      </div>
-      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
-    </div>
-
-    <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px;text-transform:uppercase;">Checklist Funzionalità</div>
-    <div id="checklist-container" style="margin-bottom:14px;"></div>
-
-    <div style="font-size:12px;font-weight:700;color:var(--pink);margin-bottom:6px;text-transform:uppercase;">Cronologia Versioni</div>
-    <div class="release-note"><strong>v1.7.4:</strong> Copyright aggiornato a &copy; 2026 AlbiCash, scala responsiva mobile (uiScale) potenziata per navicella, nuclei, ostacoli, testi e HUD touch.</div>
-    <div class="release-note"><strong>v1.7.2:</strong> Accettazione obbligatoria e salvata delle regole, fix avvio e compatibilità PWA/Mobile.</div>
-    <div class="release-note"><strong>v1.6.0:</strong> Livelli da 15s fino a LV. 25+, barriere oscillanti, laser incrociati, droni d'élite ed economia Hangar ribilanciata.</div>
-    <div class="release-note"><strong>v1.5.1:</strong> Hitbox Bullet-Hell al nucleo centrale, safe-zone iniziale e preavviso olografico dei droni.</div>
-    <div class="release-note"><strong>v1.2.0:</strong> Colonna sonora synthwave Web Audio, Dash, Graze, Power-up e 4 navicelle con poteri.</div>
-  </div>
-</div>
-
-<script>
-(() => {
-  'use strict';
-
-  /* ================= PWA DINAMICA (MANIFEST + ICONA SYNTHWAVE) ================= */
-  function setupDynamicPWA() {
-    try {
-      const makeIcon = (size) => {
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const g = c.getContext('2d');
-        const grad = g.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#070711');
-        grad.addColorStop(0.5, '#130b2e');
-        grad.addColorStop(1, '#091d36');
-        g.fillStyle = grad;
-        g.fillRect(0, 0, size, size);
-
-        g.strokeStyle = '#00f3ff';
-        g.lineWidth = size * 0.04;
-        g.strokeRect(size * 0.06, size * 0.06, size * 0.88, size * 0.88);
-
-        g.fillStyle = '#ff007f';
-        g.beginPath();
-        g.moveTo(size * 0.5, size * 0.22);
-        g.lineTo(size * 0.76, size * 0.74);
-        g.lineTo(size * 0.5, size * 0.62);
-        g.lineTo(size * 0.24, size * 0.74);
-        g.closePath();
-        g.fill();
-
-        g.fillStyle = '#ffffff';
-        g.beginPath();
-        g.arc(size * 0.5, size * 0.52, size * 0.08, 0, Math.PI * 2);
-        g.fill();
-        return c.toDataURL('image/png');
-      };
-
-      const icon192 = makeIcon(192);
-      const icon512 = makeIcon(512);
-      const appleLink = document.getElementById('apple-icon');
-      if (appleLink) appleLink.href = icon192;
-
-      const manifestObj = {
-        name: 'NEON DODGE // OVERDRIVE',
-        short_name: 'Neon Dodge',
-        description: 'Arcade synthwave di riflessi - Copyright 2026 AlbiCash',
-        start_url: '.',
-        display: 'fullscreen',
-        orientation: 'portrait',
-        background_color: '#070711',
-        theme_color: '#00f3ff',
-        icons: [
-          { src: icon192, sizes: '192x192', type: 'image/png' },
-          { src: icon512, sizes: '512x512', type: 'image/png' }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-      const manifestLink = document.getElementById('pwa-manifest');
-      if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
-    } catch (e) {}
-  }
-  setupDynamicPWA();
-
-  /* ================= STORAGE SICURO ================= */
-  const store = {
-    get(key, fallback) {
-      try {
-        const v = localStorage.getItem(key);
-        return v === null ? fallback : JSON.parse(v);
-      } catch (e) {
-        return fallback;
-      }
-    },
-    set(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
-    }
-  };
-
-  /* ================= DATI NAVICELLE ================= */
-  const SHIPS = [
-    {
-      id: 'mk1',
-      name: 'MK-I INTERCEPTOR',
-      cost: 0,
-      color: '#00f3ff',
-      desc: 'Telaio bilanciato standard. Agilità fluida e ricarica Dash regolare.',
-      dashCdMult: 1.0,
-      dashDurMult: 1.0,
-      grazeRadiusMult: 1.0,
-      grazeBonusMult: 1.0,
-      passiveMagnet: 0,
-      powerupDurMult: 1.0,
-      odDur: 5.0,
-      startShield: false,
-      scoreMult: 1.0
-    },
-    {
-      id: 'mk2',
-      name: 'MK-II PHANTOM',
-      cost: 120,
-      color: '#a855f7',
-      desc: 'Ricarica Dash -30%, invulnerabilità Dash +35% e raggio Graze ampliato (+50% punti sfioramento).',
-      dashCdMult: 0.70,
-      dashDurMult: 1.35,
-      grazeRadiusMult: 1.45,
-      grazeBonusMult: 1.5,
-      passiveMagnet: 45,
-      powerupDurMult: 1.0,
-      odDur: 5.2,
-      startShield: false,
-      scoreMult: 1.05
-    },
-    {
-      id: 'mk3',
-      name: 'MK-III VALKYRIE',
-      cost: 350,
-      color: '#10b981',
-      desc: 'Magnetismo passivo costante sui Nuclei, durata Power-Up +40% e Overdrive esteso a 7 secondi.',
-      dashCdMult: 0.90,
-      dashDurMult: 1.1,
-      grazeRadiusMult: 1.15,
-      grazeBonusMult: 1.15,
-      passiveMagnet: 175,
-      powerupDurMult: 1.4,
-      odDur: 7.0,
-      startShield: false,
-      scoreMult: 1.1
-    },
-    {
-      id: 'mk4',
-      name: 'MK-IV AEGIS PRIME',
-      cost: 800,
-      color: '#ffd700',
-      desc: 'Parte con uno Scudo già attivo, +25% a tutti i punti e rilascia un EMP distruttivo alla rottura dello scudo.',
-      dashCdMult: 0.85,
-      dashDurMult: 1.2,
-      grazeRadiusMult: 1.2,
-      grazeBonusMult: 1.25,
-      passiveMagnet: 90,
-      powerupDurMult: 1.2,
-      odDur: 6.0,
-      startShield: true,
-      scoreMult: 1.25
-    }
-  ];
-
-  const CHECKLIST_ITEMS = [
-    { id: 'c1', label: 'Motore Arcade 60 FPS & Controlli Ibridi (Mouse/Touch/Tastiera)', done: true },
-    { id: 'c2', label: 'Colonna Sonora Synthwave Procedurale + Effetti Web Audio', done: true },
-    { id: 'c3', label: 'Sistema Dash Invulnerabile & Bonus Sfioramento (Graze)', done: true },
-    { id: 'c4', label: 'Endgame Ribilanciato fino a LV. 25+ (Barriere Oscillanti & Laser Multipli)', done: true },
-    { id: 'c5', label: 'Hangar con 4 Navicelle Speciali & Economia Nuclei Ribilanciata', done: true },
-    { id: 'c6', label: 'Accettazione Regole Obbligatoria & Persistenza Browser', done: true },
-    { id: 'c7', label: 'Scala Responsiva Mobile (uiScale) & HUD Touch Smartphone', done: true },
-    { id: 'c8', label: 'Classifiche Online Globali & Sfide Giornaliere (Prossimo step)', done: false }
-  ];
-
-  /* ================= STATO PERSISTENTE ================= */
-  let stateData = {
-    bestScore: store.get('nd_best', 0),
-    cores: store.get('nd_cores', 0),
-    maxLevel: store.get('nd_maxlv', 1),
-    unlocked: store.get('nd_unlocked', ['mk1']),
-    equipped: store.get('nd_equipped', 'mk1'),
-    rulesAccepted: store.get('nd_rules_accepted_v1', false),
-    checklist: store.get('nd_checklist', null)
-  };
-
-  function saveState() {
-    store.set('nd_best', stateData.bestScore);
-    store.set('nd_cores', stateData.cores);
-    store.set('nd_maxlv', stateData.maxLevel);
-    store.set('nd_unlocked', stateData.unlocked);
-    store.set('nd_equipped', stateData.equipped);
-    store.set('nd_rules_accepted_v1', stateData.rulesAccepted);
-    if (stateData.checklist) store.set('nd_checklist', stateData.checklist);
-  }
-
-  function getCurrentShip() {
-    return SHIPS.find(s => s.id === stateData.equipped) || SHIPS[0];
-  }
-
-  /* ================= AUDIO PROCEDURALE SYNTHWAVE ================= */
-  const audio = {
-    ctx: null,
-    sfxOn: true,
-    musicOn: true,
-    step: 0,
-    timer: null,
-    init() {
-      if (!this.ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) this.ctx = new AC();
-      }
-      if (this.ctx && this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
-      }
-    },
-    playTone(freq, type, dur, vol, slideTo) {
-      if (!this.sfxOn || !this.ctx) return;
-      try {
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
-        gain.gain.setValueAtTime(vol, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur);
-      } catch (e) {}
-    },
-    sfxCore() { this.playTone(660, 'sine', 0.14, 0.14, 1180); },
-    sfxGraze() { this.playTone(920, 'triangle', 0.12, 0.12, 1480); },
-    sfxDash() { this.playTone(260, 'sawtooth', 0.22, 0.15, 720); },
-    sfxPowerup() {
-      this.playTone(523.25, 'sine', 0.12, 0.15);
-      setTimeout(() => this.playTone(783.99, 'sine', 0.18, 0.15), 75);
-    },
-    sfxShieldBreak() { this.playTone(320, 'square', 0.35, 0.18, 70); },
-    sfxCrash() { this.playTone(150, 'sawtooth', 0.55, 0.24, 32); },
-    startMusic() {
-      this.init();
-      if (this.timer) clearInterval(this.timer);
-      const bassNotes = [55, 55, 65.41, 65.41, 49, 49, 73.42, 65.41];
-      const leadNotes = [220, 0, 261.63, 329.63, 293.66, 0, 246.94, 196];
-      this.timer = setInterval(() => {
-        if (!this.musicOn || !this.ctx || game.mode !== 'playing') return;
-        const now = this.ctx.currentTime;
-        const idx = this.step % 8;
-        const slowFactor = game.slowMoTimer > 0 ? 0.65 : (game.overdriveTimer > 0 ? 1.18 : 1.0);
-
-        if (idx % 2 === 0) {
-          const kOsc = this.ctx.createOscillator();
-          const kGain = this.ctx.createGain();
-          kOsc.type = 'sine';
-          kOsc.frequency.setValueAtTime(125 * slowFactor, now);
-          kOsc.frequency.exponentialRampToValueAtTime(34, now + 0.14);
-          kGain.gain.setValueAtTime(0.16, now);
-          kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-          kOsc.connect(kGain);
-          kGain.connect(this.ctx.destination);
-          kOsc.start(now);
-          kOsc.stop(now + 0.15);
-        }
-
-        const bOsc = this.ctx.createOscillator();
-        const bFilter = this.ctx.createBiquadFilter();
-        const bGain = this.ctx.createGain();
-        bOsc.type = 'sawtooth';
-        bOsc.frequency.setValueAtTime(bassNotes[idx] * slowFactor, now);
-        bFilter.type = 'lowpass';
-        bFilter.frequency.setValueAtTime(game.slowMoTimer > 0 ? 280 : 620, now);
-        bGain.gain.setValueAtTime(0.075, now);
-        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-        bOsc.connect(bFilter);
-        bFilter.connect(bGain);
-        bGain.connect(this.ctx.destination);
-        bOsc.start(now);
-        bOsc.stop(now + 0.18);
-
-        const lNote = leadNotes[idx];
-        if (lNote > 0) {
-          const lOsc = this.ctx.createOscillator();
-          const lGain = this.ctx.createGain();
-          lOsc.type = 'triangle';
-          lOsc.frequency.setValueAtTime(lNote * (game.overdriveTimer > 0 ? 1.5 : 1) * slowFactor, now);
-          lGain.gain.setValueAtTime(0.045, now);
-          lGain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-          lOsc.connect(lGain);
-          lGain.connect(this.ctx.destination);
-          lOsc.start(now);
-          lOsc.stop(now + 0.21);
-        }
-        this.step++;
-      }, 175);
-    }
-  };
-
-  /* ================= CANVAS & SCALA RESPONSIVA MOBILE ================= */
-  const canvas = document.getElementById('gameCanvas');
-  const ctx = canvas.getContext('2d');
-  let W = 0, H = 0, DPR = 1, uiScale = 1;
-
-  function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = W * DPR;
-    canvas.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-
-    // Calcolo dinamico scala visiva per smartphone e schermi compatti
-    const minDim = Math.min(W, H);
-    if (minDim <= 420) {
-      uiScale = 1.4;
-    } else if (minDim <= 600) {
-      uiScale = 1.28;
-    } else if (minDim <= 720) {
-      uiScale = 1.15;
-    } else {
-      uiScale = 1.0;
-    }
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  const game = {
-    mode: 'menu',
-    time: 0,
-    score: 0,
-    runCores: 0,
-    level: 1,
-    mult: 1.0,
-    odCharge: 0,
-    overdriveTimer: 0,
-    slowMoTimer: 0,
-    magnetTimer: 0,
-    shake: 0,
-    gridOffset: 0,
-    spawnTimers: { bar: 0, core: 0, laser: 0, drone: 0, powerup: 0 },
-    bars: [],
-    cores: [],
-    lasers: [],
-    drones: [],
-    powerups: [],
-    particles: [],
-    floatTexts: []
-  };
-
-  const player = {
-    x: 0,
-    y: 0,
-    vx: 0,
-    vy: 0,
-    targetX: null,
-    targetY: null,
-    baseCoreRadius: 6,
-    baseVisualRadius: 17,
-    get coreRadius() {
-      // Hitbox bullet-hell equa: scala solo parzialmente su mobile per non penalizzare la schivata
-      return this.baseCoreRadius * (1 + (uiScale - 1) * 0.45);
-    },
-    get visualRadius() {
-      return this.baseVisualRadius * uiScale;
-    },
-    invulnTimer: 0,
-    dashTimer: 0,
-    dashCooldown: 0,
-    shield: false,
-    trail: []
-  };
-
-  const keys = {};
-  window.addEventListener('keydown', (e) => {
-    keys[e.code] = true;
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
-      player.targetX = null;
-      player.targetY = null;
-    }
-    if (e.code === 'Space') {
-      if (game.mode === 'playing') {
-        e.preventDefault();
-        triggerDash();
-      } else if (game.mode === 'menu') {
-        e.preventDefault();
-        handleStartClick();
-      }
-    }
-  });
-  window.addEventListener('keyup', (e) => { keys[e.code] = false; });
-
-  // Input puntatore
-  let lastTapTime = 0;
-  function updatePointerTarget(clientX, clientY) {
-    if (game.mode !== 'playing') return;
-    player.targetX = clientX;
-    player.targetY = clientY;
-  }
-
-  canvas.addEventListener('mousemove', (e) => {
-    if (e.movementX !== 0 || e.movementY !== 0) {
-      updatePointerTarget(e.clientX, e.clientY);
-    }
-  });
-  canvas.addEventListener('mousedown', (e) => {
-    if (game.mode !== 'playing') return;
-    updatePointerTarget(e.clientX, e.clientY);
-    triggerDash();
-  });
-  canvas.addEventListener('touchstart', (e) => {
-    if (game.mode !== 'playing') return;
-    const t = e.touches[0];
-    updatePointerTarget(t.clientX, t.clientY);
-    const now = performance.now();
-    if (now - lastTapTime < 280) triggerDash();
-    lastTapTime = now;
-  }, { passive: true });
-  canvas.addEventListener('touchmove', (e) => {
-    if (game.mode !== 'playing') return;
-    const t = e.touches[0];
-    updatePointerTarget(t.clientX, t.clientY);
-  }, { passive: true });
-
-  document.getElementById('mobile-dash-btn').addEventListener('touchstart', (e) => {
-    e.stopPropagation();
-    triggerDash();
-  }, { passive: true });
-  document.getElementById('mobile-dash-btn').addEventListener('click', (e) => {
-    e.stopPropagation();
-    triggerDash();
-  });
-
-  function triggerDash() {
-    if (game.mode !== 'playing' || player.dashCooldown > 0 || player.dashTimer > 0) return;
-    const ship = getCurrentShip();
-    player.dashTimer = 0.26 * ship.dashDurMult;
-    player.invulnTimer = Math.max(player.invulnTimer, player.dashTimer + 0.06);
-    player.dashCooldown = 2.6 * ship.dashCdMult;
-
-    let dx = 0, dy = 0;
-    if (keys['ArrowLeft'] || keys['KeyA']) dx -= 1;
-    if (keys['ArrowRight'] || keys['KeyD']) dx += 1;
-    if (keys['ArrowUp'] || keys['KeyW']) dy -= 1;
-    if (keys['ArrowDown'] || keys['KeyS']) dy += 1;
-
-    if (dx === 0 && dy === 0 && player.targetX !== null) {
-      dx = player.targetX - player.x;
-      dy = player.targetY - player.y;
-    }
-    const len = Math.hypot(dx, dy);
-    if (len > 2) {
-      player.vx = (dx / len) * 760;
-      player.vy = (dy / len) * 760;
-    } else {
-      player.vy = -720;
-    }
-    audio.sfxDash();
-    spawnBurst(player.x, player.y, ship.color, 14);
-  }
-
-  function addFloatText(x, y, text, color) {
-    game.floatTexts.push({ x, y, text, color, life: 0.95 });
-  }
-
-  function spawnBurst(x, y, color, count) {
-    for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const spd = (60 + Math.random() * 220) * (0.85 + uiScale * 0.15);
-      game.particles.push({
-        x, y,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd,
-        color,
-        size: (2.2 + Math.random() * 3) * uiScale,
-        life: 0.35 + Math.random() * 0.35
-      });
-    }
-  }
-
-  function startNewGame() {
-    audio.init();
-    const ship = getCurrentShip();
-
-    game.mode = 'playing';
-    game.time = 0;
-    game.score = 0;
-    game.runCores = 0;
-    game.level = 1;
-    game.mult = 1.0;
-    game.odCharge = 0;
-    game.overdriveTimer = 0;
-    game.slowMoTimer = 0;
-    game.magnetTimer = 0;
-    game.shake = 0;
-
-    game.spawnTimers = { bar: 0.4, core: 1.0, laser: 3.5, drone: 4.5, powerup: 7.0 };
-    game.bars = [];
-    game.cores = [];
-    game.lasers = [];
-    game.drones = [];
-    game.powerups = [];
-    game.particles = [];
-    game.floatTexts = [];
-
-    player.x = W * 0.5;
-    player.y = H * 0.72;
-    player.vx = 0;
-    player.vy = 0;
-    player.targetX = null;
-    player.targetY = null;
-    player.invulnTimer = 1.6;
-    player.dashTimer = 0;
-    player.dashCooldown = 0;
-    player.shield = ship.startShield;
-    player.trail = [];
-
-    document.getElementById('menu-overlay').style.display = 'none';
-    document.getElementById('gameover-overlay').style.display = 'none';
-    document.getElementById('hud').style.display = 'block';
-    document.getElementById('hud-ship-name').textContent = ship.name.split(' ')[0];
-
-    audio.startMusic();
-  }
-
-  function endGame(reason) {
-    game.mode = 'gameover';
-    audio.sfxCrash();
-    game.shake = 14;
-    spawnBurst(player.x, player.y, '#ff007f', 32);
-
-    const finalScore = Math.floor(game.score);
-    if (finalScore > stateData.bestScore) stateData.bestScore = finalScore;
-    if (game.level > stateData.maxLevel) stateData.maxLevel = game.level;
-    stateData.cores += game.runCores;
-    saveState();
-
-    document.getElementById('hud').style.display = 'none';
-    document.getElementById('go-reason').textContent = reason;
-    document.getElementById('go-score').textContent = finalScore.toLocaleString('it-IT');
-    document.getElementById('go-best').textContent = stateData.bestScore.toLocaleString('it-IT');
-    document.getElementById('go-cores').textContent = '+' + game.runCores;
-    document.getElementById('gameover-overlay').style.display = 'flex';
-    refreshMenuUI();
-  }
-
-  function absorbHit(reason) {
-    if (player.invulnTimer > 0 || game.overdriveTimer > 0) return false;
-    if (player.shield) {
-      player.shield = false;
-      player.invulnTimer = 1.2;
-      game.shake = 10;
-      audio.sfxShieldBreak();
-      addFloatText(player.x, player.y - 26 * uiScale, 'SCUDO ROTTO!', '#00f3ff');
-      spawnBurst(player.x, player.y, '#00f3ff', 22);
-      if (getCurrentShip().id === 'mk4') {
-        game.bars = [];
-        game.drones = [];
-        addFloatText(player.x, player.y - 48 * uiScale, 'AEGIS EMP!', '#ffd700');
-      }
-      return false;
-    }
-    endGame(reason);
-    return true;
-  }
-
-  /* ================= UPDATE LOOP ================= */
-  function update(dt) {
-    game.gridOffset = (game.gridOffset + dt * (game.mode === 'playing' ? 140 + game.level * 12 : 55)) % (48 * uiScale);
-
-    if (game.shake > 0) game.shake = Math.max(0, game.shake - dt * 35);
-
-    if (game.mode !== 'playing') return;
-
-    const ship = getCurrentShip();
-    game.time += dt;
-
-    // Progressione: 15 secondi per livello
-    const newLevel = Math.floor(game.time / 15) + 1;
-    if (newLevel > game.level) {
-      game.level = newLevel;
-      addFloatText(W * 0.5, H * 0.25, 'LIVELLO ' + game.level, '#00f3ff');
-    }
-
-    const timeScale = game.slowMoTimer > 0 ? 0.48 : 1.0;
-    const effDt = dt * timeScale;
-
-    if (player.invulnTimer > 0) player.invulnTimer -= dt;
-    if (player.dashCooldown > 0) player.dashCooldown -= dt;
-    if (game.slowMoTimer > 0) game.slowMoTimer -= dt;
-    if (game.magnetTimer > 0) game.magnetTimer -= dt;
-
-    if (game.overdriveTimer > 0) {
-      game.overdriveTimer -= dt;
-      if (game.overdriveTimer <= 0) {
-        game.mult = 4.0;
-        game.odCharge = 0;
-      }
-    }
-
-    // Punti sopravvivenza
-    game.score += dt * (22 + game.level * 5) * game.mult * ship.scoreMult;
-
-    // Movimento Player
-    if (player.dashTimer > 0) {
-      player.dashTimer -= dt;
-      player.x += player.vx * dt;
-      player.y += player.vy * dt;
-    } else {
-      let kx = 0, ky = 0;
-      if (keys['ArrowLeft'] || keys['KeyA']) kx -= 1;
-      if (keys['ArrowRight'] || keys['KeyD']) kx += 1;
-      if (keys['ArrowUp'] || keys['KeyW']) ky -= 1;
-      if (keys['ArrowDown'] || keys['KeyS']) ky += 1;
-
-      if (kx !== 0 || ky !== 0) {
-        const len = Math.hypot(kx, ky);
-        const speed = 430;
-        player.x += (kx / len) * speed * dt;
-        player.y += (ky / len) * speed * dt;
-      } else if (player.targetX !== null && player.targetY !== null) {
-        const dx = player.targetX - player.x;
-        const dy = player.targetY - player.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 1) {
-          const step = Math.min(dist, dist * 14 * dt + 120 * dt);
-          player.x += (dx / dist) * step;
-          player.y += (dy / dist) * step;
-        }
-      }
-    }
-
-    // Limiti arena
-    const pad = 20 * uiScale;
-    player.x = Math.max(pad, Math.min(W - pad, player.x));
-    player.y = Math.max(pad + 56, Math.min(H - pad, player.y));
-
-    player.trail.push({ x: player.x, y: player.y, life: 0.22 });
-    for (let i = player.trail.length - 1; i >= 0; i--) {
-      player.trail[i].life -= dt;
-      if (player.trail[i].life <= 0) player.trail.splice(i, 1);
-    }
-
-    /* ---------- SPAWN ENTITÀ ---------- */
-    // 1. Barriere (dimensioni scalate su mobile)
-    game.spawnTimers.bar -= effDt;
-    if (game.spawnTimers.bar <= 0) {
-      const interval = Math.max(0.36, 1.15 - game.level * 0.036);
-      game.spawnTimers.bar = interval;
-      const bw = Math.min(W * 0.44, (75 + Math.random() * (85 + game.level * 3)) * Math.min(1.25, uiScale));
-      const bx = Math.random() * (W - bw);
-      const oscillating = game.level >= 6 && Math.random() < Math.min(0.65, (game.level - 5) * 0.07);
-      game.bars.push({
-        x: bx,
-        y: -28 * uiScale,
-        w: bw,
-        h: 16 * uiScale,
-        vy: 195 + game.level * 16 + Math.random() * 45,
-        vx: oscillating ? (Math.random() < 0.5 ? -1 : 1) * (55 + game.level * 4) : 0,
-        grazed: false
-      });
-    }
-
-    // 2. Nuclei (economia bilanciata: max 3 simultanei, ogni ~3.2s)
-    game.spawnTimers.core -= dt;
-    if (game.spawnTimers.core <= 0) {
-      game.spawnTimers.core = 3.2;
-      if (game.cores.length < 3) {
-        const margin = 40 * uiScale;
-        game.cores.push({
-          x: margin + Math.random() * Math.max(40, W - margin * 2),
-          y: -22 * uiScale,
-          vy: 140 + Math.random() * 40,
-          r: 10.5 * uiScale
-        });
-      }
-    }
-
-    // 3. Laser a caricamento (dopo 2.5s sicuri)
-    if (game.time > 2.5) {
-      game.spawnTimers.laser -= effDt;
-      if (game.spawnTimers.laser <= 0) {
-        game.spawnTimers.laser = Math.max(1.8, 4.6 - game.level * 0.12);
-        const count = game.level >= 10 && Math.random() < 0.45 ? 2 : 1;
-        for (let k = 0; k < count; k++) {
-          const horiz = Math.random() < 0.65;
-          let pos = horiz ? (90 + Math.random() * (H - 160)) : (50 + Math.random() * (W - 100));
-          if (horiz && Math.abs(pos - player.y) < 75 * uiScale) pos = (pos + 140) % (H - 120) + 80;
-          if (!horiz && Math.abs(pos - player.x) < 75 * uiScale) pos = (pos + 140) % (W - 100) + 50;
-          const warnTime = Math.max(0.85, 1.35 - game.level * 0.018);
-          game.lasers.push({
-            horiz,
-            pos,
-            warn: warnTime,
-            maxWarn: warnTime,
-            fire: 0.36,
-            grazed: false
-          });
-        }
-      }
-    }
-
-    // 4. Droni inseguitori con preavviso olografico dai bordi
-    if (game.time > 2.8) {
-      game.spawnTimers.drone -= effDt;
-      if (game.spawnTimers.drone <= 0) {
-        game.spawnTimers.drone = Math.max(2.1, 5.4 - game.level * 0.14);
-        const elite = game.level >= 12 && Math.random() < 0.45;
-        const side = Math.floor(Math.random() * 3);
-        let dx = W * 0.5, dy = 24 * uiScale;
-        if (side === 0) { dx = 30 + Math.random() * (W - 60); dy = 24 * uiScale; }
-        else if (side === 1) { dx = 24 * uiScale; dy = 80 + Math.random() * (H * 0.55); }
-        else { dx = W - 24 * uiScale; dy = 80 + Math.random() * (H * 0.55); }
-
-        game.drones.push({
-          x: dx,
-          y: dy,
-          ghost: 0.95,
-          life: elite ? 5.2 : 4.2,
-          speed: (elite ? 215 : 155) + game.level * 4,
-          elite,
-          r: 12.5 * uiScale
-        });
-      }
-    }
-
-    // 5. Power-up (Scudo, EMP, Magnete)
-    game.spawnTimers.powerup -= dt;
-    if (game.spawnTimers.powerup <= 0) {
-      game.spawnTimers.powerup = 11 + Math.random() * 5;
-      const types = ['shield', 'emp', 'magnet'];
-      const type = types[Math.floor(Math.random() * types.length)];
-      const margin = 45 * uiScale;
-      game.powerups.push({
-        x: margin + Math.random() * Math.max(40, W - margin * 2),
-        y: -24 * uiScale,
-        vy: 125,
-        type,
-        r: 13.5 * uiScale
-      });
-    }
-
-    /* ---------- AGGIORNAMENTO & COLLISIONI ---------- */
-    const grazeDist = 26 * ship.grazeRadiusMult * uiScale;
-
-    // Barriere
-    for (let i = game.bars.length - 1; i >= 0; i--) {
-      const b = game.bars[i];
-      b.y += b.vy * effDt;
-      if (b.vx !== 0) {
-        b.x += b.vx * effDt;
-        if (b.x < 8 || b.x + b.w > W - 8) b.vx *= -1;
-      }
-
-      const closestX = Math.max(b.x, Math.min(player.x, b.x + b.w));
-      const closestY = Math.max(b.y, Math.min(player.y, b.y + b.h));
-      const dist = Math.hypot(player.x - closestX, player.y - closestY);
-
-      if (dist < player.coreRadius) {
-        if (game.overdriveTimer > 0) {
-          spawnBurst(closestX, closestY, '#ffd700', 14);
-          game.score += 120 * ship.scoreMult;
-          game.bars.splice(i, 1);
-          continue;
-        } else if (absorbHit('Collisione con barriera al plasma.')) {
-          return;
-        }
-      } else if (!b.grazed && dist < player.coreRadius + grazeDist && b.y > 40) {
-        b.grazed = true;
-        triggerGraze(player.x, player.y);
-      }
-
-      if (b.y > H + 40 * uiScale) game.bars.splice(i, 1);
-    }
-
-    // Nuclei
-    const magnetRange = Math.max(ship.passiveMagnet * uiScale, game.magnetTimer > 0 ? 290 * uiScale : 0);
-    for (let i = game.cores.length - 1; i >= 0; i--) {
-      const c = game.cores[i];
-      c.y += c.vy * effDt;
-      const d = Math.hypot(player.x - c.x, player.y - c.y);
-      if (magnetRange > 0 && d < magnetRange && d > 1) {
-        c.x += ((player.x - c.x) / d) * 340 * dt;
-        c.y += ((player.y - c.y) / d) * 340 * dt;
-      }
-      if (d < player.visualRadius + c.r) {
-        game.runCores += 1;
-        game.mult = Math.min(12, +(game.mult + 0.5).toFixed(1));
-        game.score += 100 * game.mult * ship.scoreMult;
-        if (game.mult >= 12 && game.overdriveTimer <= 0) {
-          game.overdriveTimer = ship.odDur;
-          addFloatText(player.x, player.y - 32 * uiScale, 'OVERDRIVE ATTIVO!', '#ffd700');
-        }
-        audio.sfxCore();
-        spawnBurst(c.x, c.y, '#ffd700', 10);
-        game.cores.splice(i, 1);
-        continue;
-      }
-      if (c.y > H + 30 * uiScale) game.cores.splice(i, 1);
-    }
-
-    // Laser
-    const laserHalfHit = 5.5 * (1 + (uiScale - 1) * 0.4);
-    for (let i = game.lasers.length - 1; i >= 0; i--) {
-      const l = game.lasers[i];
-      if (l.warn > 0) {
-        l.warn -= effDt;
-      } else {
-        l.fire -= effDt;
-        const dist = l.horiz ? Math.abs(player.y - l.pos) : Math.abs(player.x - l.pos);
-        if (dist < player.coreRadius + laserHalfHit) {
-          if (game.overdriveTimer <= 0 && absorbHit('Colpito da raggio laser ad alta energia.')) {
-            return;
-          }
-        } else if (!l.grazed && dist < player.coreRadius + laserHalfHit + grazeDist) {
-          l.grazed = true;
-          triggerGraze(player.x, player.y);
-        }
-        if (l.fire <= 0) game.lasers.splice(i, 1);
-      }
-    }
-
-    // Droni
-    for (let i = game.drones.length - 1; i >= 0; i--) {
-      const dr = game.drones[i];
-      if (dr.ghost > 0) {
-        dr.ghost -= effDt;
-        continue;
-      }
-      dr.life -= effDt;
-      const dx = player.x - dr.x;
-      const dy = player.y - dr.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > 1) {
-        dr.x += (dx / dist) * dr.speed * effDt;
-        dr.y += (dy / dist) * dr.speed * effDt;
-      }
-      if (dist < player.coreRadius + dr.r * 0.85) {
-        if (game.overdriveTimer > 0) {
-          spawnBurst(dr.x, dr.y, '#ffd700', 16);
-          game.score += 180 * ship.scoreMult;
-          game.drones.splice(i, 1);
-          continue;
-        } else if (absorbHit('Intercettato da drone inseguitore.')) {
-          return;
-        }
-      }
-      if (dr.life <= 0) {
-        spawnBurst(dr.x, dr.y, dr.elite ? '#a855f7' : '#ff007f', 12);
-        game.drones.splice(i, 1);
-      }
-    }
-
-    // Power-up
-    for (let i = game.powerups.length - 1; i >= 0; i--) {
-      const p = game.powerups[i];
-      p.y += p.vy * dt;
-      const d = Math.hypot(player.x - p.x, player.y - p.y);
-      if (d < player.visualRadius + p.r) {
-        audio.sfxPowerup();
-        if (p.type === 'shield') {
-          player.shield = true;
-          addFloatText(p.x, p.y - 22 * uiScale, 'SCUDO ATTIVO', '#00f3ff');
-        } else if (p.type === 'emp') {
-          game.slowMoTimer = 4.2 * ship.powerupDurMult;
-          addFloatText(p.x, p.y - 22 * uiScale, 'EMP SLOW-MO', '#a855f7');
-        } else if (p.type === 'magnet') {
-          game.magnetTimer = 6.0 * ship.powerupDurMult;
-          addFloatText(p.x, p.y - 22 * uiScale, 'MAGNETE NUCLEI', '#10b981');
-        }
-        spawnBurst(p.x, p.y, '#ffffff', 14);
-        game.powerups.splice(i, 1);
-        continue;
-      }
-      if (p.y > H + 30 * uiScale) game.powerups.splice(i, 1);
-    }
-
-    // Particelle e testi fluttuanti
-    for (let i = game.particles.length - 1; i >= 0; i--) {
-      const pt = game.particles[i];
-      pt.x += pt.vx * dt;
-      pt.y += pt.vy * dt;
-      pt.life -= dt;
-      if (pt.life <= 0) game.particles.splice(i, 1);
-    }
-    for (let i = game.floatTexts.length - 1; i >= 0; i--) {
-      const ft = game.floatTexts[i];
-      ft.y -= 42 * uiScale * dt;
-      ft.life -= dt;
-      if (ft.life <= 0) game.floatTexts.splice(i, 1);
-    }
-
-    updateHUD();
-  }
-
-  function triggerGraze(x, y) {
-    const ship = getCurrentShip();
-    const pts = Math.round(150 * ship.grazeBonusMult * ship.scoreMult);
-    game.score += pts;
-    player.dashCooldown = Math.max(0, player.dashCooldown - 0.55);
-    audio.sfxGraze();
-    addFloatText(x, y - 26 * uiScale, '+' + pts + ' GRAZE!', '#38bdf8');
-  }
-
-  function updateHUD() {
-    document.getElementById('hud-score').textContent = Math.floor(game.score).toLocaleString('it-IT');
-    document.getElementById('hud-mult').textContent = 'x' + game.mult.toFixed(1) + ' • LV. ' + game.level;
-    document.getElementById('hud-cores').textContent = game.runCores;
-
-    const ship = getCurrentShip();
-    const maxCd = 2.6 * ship.dashCdMult;
-    const dashPct = player.dashCooldown <= 0 ? 100 : Math.max(0, (1 - player.dashCooldown / maxCd) * 100);
-    document.getElementById('dash-bar').style.width = dashPct + '%';
-    document.getElementById('dash-txt').textContent = dashPct >= 100 ? 'PRONTO' : Math.ceil(player.dashCooldown * 10) / 10 + 's';
-
-    const odPct = game.overdriveTimer > 0
-      ? (game.overdriveTimer / ship.odDur) * 100
-      : Math.min(100, ((game.mult - 1) / 11) * 100);
-    document.getElementById('od-bar').style.width = odPct + '%';
-    document.getElementById('od-txt').textContent = game.overdriveTimer > 0 ? 'ATTIVO!' : Math.round(odPct) + '%';
-  }
-
-  /* ================= RENDERING SCALATO SU CANVAS ================= */
-  function draw() {
-    ctx.save();
-    if (game.shake > 0) {
-      ctx.translate((Math.random() - 0.5) * game.shake, (Math.random() - 0.5) * game.shake);
-    }
-
-    // Sfondo
-    ctx.fillStyle = game.slowMoTimer > 0 ? '#0b071c' : '#070711';
-    ctx.fillRect(0, 0, W, H);
-
-    // Griglia Synthwave scalata
-    ctx.strokeStyle = game.overdriveTimer > 0 ? 'rgba(255, 215, 0, 0.14)' : 'rgba(0, 243, 255, 0.08)';
-    ctx.lineWidth = 1;
-    const step = 48 * uiScale;
-    for (let x = 0; x < W; x += step) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, H);
-      ctx.stroke();
-    }
-    for (let y = game.gridOffset - step; y < H; y += step) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(W, y);
-      ctx.stroke();
-    }
-
-    if (game.mode === 'playing') {
-      // Laser
-      game.lasers.forEach(l => {
-        if (l.warn > 0) {
-          ctx.strokeStyle = 'rgba(255, 0, 127, 0.5)';
-          ctx.setLineDash([8 * uiScale, 8 * uiScale]);
-          ctx.lineWidth = 2 * uiScale;
-          ctx.beginPath();
-          if (l.horiz) { ctx.moveTo(0, l.pos); ctx.lineTo(W, l.pos); }
-          else { ctx.moveTo(l.pos, 0); ctx.lineTo(l.pos, H); }
-          ctx.stroke();
-          ctx.setLineDash([]);
-        } else {
-          ctx.shadowBlur = 18 * uiScale;
-          ctx.shadowColor = '#ff007f';
-          ctx.strokeStyle = '#ff007f';
-          ctx.lineWidth = 12 * uiScale;
-          ctx.beginPath();
-          if (l.horiz) { ctx.moveTo(0, l.pos); ctx.lineTo(W, l.pos); }
-          else { ctx.moveTo(l.pos, 0); ctx.lineTo(l.pos, H); }
-          ctx.stroke();
-
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 4 * uiScale;
-          ctx.stroke();
-          ctx.shadowBlur = 0;
-        }
-      });
-
-      // Barriere
-      game.bars.forEach(b => {
-        ctx.shadowBlur = 14 * uiScale;
-        ctx.shadowColor = b.vx !== 0 ? '#a855f7' : '#ff007f';
-        ctx.fillStyle = b.vx !== 0 ? '#a855f7' : '#ff007f';
-        ctx.fillRect(b.x, b.y, b.w, b.h);
-        ctx.fillStyle = 'rgba(255,255,255,0.68)';
-        ctx.fillRect(b.x + 3 * uiScale, b.y + 4 * uiScale, Math.max(0, b.w - 6 * uiScale), 4 * uiScale);
-        ctx.shadowBlur = 0;
-      });
-
-      // Nuclei
-      game.cores.forEach(c => {
-        ctx.shadowBlur = 14 * uiScale;
-        ctx.shadowColor = '#ffd700';
-        ctx.fillStyle = '#ffd700';
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath();
-        ctx.arc(c.x - 2 * uiScale, c.y - 2 * uiScale, 3.6 * uiScale, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      });
-
-      // Power-up
-      game.powerups.forEach(p => {
-        const col = p.type === 'shield' ? '#00f3ff' : (p.type === 'emp' ? '#a855f7' : '#10b981');
-        const sym = p.type === 'shield' ? 'S' : (p.type === 'emp' ? 'E' : 'M');
-        ctx.shadowBlur = 14 * uiScale;
-        ctx.shadowColor = col;
-        ctx.strokeStyle = col;
-        ctx.lineWidth = 2.6 * uiScale;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold ' + Math.round(13 * uiScale) + 'px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(sym, p.x, p.y);
-        ctx.shadowBlur = 0;
-      });
-
-      // Droni
-      game.drones.forEach(dr => {
-        ctx.save();
-        ctx.translate(dr.x, dr.y);
-        if (dr.ghost > 0) {
-          ctx.globalAlpha = 0.45;
-          ctx.strokeStyle = '#00f3ff';
-          ctx.lineWidth = 2 * uiScale;
-          ctx.setLineDash([4 * uiScale, 4 * uiScale]);
-          ctx.beginPath();
-          ctx.arc(0, 0, dr.r + 5 * uiScale, 0, Math.PI * 2);
-          ctx.stroke();
-        } else {
-          const col = dr.elite ? '#a855f7' : '#ff3b30';
-          ctx.shadowBlur = 14 * uiScale;
-          ctx.shadowColor = col;
-          ctx.fillStyle = col;
-          ctx.beginPath();
-          ctx.moveTo(0, -dr.r);
-          ctx.lineTo(dr.r, 0);
-          ctx.lineTo(0, dr.r);
-          ctx.lineTo(-dr.r, 0);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
-      });
-
-      // Scia Player scalata
-      const ship = getCurrentShip();
-      const shipColor = game.overdriveTimer > 0 ? '#ffd700' : ship.color;
-      player.trail.forEach(t => {
-        ctx.fillStyle = shipColor;
-        ctx.globalAlpha = Math.max(0, t.life * 1.4);
-        ctx.beginPath();
-        ctx.arc(t.x, t.y, 7.5 * uiScale, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-
-      // Player Ship scalata con uiScale
-      ctx.save();
-      ctx.translate(player.x, player.y);
-      if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 18) % 2 === 0) {
-        ctx.globalAlpha = 0.55;
-      }
-      ctx.shadowBlur = 18 * uiScale;
-      ctx.shadowColor = shipColor;
-      ctx.strokeStyle = shipColor;
-      ctx.fillStyle = 'rgba(10, 15, 30, 0.88)';
-      ctx.lineWidth = 2.6 * uiScale;
-
-      ctx.beginPath();
-      if (ship.id === 'mk2') {
-        ctx.moveTo(0, -21 * uiScale);
-        ctx.lineTo(16 * uiScale, 15 * uiScale);
-        ctx.lineTo(0, 8 * uiScale);
-        ctx.lineTo(-16 * uiScale, 15 * uiScale);
-      } else if (ship.id === 'mk3') {
-        ctx.moveTo(0, -21 * uiScale);
-        ctx.lineTo(19 * uiScale, 6 * uiScale);
-        ctx.lineTo(8.5 * uiScale, 17 * uiScale);
-        ctx.lineTo(-8.5 * uiScale, 17 * uiScale);
-        ctx.lineTo(-19 * uiScale, 6 * uiScale);
-      } else if (ship.id === 'mk4') {
-        for (let a = 0; a < 6; a++) {
-          const ang = (a * Math.PI) / 3 - Math.PI / 2;
-          const px = Math.cos(ang) * 18 * uiScale;
-          const py = Math.sin(ang) * 18 * uiScale;
-          if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-        }
-      } else {
-        ctx.arc(0, 0, 16 * uiScale, 0, Math.PI * 2);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Nucleo centrale (Hitbox reale)
-      ctx.fillStyle = '#ffffff';
-      ctx.beginPath();
-      ctx.arc(0, 0, player.coreRadius, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Scudo visivo
-      if (player.shield) {
-        ctx.strokeStyle = '#00f3ff';
-        ctx.lineWidth = 2.2 * uiScale;
-        ctx.beginPath();
-        ctx.arc(0, 0, 25 * uiScale, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // Particelle
-    game.particles.forEach(pt => {
-      ctx.fillStyle = pt.color;
-      ctx.globalAlpha = Math.max(0, pt.life * 1.5);
-      ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
-    });
-    ctx.globalAlpha = 1;
-
-    // Testi fluttuanti scalati su mobile
-    game.floatTexts.forEach(ft => {
-      ctx.fillStyle = ft.color;
-      ctx.globalAlpha = Math.max(0, ft.life);
-      ctx.font = 'bold ' + Math.round(14 * uiScale) + 'px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(ft.text, ft.x, ft.y);
-    });
-    ctx.globalAlpha = 1;
-
-    ctx.restore();
-  }
-
-  let lastFrame = performance.now();
-  function loop(now) {
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
-    lastFrame = now;
-    update(dt);
-    draw();
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-
-  /* ================= UI, REGOLE, HANGAR & MODALI ================= */
-  function refreshMenuUI() {
-    document.getElementById('menu-best').textContent = stateData.bestScore.toLocaleString('it-IT');
-    document.getElementById('menu-cores').textContent = stateData.cores.toLocaleString('it-IT');
-    document.getElementById('menu-maxlv').textContent = stateData.maxLevel;
-
-    const startBtn = document.getElementById('btn-start');
-    const dot = document.getElementById('rules-dot');
-    if (stateData.rulesAccepted) {
-      startBtn.textContent = 'GIOCA';
-      startBtn.classList.remove('locked');
-      dot.classList.add('ok');
-    } else {
-      startBtn.textContent = 'ACCETTA LE REGOLE PER GIOCARE';
-      startBtn.classList.add('locked');
-      dot.classList.remove('ok');
-    }
-  }
-
-  function handleStartClick() {
-    if (!stateData.rulesAccepted) {
-      openModal('modal-rules');
-      return;
-    }
-    startNewGame();
-  }
-
-  function openModal(id) {
-    document.getElementById(id).classList.add('open');
-  }
-  function closeModal(id) {
-    document.getElementById(id).classList.remove('open');
-  }
-
-  document.querySelectorAll('.close-modal').forEach(btn => {
-    btn.addEventListener('click', () => closeModal(btn.dataset.close));
-  });
-
-  document.getElementById('btn-start').addEventListener('click', handleStartClick);
-  document.getElementById('btn-retry').addEventListener('click', startNewGame);
-  document.getElementById('btn-go-menu').addEventListener('click', () => {
-    game.mode = 'menu';
-    document.getElementById('gameover-overlay').style.display = 'none';
-    document.getElementById('menu-overlay').style.display = 'flex';
-    refreshMenuUI();
-  });
-
-  document.getElementById('btn-rules').addEventListener('click', () => openModal('modal-rules'));
-  document.getElementById('btn-accept-rules').addEventListener('click', () => {
-    stateData.rulesAccepted = true;
-    saveState();
-    refreshMenuUI();
-    closeModal('modal-rules');
-  });
-
-  // Hangar
-  function renderHangar() {
-    document.getElementById('hangar-cores').textContent = stateData.cores.toLocaleString('it-IT');
-    const list = document.getElementById('ship-list');
-    list.innerHTML = '';
-    SHIPS.forEach(s => {
-      const owned = stateData.unlocked.includes(s.id);
-      const equipped = stateData.equipped === s.id;
-      const card = document.createElement('div');
-      card.className = 'ship-card' + (equipped ? ' equipped' : '');
-
-      let btnClass = 'locked';
-      let btnLabel = s.cost + ' NUCLEI';
-      if (equipped) { btnClass = 'active'; btnLabel = 'IN USO'; }
-      else if (owned) { btnClass = 'equip'; btnLabel = 'EQUIPAGGIA'; }
-      else if (stateData.cores >= s.cost) { btnClass = 'buy'; btnLabel = 'SBLOCCA (' + s.cost + ')'; }
-
-      card.innerHTML = `
-        <div class="ship-info">
-          <h3 style="color:${s.color};">${s.name}</h3>
-          <p>${s.desc}</p>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+    <!-- ==================== 1. NAVBAR FISSA TRASLUCIDA ==================== -->
+    <nav class="fixed top-0 inset-x-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-cyan-500/25">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Logo -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span class="w-3.5 h-3.5 rotate-45 bg-gradient-to-tr from-cyan-400 to-pink-500 shadow-[0_0_12px_#00f3ff] group-hover:rotate-90 transition-transform"></span>
+                <span class="font-arcade font-black text-base sm:text-lg tracking-wider text-white">
+                    NEON <span class="text-cyan-400">DODGE</span>
+                </span>
+                <span class="hidden sm:inline-block font-arcade text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold">
+                    v1.7.4
+                </span>
+            </a>
+
+            <!-- Link Sezioni -->
+            <div class="hidden md:flex items-center gap-6 text-xs font-arcade font-bold tracking-wider uppercase text-slate-300">
+                <a href="#tutorial" class="hover:text-cyan-400 transition">Tutorial</a>
+                <a href="#schermate" class="hover:text-cyan-400 transition">Schermate</a>
+                <a href="#hangar" class="hover:text-cyan-400 transition">Hangar</a>
+                <a href="#regole" class="hover:text-cyan-400 transition">Regole</a>
+            </div>
+
+            <!-- Pulsante Gioca Ora -->
+            <div class="flex items-center gap-2">
+                <a href="game.html" class="btn-play-glow px-4 sm:px-5 py-2 rounded-xl font-arcade font-black text-xs sm:text-sm tracking-wider text-slate-950 uppercase">
+                    GIOCA ORA
+                </a>
+            </div>
         </div>
-        <button class="ship-action ${btnClass}">${btnLabel}</button>
-      `;
-      const actionBtn = card.querySelector('button');
-      actionBtn.addEventListener('click', () => {
-        if (equipped) return;
-        if (owned) {
-          stateData.equipped = s.id;
-          saveState();
-          renderHangar();
-        } else if (stateData.cores >= s.cost) {
-          stateData.cores -= s.cost;
-          stateData.unlocked.push(s.id);
-          stateData.equipped = s.id;
-          saveState();
-          audio.sfxPowerup();
-          refreshMenuUI();
-          renderHangar();
+
+        <!-- Menu rapido mobile -->
+        <div class="flex md:hidden items-center justify-around py-1.5 px-2 border-t border-slate-800/80 bg-slate-950/90 text-[10px] font-arcade font-bold tracking-wider uppercase text-slate-400">
+            <a href="#tutorial" class="hover:text-cyan-400 py-0.5">Tutorial</a>
+            <a href="#schermate" class="hover:text-cyan-400 py-0.5">Schermate</a>
+            <a href="#hangar" class="hover:text-cyan-400 py-0.5">Hangar</a>
+            <a href="#regole" class="hover:text-cyan-400 py-0.5">Regole</a>
+        </div>
+    </nav>
+
+    <!-- ==================== 2. HERO SECTION CON PARALLASSE ==================== -->
+    <header id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16 px-4">
+        <!-- Layer 1: Cielo stellato & bagliori -->
+        <div id="p-stars" class="parallax-layer absolute inset-0 pointer-events-none">
+            <div class="absolute top-16 left-[12%] w-72 h-72 rounded-full bg-cyan-500/15 blur-[110px]"></div>
+            <div class="absolute bottom-24 right-[10%] w-80 h-80 rounded-full bg-pink-600/20 blur-[120px]"></div>
+            <canvas id="starfieldCanvas" class="w-full h-full opacity-80"></canvas>
+        </div>
+
+        <!-- Layer 2: Sole Synthwave al tramonto -->
+        <div id="p-sun" class="parallax-layer absolute top-[18%] sm:top-[15%] left-1/2 -translate-x-1/2 pointer-events-none">
+            <div class="synth-sun w-56 h-56 sm:w-80 sm:h-80 rounded-full opacity-90"></div>
+        </div>
+
+        <!-- Layer 3: Orizzonte & Griglia 3D Prospettica -->
+        <div id="p-grid" class="parallax-layer absolute inset-x-0 bottom-0 h-[44vh] pointer-events-none">
+            <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-pink-500 to-transparent shadow-[0_0_20px_#ff007f]"></div>
+            <div class="perspective-grid-wrap relative w-full h-full bg-gradient-to-b from-[#130826]/90 to-[#070711]">
+                <div class="perspective-grid"></div>
+            </div>
+        </div>
+
+        <!-- Layer 4: Contenuto Principale Hero -->
+        <div id="p-content" class="parallax-layer relative z-10 max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85 border border-pink-500/45 text-pink-300 font-arcade text-xs font-bold tracking-widest uppercase mb-5 shadow-lg">
+                <span>Overdrive Edition</span>
+                <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px]">v1.7.4</span>
+            </div>
+
+            <h1 class="font-arcade text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
+                NEON <span class="text-cyan-400 neon-cyan">DODGE</span><br>
+                <span class="text-2xl sm:text-4xl md:text-5xl bg-gradient-to-r from-pink-500 via-purple-400 to-amber-300 bg-clip-text text-transparent">
+                    // OVERDRIVE
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-lg mb-8 leading-relaxed bg-slate-950/60 backdrop-blur-sm px-4 py-3 rounded-2xl border border-white/10">
+                Riflessi puri ad alta tensione. Sfiora i raggi laser per caricare il bonus <strong class="text-cyan-300">GRAZE</strong>, attiva il <strong class="text-pink-400">DASH invulnerabile</strong> e sopravvivi fino all'endgame oltre il <strong class="text-amber-300">Livello 25</strong> con colonna sonora synthwave procedurale.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="game.html" class="btn-play-glow w-full sm:w-auto px-8 py-4 rounded-2xl font-arcade font-black text-base sm:text-lg tracking-wider text-slate-950 uppercase">
+                    &#9654; GIOCA ORA
+                </a>
+                <a href="#tutorial" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-950/85 hover:bg-slate-900 border border-cyan-400/50 text-cyan-300 font-arcade font-bold text-sm sm:text-base tracking-wider uppercase transition">
+                    TUTORIAL GUIDATO
+                </a>
+            </div>
+
+            <!-- Pillole Caratteristiche -->
+            <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto text-xs">
+                <div class="glass-panel rounded-xl py-2.5 px-3">
+                    <span class="block font-arcade font-bold text-cyan-400">60 FPS</span>
+                    <span class="text-slate-400">Motore HTML5 Canvas</span>
+                </div>
+                <div class="glass-panel rounded-xl py-2.5 px-3">
+                    <span class="block font-arcade font-bold text-pink-400">LV. 25+</span>
+                    <span class="text-slate-400">Endgame Scalabile</span>
+                </div>
+                <div class="glass-panel rounded-xl py-2.5 px-3">
+                    <span class="block font-arcade font-bold text-amber-400">4 TELAI</span>
+                    <span class="text-slate-400">Poteri Unici Hangar</span>
+                </div>
+                <div class="glass-panel rounded-xl py-2.5 px-3">
+                    <span class="block font-arcade font-bold text-emerald-400">PWA READY</span>
+                    <span class="text-slate-400">Desktop &amp; Smartphone</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 3. TUTORIAL INTERATTIVO GUIDATO (4 STEP) ==================== -->
+    <section id="tutorial" class="relative py-20 px-4 sm:px-6 border-t border-cyan-500/20 bg-gradient-to-b from-[#070711] via-[#0b0d21] to-[#070711]">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-cyan-400">Addestramento Pilota</span>
+                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-cyan">
+                    SIMULATORE DI VOLO INTERATTIVO
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
+                    Prova direttamente qui le 4 meccaniche fondamentali prima di lanciarti nell'arena reale.
+                </p>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-4 sm:p-6 md:p-8 border border-cyan-400/35">
+                <!-- Barra Step -->
+                <div class="grid grid-cols-4 gap-2 mb-6" id="tut-step-pills">
+                    <button type="button" data-step="0" class="tut-tab py-2 px-2 rounded-xl font-arcade text-[10px] sm:text-xs font-bold uppercase border transition cursor-pointer">
+                        1. Nucleo
+                    </button>
+                    <button type="button" data-step="1" class="tut-tab py-2 px-2 rounded-xl font-arcade text-[10px] sm:text-xs font-bold uppercase border transition cursor-pointer">
+                        2. Graze
+                    </button>
+                    <button type="button" data-step="2" class="tut-tab py-2 px-2 rounded-xl font-arcade text-[10px] sm:text-xs font-bold uppercase border transition cursor-pointer">
+                        3. Dash
+                    </button>
+                    <button type="button" data-step="3" class="tut-tab py-2 px-2 rounded-xl font-arcade text-[10px] sm:text-xs font-bold uppercase border transition cursor-pointer">
+                        4. Overdrive
+                    </button>
+                </div>
+
+                <!-- Area Simulatore -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Canvas Arena Interattiva -->
+                    <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-cyan-500/40 bg-[#060612] h-[300px] sm:h-[340px] shadow-inner">
+                        <canvas id="tutorialCanvas"></canvas>
+
+                        <!-- Badge stato in sovrimpressione -->
+                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                            <span id="tut-hud-badge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-cyan-400/40 font-arcade text-[10px] sm:text-xs font-bold text-cyan-300">
+                                STEP 1 / 4
+                            </span>
+                            <span id="tut-goal-badge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-amber-400/40 font-arcade text-[10px] sm:text-xs font-bold text-amber-300">
+                                Obiettivo: Muovi la navicella
+                            </span>
+                        </div>
+
+                        <!-- Pulsante Dash Touch dentro la demo -->
+                        <button id="tut-dash-btn" type="button" class="hidden absolute bottom-3 right-3 w-14 h-14 rounded-full bg-cyan-500/25 border-2 border-cyan-400 text-cyan-300 font-arcade font-bold text-[11px] shadow-lg active:scale-90 transition cursor-pointer">
+                            DASH
+                        </button>
+                    </div>
+
+                    <!-- Pannello Spiegazione & Controlli Step -->
+                    <div class="lg:col-span-5 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="inline-block px-2.5 py-0.5 rounded bg-pink-500/15 border border-pink-500/40 text-pink-300 font-arcade text-[10px] font-bold uppercase mb-2" id="tut-tag">
+                                Meccanica Base
+                            </div>
+                            <h3 id="tut-title" class="font-arcade text-xl sm:text-2xl font-black text-white mb-2">
+                                Movimento &amp; Nucleo Hitbox
+                            </h3>
+                            <p id="tut-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
+                                Muovi la navicella con il <strong>Mouse</strong>, il <strong>Dito (Touch)</strong> o i tasti <strong>WASD / Frecce</strong>. Nota il piccolo <strong>puntino bianco centrale</strong>: solo quello è la tua hitbox reale in stile Bullet-Hell!
+                            </p>
+
+                            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 space-y-1.5 mb-5">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-cyan-400 font-bold">&#9670; Desktop:</span>
+                                    <span id="tut-ctrl-desk">Muovi il cursore o usa WASD / Frecce</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-pink-400 font-bold">&#9670; Mobile:</span>
+                                    <span id="tut-ctrl-mob">Trascina il dito sullo schermo</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pulsanti Navigazione Step -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="tut-prev-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-arcade text-xs font-bold uppercase transition cursor-pointer">
+                                &larr; Prec.
+                            </button>
+                            <button id="tut-reset-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-arcade text-xs font-bold uppercase transition cursor-pointer">
+                                &#8635; Riprova
+                            </button>
+                            <button id="tut-next-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-arcade text-xs font-black uppercase transition cursor-pointer">
+                                Step Successivo &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. GALLERIA SCHERMATE ANIMATE (SHOWCASE) ==================== -->
+    <section id="schermate" class="relative py-20 px-4 sm:px-6 border-t border-pink-500/20 overflow-hidden">
+        <!-- Decorazione Parallasse Sfondo -->
+        <div id="p-showcase-orb" class="parallax-layer absolute -right-24 top-20 w-96 h-96 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="text-center mb-12">
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-pink-400">Anteprima Live</span>
+                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-pink">
+                    SCHERMATE &amp; FASI DI GIOCO
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
+                    Ogni livello dura 15 secondi e introduce pattern sempre più intensi fino all'endgame oltre il Livello 25.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card Schermata 1 -->
+                <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col">
+                    <div class="relative h-52 bg-[#060612] border-b border-cyan-500/25">
+                        <canvas id="previewCanvas1"></canvas>
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-cyan-400/50 font-arcade text-[10px] font-bold text-cyan-300">
+                            LV. 1 — LV. 5
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-arcade text-base font-bold text-white mb-1.5">Arena Classica &amp; Nuclei</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                Schiva le barriere al plasma in discesa, raccogli i <strong>Nuclei Dorati</strong> per far salire il moltiplicatore combo e sblocca nuovi telai nell'Hangar.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-arcade text-cyan-400">
+                            <span>Spawn Safe-Zone</span>
+                            <span>+100 pt × Combo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Schermata 2 -->
+                <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col border-pink-500/35">
+                    <div class="relative h-52 bg-[#060612] border-b border-pink-500/30">
+                        <canvas id="previewCanvas2"></canvas>
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-pink-500/60 font-arcade text-[10px] font-bold text-pink-300">
+                            ENDGAME LV. 25+
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-arcade text-base font-bold text-white mb-1.5">Laser Incrociati &amp; Droni d'Élite</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                Dal Livello 6 compaiono <strong>barriere oscillanti</strong>, dal Livello 10 <strong>laser multipli incrociati</strong> e dal Livello 12 i temibili <strong>droni d'élite viola</strong> ad alta velocità.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-arcade text-pink-400">
+                            <span>Preavviso Olografico</span>
+                            <span>Sfida Infinita</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Schermata 3 -->
+                <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col border-amber-400/35">
+                    <div class="relative h-52 bg-[#060612] border-b border-amber-400/30">
+                        <canvas id="previewCanvas3"></canvas>
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-amber-400/60 font-arcade text-[10px] font-bold text-amber-300">
+                            OVERDRIVE x12
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-arcade text-base font-bold text-white mb-1.5">Power-Up &amp; Furia Overdrive</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">
+                                Raccogli <strong>Scudo (S)</strong>, <strong>EMP Slow-Mo (E)</strong> e <strong>Magnete (M)</strong>. A combo <strong>x12</strong> diventi invulnerabile e polverizzi ogni ostacolo al contatto!
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-arcade text-amber-400">
+                            <span>Invulnerabilità Totale</span>
+                            <span>Distruzione Ostacoli</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. HANGAR & 4 NAVICELLE ==================== -->
+    <section id="hangar" class="relative py-20 px-4 sm:px-6 border-t border-cyan-500/20 bg-gradient-to-b from-[#070711] via-[#0c0e24] to-[#070711]">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-amber-400">Personalizzazione &amp; Poteri</span>
+                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-gold">
+                    HANGAR NAVICELLE
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
+                    Accumula Nuclei durante le partite per sbloccare telai avanzati, ognuno dotato di abilità passive uniche.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Navicella 1: MK-I -->
+                <div class="glass-panel rounded-3xl p-5 hover-lift flex flex-col justify-between border-cyan-400/40">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 font-arcade text-[10px] font-bold text-cyan-300">
+                                INIZIALE
+                            </span>
+                            <span class="font-arcade text-xs font-black text-emerald-400">0 NUCLEI</span>
+                        </div>
+                        <div class="h-24 flex items-center justify-center my-2 bg-slate-950/70 rounded-2xl border border-slate-800">
+                            <svg class="w-14 h-14 drop-shadow-[0_0_12px_#00f3ff]" viewBox="0 0 64 64">
+                                <circle cx="32" cy="32" r="18" fill="rgba(0,243,255,0.15)" stroke="#00f3ff" stroke-width="3"/>
+                                <circle cx="32" cy="32" r="6" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-arcade text-base font-black text-cyan-300 mt-3">MK-I INTERCEPTOR</h3>
+                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">
+                            Telaio bilanciato standard. Agilità fluida, ricarica Dash regolare e controllo preciso in ogni arena.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 space-y-1.5 text-[11px]">
+                        <div class="flex justify-between"><span class="text-slate-400">Ricarica Dash</span><span class="text-white font-bold">Standard</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Overdrive</span><span class="text-white font-bold">5.0s</span></div>
+                    </div>
+                </div>
+
+                <!-- Navicella 2: MK-II -->
+                <div class="glass-panel rounded-3xl p-5 hover-lift flex flex-col justify-between border-purple-500/40">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/15 border border-purple-400/40 font-arcade text-[10px] font-bold text-purple-300">
+                                AGILITÀ &amp; GRAZE
+                            </span>
+                            <span class="font-arcade text-xs font-black text-amber-300">120 NUCLEI</span>
+                        </div>
+                        <div class="h-24 flex items-center justify-center my-2 bg-slate-950/70 rounded-2xl border border-slate-800">
+                            <svg class="w-14 h-14 drop-shadow-[0_0_12px_#a855f7]" viewBox="0 0 64 64">
+                                <polygon points="32,10 50,50 32,41 14,50" fill="rgba(168,85,247,0.2)" stroke="#a855f7" stroke-width="3"/>
+                                <circle cx="32" cy="34" r="6" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-arcade text-base font-black text-purple-300 mt-3">MK-II PHANTOM</h3>
+                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">
+                            Ricarica Dash <strong>-30%</strong>, invulnerabilità Dash <strong>+35%</strong> e raggio Graze ampliato con <strong>+50% punti sfioramento</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 space-y-1.5 text-[11px]">
+                        <div class="flex justify-between"><span class="text-slate-400">Cooldown Dash</span><span class="text-purple-300 font-bold">-30%</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Bonus Graze</span><span class="text-purple-300 font-bold">+50% Punti</span></div>
+                    </div>
+                </div>
+
+                <!-- Navicella 3: MK-III -->
+                <div class="glass-panel rounded-3xl p-5 hover-lift flex flex-col justify-between border-emerald-500/40">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-arcade text-[10px] font-bold text-emerald-300">
+                                COMBO &amp; MAGNETE
+                            </span>
+                            <span class="font-arcade text-xs font-black text-amber-300">350 NUCLEI</span>
+                        </div>
+                        <div class="h-24 flex items-center justify-center my-2 bg-slate-950/70 rounded-2xl border border-slate-800">
+                            <svg class="w-14 h-14 drop-shadow-[0_0_12px_#10b981]" viewBox="0 0 64 64">
+                                <polygon points="32,10 54,36 42,50 22,50 10,36" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="3"/>
+                                <circle cx="32" cy="34" r="6" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-arcade text-base font-black text-emerald-300 mt-3">MK-III VALKYRIE</h3>
+                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">
+                            <strong>Magnetismo passivo</strong> costante sui Nuclei, durata Power-Up <strong>+40%</strong> e modalità Overdrive estesa a <strong>7 secondi</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 space-y-1.5 text-[11px]">
+                        <div class="flex justify-between"><span class="text-slate-400">Magnete Passivo</span><span class="text-emerald-300 font-bold">Sempre Attivo</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Durata Overdrive</span><span class="text-emerald-300 font-bold">7.0s (+40%)</span></div>
+                    </div>
+                </div>
+
+                <!-- Navicella 4: MK-IV -->
+                <div class="glass-panel rounded-3xl p-5 hover-lift flex flex-col justify-between border-amber-400/50">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/50 font-arcade text-[10px] font-bold text-amber-300">
+                                ÉLITE SUPREMA
+                            </span>
+                            <span class="font-arcade text-xs font-black text-amber-300">800 NUCLEI</span>
+                        </div>
+                        <div class="h-24 flex items-center justify-center my-2 bg-slate-950/70 rounded-2xl border border-slate-800">
+                            <svg class="w-14 h-14 drop-shadow-[0_0_12px_#ffd700]" viewBox="0 0 64 64">
+                                <polygon points="32,11 50,21 50,43 32,53 14,43 14,21" fill="rgba(255,215,0,0.2)" stroke="#ffd700" stroke-width="3"/>
+                                <circle cx="32" cy="32" r="6" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-arcade text-base font-black text-amber-300 mt-3">MK-IV AEGIS PRIME</h3>
+                        <p class="text-slate-300 text-xs mt-1.5 leading-relaxed">
+                            Parte con <strong>Scudo già attivo</strong>, guadagna <strong>+25% punti</strong> globali e scatena un'onda <strong>EMP distruttiva</strong> alla rottura dello scudo.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 space-y-1.5 text-[11px]">
+                        <div class="flex justify-between"><span class="text-slate-400">Difesa Avvio</span><span class="text-amber-300 font-bold">Scudo + EMP</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Bonus Punteggio</span><span class="text-amber-300 font-bold">+25% Globale</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. REGOLE UFFICIALI & GUIDA APP MOBILE ==================== -->
+    <section id="regole" class="relative py-20 px-4 sm:px-6 border-t border-cyan-500/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-cyan-400">Regolamento &amp; Installazione</span>
+                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1">
+                    REGOLE UFFICIALI &amp; APP MOBILE
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
+                    Consulta le norme di utilizzo, le regole di punteggio e come installare NEON DODGE sul tuo smartphone.
+                </p>
+            </div>
+
+            <!-- Griglia Regole -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+                <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-cyan-400">
+                    <h3 class="font-arcade text-sm font-bold text-cyan-300 uppercase mb-2">1. Proprietà Intellettuale</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        <strong>NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash)</strong> è un'opera digitale originale protetta da copyright. Il gioco è gratuito per uso personale via browser; è vietata la redistribuzione commerciale o la rimozione dei crediti d'autore senza autorizzazione.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-pink-500">
+                    <h3 class="font-arcade text-sm font-bold text-pink-400 uppercase mb-2">2. Fair Play &amp; Salvataggio Locale</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        Prima della prima partita è richiesta l'accettazione delle regole all'interno del gioco. Record, Nuclei accumulati, navicelle sbloccate e conferma del regolamento vengono salvati esclusivamente sul tuo dispositivo tramite <code class="text-cyan-300">localStorage</code>.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-amber-400">
+                    <h3 class="font-arcade text-sm font-bold text-amber-300 uppercase mb-2">3. Sistema di Punteggio &amp; Sopravvivenza</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        Sopravvivere aumenta costantemente il punteggio. Ogni Nucleo raccolto incrementa il moltiplicatore di <strong>+0.5x</strong> fino a <strong>x12 (Overdrive)</strong>, mentre sfiorare i pericoli assegna <strong>+150 pt GRAZE</strong> e riduce il cooldown del Dash.
+                    </p>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-purple-400">
+                    <h3 class="font-arcade text-sm font-bold text-purple-300 uppercase mb-2">4. Avviso Fotosensibilità &amp; Privacy</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        Il gioco presenta effetti al neon ad alto contrasto e bagliori strobo in modalità Overdrive: si consigliano pause regolari. Nessun dato personale o telemetria viene inviato a server esterni.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Box Installazione App Mobile (PWA) -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-emerald-400/35">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="max-w-xl">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-arcade text-[10px] font-bold uppercase mb-2">
+                            Progressive Web App (PWA)
+                        </span>
+                        <h3 class="font-arcade text-xl sm:text-2xl font-black text-white mb-2">
+                            INSTALLA NEON DODGE SUL CELLULARE
+                        </h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                            La build <strong>v1.7.4</strong> integra la scala responsiva dedicata agli smartphone e il supporto PWA a schermo intero senza barra del browser:
+                        </p>
+                        <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-300">
+                            <li><strong class="text-cyan-300">&#9656; Android (Chrome):</strong> Apri il gioco, tocca il menu <strong>&#8942;</strong> in alto a destra e seleziona <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</li>
+                            <li><strong class="text-pink-400">&#9656; iPhone / iPad (Safari):</strong> Apri il gioco, tocca l'icona <strong>Condividi</strong> in basso e scegli <strong>"Aggiungi a Home"</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="w-full md:w-auto flex flex-col items-center">
+                        <a href="game.html" class="btn-play-glow w-full md:w-auto text-center px-7 py-4 rounded-2xl font-arcade font-black text-sm tracking-wider text-slate-950 uppercase">
+                            AVVIA IL GIOCO &rarr;
+                        </a>
+                        <span class="text-[11px] text-slate-400 mt-2">Compatibile Desktop, iOS &amp; Android</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="border-t border-slate-800/90 bg-[#05050c] py-10 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <div class="font-arcade font-black text-base text-white tracking-wider">
+                    NEON <span class="text-cyan-400">DODGE</span> // OVERDRIVE
+                </div>
+                <p class="text-xs text-slate-400 mt-1">
+                    &copy; 2026 AlbiCash &bull; NEON DODGE // OVERDRIVE v1.7.4 &bull; Tutti i diritti riservati.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-arcade font-bold uppercase">
+                <a href="#top" class="text-slate-400 hover:text-cyan-400 transition">Inizio</a>
+                <a href="#tutorial" class="text-slate-400 hover:text-cyan-400 transition">Tutorial</a>
+                <a href="#hangar" class="text-slate-400 hover:text-cyan-400 transition">Hangar</a>
+                <a href="#regole" class="text-slate-400 hover:text-cyan-400 transition">Regole</a>
+                <a href="game.html" class="px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950 transition">
+                    Gioca Ora
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT: PARALLASSE, TUTORIAL & ANTEPRIME ==================== -->
+    <script>
+    (() => {
+        'use strict';
+
+        /* -------------------------------------------------------------------------
+         * A. EFFETTO PARALLASSE MULTI-LIVELLO (SCROLL + PUNTATORE)
+         * ------------------------------------------------------------------------- */
+        const pStars = document.getElementById('p-stars');
+        const pSun = document.getElementById('p-sun');
+        const pGrid = document.getElementById('p-grid');
+        const pContent = document.getElementById('p-content');
+        const pShowcaseOrb = document.getElementById('p-showcase-orb');
+
+        let scrollY = window.scrollY || 0;
+        let mouseNormX = 0;
+        let mouseNormY = 0;
+
+        function applyParallax() {
+            const heroLimit = Math.min(scrollY, window.innerHeight * 1.2);
+            if (pStars) pStars.style.transform = `translate3d(${mouseNormX * -12}px, ${heroLimit * 0.18 + mouseNormY * -10}px, 0)`;
+            if (pSun) pSun.style.transform = `translate3d(calc(-50% + ${mouseNormX * -22}px), ${heroLimit * 0.36 + mouseNormY * -16}px, 0)`;
+            if (pGrid) pGrid.style.transform = `translate3d(0, ${heroLimit * 0.12}px, 0)`;
+            if (pContent) pContent.style.transform = `translate3d(${mouseNormX * 10}px, ${heroLimit * -0.14}px, 0)`;
+            if (pShowcaseOrb) pShowcaseOrb.style.transform = `translate3d(0, ${(scrollY - 900) * 0.15}px, 0)`;
         }
-      });
-      list.appendChild(card);
-    });
-  }
 
-  document.getElementById('btn-hangar').addEventListener('click', () => {
-    renderHangar();
-    openModal('modal-hangar');
-  });
-  document.getElementById('btn-go-hangar').addEventListener('click', () => {
-    renderHangar();
-    openModal('modal-hangar');
-  });
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY || 0;
+            requestAnimationFrame(applyParallax);
+        }, { passive: true });
 
-  // Avanzamento & Versione
-  function renderChecklist() {
-    const saved = stateData.checklist || {};
-    const wrap = document.getElementById('checklist-container');
-    wrap.innerHTML = '';
-    let doneCount = 0;
-    CHECKLIST_ITEMS.forEach(item => {
-      const checked = saved[item.id] !== undefined ? saved[item.id] : item.done;
-      if (checked) doneCount++;
-      const row = document.createElement('label');
-      row.className = 'check-item';
-      row.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''}><span>${item.label}</span>`;
-      row.querySelector('input').addEventListener('change', (e) => {
-        const next = stateData.checklist || {};
-        next[item.id] = e.target.checked;
-        stateData.checklist = next;
-        saveState();
-        renderChecklist();
-      });
-      wrap.appendChild(row);
-    });
-    const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
-    document.getElementById('prog-pct').textContent = pct + '%';
-    document.getElementById('prog-fill').style.width = pct + '%';
-  }
+        window.addEventListener('mousemove', (e) => {
+            mouseNormX = (e.clientX / window.innerWidth - 0.5) * 2;
+            mouseNormY = (e.clientY / window.innerHeight - 0.5) * 2;
+            requestAnimationFrame(applyParallax);
+        }, { passive: true });
 
-  document.getElementById('btn-progress').addEventListener('click', () => {
-    renderChecklist();
-    openModal('modal-progress');
-  });
+        /* Campo stellato Hero */
+        const starCanvas = document.getElementById('starfieldCanvas');
+        const sCtx = starCanvas.getContext('2d');
+        let stars = [];
 
-  // Controlli Audio HUD
-  const btnMusic = document.getElementById('btn-music');
-  const btnSfx = document.getElementById('btn-sfx');
-  btnMusic.addEventListener('click', () => {
-    audio.musicOn = !audio.musicOn;
-    btnMusic.classList.toggle('muted', !audio.musicOn);
-  });
-  btnSfx.addEventListener('click', () => {
-    audio.sfxOn = !audio.sfxOn;
-    btnSfx.classList.toggle('muted', !audio.sfxOn);
-  });
+        function initStarfield() {
+            const rect = starCanvas.parentElement.getBoundingClientRect();
+            starCanvas.width = rect.width;
+            starCanvas.height = rect.height;
+            stars = Array.from({ length: 85 }, () => ({
+                x: Math.random() * starCanvas.width,
+                y: Math.random() * starCanvas.height * 0.72,
+                r: Math.random() * 1.8 + 0.5,
+                phase: Math.random() * Math.PI * 2,
+                color: Math.random() < 0.7 ? '#ffffff' : (Math.random() < 0.5 ? '#00f3ff' : '#ff007f')
+            }));
+        }
+        window.addEventListener('resize', initStarfield);
+        initStarfield();
 
-  refreshMenuUI();
-})();
-</script>
+        function drawStarfield(t) {
+            sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+            for (const st of stars) {
+                const alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * 0.0015 + st.phase));
+                sCtx.globalAlpha = alpha;
+                sCtx.fillStyle = st.color;
+                sCtx.beginPath();
+                sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                sCtx.fill();
+            }
+            sCtx.globalAlpha = 1;
+            requestAnimationFrame(drawStarfield);
+        }
+        requestAnimationFrame(drawStarfield);
+
+        /* -------------------------------------------------------------------------
+         * B. SIMULATORE DI VOLO INTERATTIVO GUIDATO (4 STEP)
+         * ------------------------------------------------------------------------- */
+        const tutCanvas = document.getElementById('tutorialCanvas');
+        const tCtx = tutCanvas.getContext('2d');
+        const tutTabs = document.querySelectorAll('.tut-tab');
+        const tutHudBadge = document.getElementById('tut-hud-badge');
+        const tutGoalBadge = document.getElementById('tut-goal-badge');
+        const tutTag = document.getElementById('tut-tag');
+        const tutTitle = document.getElementById('tut-title');
+        const tutDesc = document.getElementById('tut-desc');
+        const tutCtrlDesk = document.getElementById('tut-ctrl-desk');
+        const tutCtrlMob = document.getElementById('tut-ctrl-mob');
+        const tutDashBtn = document.getElementById('tut-dash-btn');
+
+        const TUTORIAL_STEPS = [
+            {
+                tag: 'Step 1 • Controlli & Precisione',
+                title: 'Movimento & Nucleo Hitbox',
+                desc: 'Muovi la navicella nell\'arena di prova. Osserva il <strong>piccolo nucleo bianco centrale</strong>: in NEON DODGE solo quel punto centrale subisce collisioni, permettendoti schivate millimetriche!',
+                desk: 'Muovi il mouse dentro il riquadro o usa WASD / Frecce',
+                mob: 'Tocca e trascina il dito nell\'arena',
+                goal: 'Muovi la navicella per esplorare l\'arena'
+            },
+            {
+                tag: 'Step 2 • Rischio & Ricompensa',
+                title: 'Schivata & Bonus Graze (+150)',
+                desc: 'Avvicinati alla barriera al plasma senza toccare il nucleo bianco centrale: sfiorandola attiverai il <strong>GRAZE (+150 pt)</strong> e accelererai la ricarica del tuo Dash!',
+                desk: 'Sfiora la barriera rosa passando vicino al bordo',
+                mob: 'Passa vicino alla barriera senza colpirla',
+                goal: 'Esegui almeno 1 sfioramento (GRAZE)'
+            },
+            {
+                tag: 'Step 3 • Evasione Istantanea',
+                title: 'Dash Invulnerabile',
+                desc: 'Premi <strong>SPAZIO</strong>, fai <strong>Click</strong> nell\'arena o tocca il pulsante <strong>DASH</strong> per scattare ad alta velocità diventando <strong>completamente invulnerabile</strong> attraverso le barriere!',
+                desk: 'Premi SPAZIO o clicca nell\'arena per scattare',
+                mob: 'Tocca il pulsante DASH o fai doppio tap',
+                goal: 'Attiva il Dash per attraversare la barriera'
+            },
+            {
+                tag: 'Step 4 • Moltiplicatore Massimo',
+                title: 'Nuclei & Overdrive x12',
+                desc: 'Raccogli i <strong>3 Nuclei Dorati</strong> nell\'arena di prova: al massimo della carica si attiva la modalità <strong>OVERDRIVE</strong>, che ti rende invulnerabile e polverizza gli ostacoli!',
+                desk: 'Raccogli tutti e 3 i Nuclei dorati',
+                mob: 'Guida la navicella sui 3 Nuclei dorati',
+                goal: 'Raccogli 3 Nuclei per attivare Overdrive'
+            }
+        ];
+
+        let currentStep = 0;
+        let tW = 0, tH = 0;
+        const tPlayer = {
+            x: 150, y: 180, targetX: null, targetY: null,
+            dashTimer: 0, dashCd: 0, vx: 0, vy: 0,
+            trail: [], overdriveTimer: 0
+        };
+        const tKeys = {};
+        let tObstacles = [];
+        let tCores = [];
+        let tFloats = [];
+        let tParticles = [];
+        let tStepDone = false;
+        let tCoresCollected = 0;
+
+        function resizeTutCanvas() {
+            const rect = tutCanvas.parentElement.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            tW = rect.width;
+            tH = rect.height;
+            tutCanvas.width = tW * dpr;
+            tutCanvas.height = tH * dpr;
+            tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        window.addEventListener('resize', resizeTutCanvas);
+
+        function addTutFloat(x, y, text, color) {
+            tFloats.push({ x, y, text, color, life: 1.1 });
+        }
+
+        function spawnTutBurst(x, y, color, count = 12) {
+            for (let i = 0; i < count; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const s = 50 + Math.random() * 160;
+                tParticles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, life: 0.45 });
+            }
+        }
+
+        function loadTutorialStep(idx) {
+            currentStep = (idx + TUTORIAL_STEPS.length) % TUTORIAL_STEPS.length;
+            const info = TUTORIAL_STEPS[currentStep];
+
+            tutTabs.forEach((btn, i) => {
+                if (i === currentStep) {
+                    btn.className = 'tut-tab py-2 px-2 rounded-xl font-arcade text-[10px] sm:text-xs font-bold uppercase border border-cyan-400 bg-cyan-500/20 text-cyan-300 shadow-[0_0_12px_rgba(0,243,255,0.3)] cursor-pointer';
+                } else {
+                    btn.className = 'tut-tab py-2 px-2 rounded-xl font-arcade text-[10px] sm:text-xs font-bold uppercase border border-slate-800 bg-slate-950/70 text-slate-400 hover:text-white cursor-pointer';
+                }
+            });
+
+            tutHudBadge.textContent = `STEP ${currentStep + 1} / 4`;
+            tutGoalBadge.textContent = info.goal;
+            tutGoalBadge.className = 'px-2.5 py-1 rounded-lg bg-slate-950/85 border border-amber-400/40 font-arcade text-[10px] sm:text-xs font-bold text-amber-300';
+            tutTag.textContent = info.tag;
+            tutTitle.textContent = info.title;
+            tutDesc.innerHTML = info.desc;
+            tutCtrlDesk.textContent = info.desk;
+            tutCtrlMob.textContent = info.mob;
+
+            tutDashBtn.classList.toggle('hidden', currentStep !== 2);
+
+            // Reset entità demo
+            resizeTutCanvas();
+            tPlayer.x = tW * 0.5;
+            tPlayer.y = tH * 0.72;
+            tPlayer.targetX = null;
+            tPlayer.targetY = null;
+            tPlayer.dashTimer = 0;
+            tPlayer.dashCd = 0;
+            tPlayer.overdriveTimer = 0;
+            tPlayer.trail = [];
+            tObstacles = [];
+            tCores = [];
+            tFloats = [];
+            tParticles = [];
+            tStepDone = false;
+            tCoresCollected = 0;
+
+            if (currentStep === 1) {
+                tObstacles.push({ x: tW * 0.25, y: 40, w: tW * 0.5, h: 16, vy: 85, grazed: false });
+            } else if (currentStep === 2) {
+                tObstacles.push({ x: 20, y: tH * 0.44, w: tW - 40, h: 18, vy: 0, grazed: false });
+            } else if (currentStep === 3) {
+                tCores = [
+                    { x: tW * 0.25, y: tH * 0.35, r: 11 },
+                    { x: tW * 0.50, y: tH * 0.25, r: 11 },
+                    { x: tW * 0.75, y: tH * 0.35, r: 11 }
+                ];
+                tObstacles.push({ x: tW * 0.32, y: tH * 0.52, w: tW * 0.36, h: 15, vy: 0, grazed: false });
+            }
+        }
+
+        function markStepCompleted(msg) {
+            if (tStepDone) return;
+            tStepDone = true;
+            tutGoalBadge.textContent = msg;
+            tutGoalBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-950/90 border border-emerald-400 font-arcade text-[10px] sm:text-xs font-bold text-emerald-300';
+        }
+
+        function triggerTutDash() {
+            if (tPlayer.dashCd > 0 || tPlayer.dashTimer > 0) return;
+            tPlayer.dashTimer = 0.28;
+            tPlayer.dashCd = 1.2;
+            tPlayer.vy = -620;
+            tPlayer.vx = 0;
+            spawnTutBurst(tPlayer.x, tPlayer.y, '#00f3ff', 14);
+            addTutFloat(tPlayer.x, tPlayer.y - 20, 'DASH INVULNERABILE!', '#00f3ff');
+            if (currentStep === 2) {
+                markStepCompleted('✓ DASH ESEGUITO!');
+            }
+        }
+
+        tutTabs.forEach(btn => {
+            btn.addEventListener('click', () => loadTutorialStep(Number(btn.dataset.step)));
+        });
+        document.getElementById('tut-prev-btn').addEventListener('click', () => loadTutorialStep(currentStep - 1));
+        document.getElementById('tut-next-btn').addEventListener('click', () => loadTutorialStep(currentStep + 1));
+        document.getElementById('tut-reset-btn').addEventListener('click', () => loadTutorialStep(currentStep));
+        tutDashBtn.addEventListener('click', (e) => { e.stopPropagation(); triggerTutDash(); });
+
+        // Input sulla demo
+        function setTutPointer(clientX, clientY) {
+            const rect = tutCanvas.getBoundingClientRect();
+            tPlayer.targetX = clientX - rect.left;
+            tPlayer.targetY = clientY - rect.top;
+            if (currentStep === 0) markStepCompleted('✓ CONTROLLI VERIFICATI!');
+        }
+
+        tutCanvas.addEventListener('mousemove', (e) => setTutPointer(e.clientX, e.clientY));
+        tutCanvas.addEventListener('mousedown', (e) => {
+            setTutPointer(e.clientX, e.clientY);
+            if (currentStep === 2) triggerTutDash();
+        });
+        tutCanvas.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 0) {
+                const t = e.touches[0];
+                setTutPointer(t.clientX, t.clientY);
+            }
+        }, { passive: true });
+        tutCanvas.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                e.preventDefault();
+                const t = e.touches[0];
+                setTutPointer(t.clientX, t.clientY);
+            }
+        }, { passive: false });
+
+        window.addEventListener('keydown', (e) => {
+            tKeys[e.code] = true;
+            if (e.code === 'Space' && document.activeElement === document.body) {
+                const rect = tutCanvas.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0 && currentStep === 2) {
+                    e.preventDefault();
+                    triggerTutDash();
+                }
+            }
+        });
+        window.addEventListener('keyup', (e) => { tKeys[e.code] = false; });
+
+        function updateAndDrawTutorial(dt) {
+            if (tPlayer.dashCd > 0) tPlayer.dashCd = Math.max(0, tPlayer.dashCd - dt);
+            if (tPlayer.overdriveTimer > 0) tPlayer.overdriveTimer = Math.max(0, tPlayer.overdriveTimer - dt);
+
+            if (tPlayer.dashTimer > 0) {
+                tPlayer.dashTimer -= dt;
+                tPlayer.x += tPlayer.vx * dt;
+                tPlayer.y += tPlayer.vy * dt;
+            } else {
+                let kx = 0, ky = 0;
+                if (tKeys['ArrowLeft'] || tKeys['KeyA']) kx -= 1;
+                if (tKeys['ArrowRight'] || tKeys['KeyD']) kx += 1;
+                if (tKeys['ArrowUp'] || tKeys['KeyW']) ky -= 1;
+                if (tKeys['ArrowDown'] || tKeys['KeyS']) ky += 1;
+
+                if (kx !== 0 || ky !== 0) {
+                    tPlayer.targetX = null;
+                    const len = Math.hypot(kx, ky);
+                    tPlayer.x += (kx / len) * 320 * dt;
+                    tPlayer.y += (ky / len) * 320 * dt;
+                    if (currentStep === 0) markStepCompleted('✓ CONTROLLI VERIFICATI!');
+                } else if (tPlayer.targetX !== null && tPlayer.targetY !== null) {
+                    const dx = tPlayer.targetX - tPlayer.x;
+                    const dy = tPlayer.targetY - tPlayer.y;
+                    const d = Math.hypot(dx, dy);
+                    if (d > 1) {
+                        const s = Math.min(d, d * 12 * dt + 90 * dt);
+                        tPlayer.x += (dx / d) * s;
+                        tPlayer.y += (dy / d) * s;
+                    }
+                }
+            }
+
+            tPlayer.x = Math.max(20, Math.min(tW - 20, tPlayer.x));
+            tPlayer.y = Math.max(44, Math.min(tH - 20, tPlayer.y));
+            tPlayer.trail.push({ x: tPlayer.x, y: tPlayer.y, life: 0.22 });
+            for (let i = tPlayer.trail.length - 1; i >= 0; i--) {
+                tPlayer.trail[i].life -= dt;
+                if (tPlayer.trail[i].life <= 0) tPlayer.trail.splice(i, 1);
+            }
+
+            // Ostacoli demo
+            for (let i = tObstacles.length - 1; i >= 0; i--) {
+                const b = tObstacles[i];
+                if (b.vy !== 0) {
+                    b.y += b.vy * dt;
+                    if (b.y > tH + 20) {
+                        b.y = -20;
+                        b.grazed = false;
+                    }
+                }
+
+                const cx = Math.max(b.x, Math.min(tPlayer.x, b.x + b.w));
+                const cy = Math.max(b.y, Math.min(tPlayer.y, b.y + b.h));
+                const dist = Math.hypot(tPlayer.x - cx, tPlayer.y - cy);
+
+                if (dist < 6) {
+                    if (tPlayer.overdriveTimer > 0) {
+                        spawnTutBurst(cx, cy, '#ffd700', 18);
+                        addTutFloat(cx, cy - 10, 'OSTACOLO DISTRUTTO!', '#ffd700');
+                        tObstacles.splice(i, 1);
+                        continue;
+                    } else if (tPlayer.dashTimer <= 0) {
+                        spawnTutBurst(tPlayer.x, tPlayer.y, '#ff007f', 12);
+                        addTutFloat(tPlayer.x, tPlayer.y - 20, 'IMPATTO! RIPROVA', '#ff007f');
+                        tPlayer.x = tW * 0.5;
+                        tPlayer.y = tH * 0.78;
+                        tPlayer.targetX = null;
+                    }
+                } else if (!b.grazed && dist < 34) {
+                    b.grazed = true;
+                    addTutFloat(tPlayer.x, tPlayer.y - 24, '+150 GRAZE!', '#38bdf8');
+                    spawnTutBurst(cx, cy, '#38bdf8', 8);
+                    if (currentStep === 1) markStepCompleted('✓ GRAZE RIUSCITO!');
+                }
+            }
+
+            // Nuclei demo (Step 4)
+            for (let i = tCores.length - 1; i >= 0; i--) {
+                const c = tCores[i];
+                if (Math.hypot(tPlayer.x - c.x, tPlayer.y - c.y) < 24) {
+                    tCoresCollected++;
+                    spawnTutBurst(c.x, c.y, '#ffd700', 14);
+                    tCores.splice(i, 1);
+                    if (tCoresCollected >= 3) {
+                        tPlayer.overdriveTimer = 5.0;
+                        addTutFloat(tPlayer.x, tPlayer.y - 28, 'OVERDRIVE x12 ATTIVO!', '#ffd700');
+                        markStepCompleted('✓ OVERDRIVE ATTIVATO!');
+                    } else {
+                        addTutFloat(c.x, c.y - 16, `NUCLEO ${tCoresCollected}/3`, '#ffd700');
+                    }
+                }
+            }
+
+            for (let i = tParticles.length - 1; i >= 0; i--) {
+                const p = tParticles[i];
+                p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+                if (p.life <= 0) tParticles.splice(i, 1);
+            }
+            for (let i = tFloats.length - 1; i >= 0; i--) {
+                const f = tFloats[i];
+                f.y -= 34 * dt; f.life -= dt;
+                if (f.life <= 0) tFloats.splice(i, 1);
+            }
+
+            // Render Tutorial Canvas
+            tCtx.fillStyle = '#060612';
+            tCtx.fillRect(0, 0, tW, tH);
+
+            tCtx.strokeStyle = tPlayer.overdriveTimer > 0 ? 'rgba(255,215,0,0.14)' : 'rgba(0,243,255,0.08)';
+            tCtx.lineWidth = 1;
+            for (let x = 0; x < tW; x += 36) {
+                tCtx.beginPath(); tCtx.moveTo(x, 0); tCtx.lineTo(x, tH); tCtx.stroke();
+            }
+            for (let y = 0; y < tH; y += 36) {
+                tCtx.beginPath(); tCtx.moveTo(0, y); tCtx.lineTo(tW, y); tCtx.stroke();
+            }
+
+            // Barriere
+            for (const b of tObstacles) {
+                tCtx.shadowBlur = 14;
+                tCtx.shadowColor = '#ff007f';
+                tCtx.fillStyle = '#ff007f';
+                tCtx.fillRect(b.x, b.y, b.w, b.h);
+                tCtx.fillStyle = 'rgba(255,255,255,0.6)';
+                tCtx.fillRect(b.x + 3, b.y + 4, b.w - 6, 4);
+                tCtx.shadowBlur = 0;
+
+                // Cerchio visivo zona Graze nello Step 2
+                if (currentStep === 1) {
+                    tCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                    tCtx.setLineDash([5, 5]);
+                    tCtx.strokeRect(b.x - 24, b.y - 24, b.w + 48, b.h + 48);
+                    tCtx.setLineDash([]);
+                }
+            }
+
+            // Nuclei
+            for (const c of tCores) {
+                tCtx.shadowBlur = 14;
+                tCtx.shadowColor = '#ffd700';
+                tCtx.fillStyle = '#ffd700';
+                tCtx.beginPath(); tCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2); tCtx.fill();
+                tCtx.fillStyle = '#fff';
+                tCtx.beginPath(); tCtx.arc(c.x - 2, c.y - 2, 3.5, 0, Math.PI * 2); tCtx.fill();
+                tCtx.shadowBlur = 0;
+            }
+
+            // Scia
+            const pCol = tPlayer.overdriveTimer > 0 ? '#ffd700' : '#00f3ff';
+            for (const tr of tPlayer.trail) {
+                tCtx.fillStyle = pCol;
+                tCtx.globalAlpha = Math.max(0, tr.life * 1.5);
+                tCtx.beginPath(); tCtx.arc(tr.x, tr.y, 7, 0, Math.PI * 2); tCtx.fill();
+            }
+            tCtx.globalAlpha = 1;
+
+            // Navicella Demo
+            tCtx.save();
+            tCtx.translate(tPlayer.x, tPlayer.y);
+            if (tPlayer.dashTimer > 0) tCtx.globalAlpha = 0.6;
+            tCtx.shadowBlur = 18;
+            tCtx.shadowColor = pCol;
+            tCtx.strokeStyle = pCol;
+            tCtx.fillStyle = 'rgba(10, 15, 30, 0.9)';
+            tCtx.lineWidth = 2.5;
+            tCtx.beginPath();
+            tCtx.arc(0, 0, 16, 0, Math.PI * 2);
+            tCtx.fill();
+            tCtx.stroke();
+
+            // Nucleo centrale bianco (Hitbox)
+            tCtx.fillStyle = '#ffffff';
+            tCtx.beginPath();
+            tCtx.arc(0, 0, 6, 0, Math.PI * 2);
+            tCtx.fill();
+
+            if (currentStep === 0) {
+                tCtx.strokeStyle = 'rgba(255,255,255,0.65)';
+                tCtx.lineWidth = 1;
+                tCtx.beginPath();
+                tCtx.arc(0, 0, 10, 0, Math.PI * 2);
+                tCtx.stroke();
+            }
+            tCtx.restore();
+
+            // Particelle & Testi
+            for (const p of tParticles) {
+                tCtx.fillStyle = p.color;
+                tCtx.globalAlpha = Math.max(0, p.life * 2);
+                tCtx.fillRect(p.x - 2, p.y - 2, 4, 4);
+            }
+            tCtx.globalAlpha = 1;
+
+            for (const f of tFloats) {
+                tCtx.fillStyle = f.color;
+                tCtx.globalAlpha = Math.max(0, f.life);
+                tCtx.font = 'bold 12px "Orbitron", sans-serif';
+                tCtx.textAlign = 'center';
+                tCtx.fillText(f.text, f.x, f.y);
+            }
+            tCtx.globalAlpha = 1;
+        }
+
+        loadTutorialStep(0);
+
+        /* -------------------------------------------------------------------------
+         * C. 3 MINI-CANVAS ANIMATI PER LA GALLERIA SCHERMATE
+         * ------------------------------------------------------------------------- */
+        const prev1 = document.getElementById('previewCanvas1');
+        const prev2 = document.getElementById('previewCanvas2');
+        const prev3 = document.getElementById('previewCanvas3');
+        const c1 = prev1.getContext('2d');
+        const c2 = prev2.getContext('2d');
+        const c3 = prev3.getContext('2d');
+
+        function sizePreviewCanvases() {
+            [prev1, prev2, prev3].forEach(cv => {
+                const r = cv.parentElement.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                cv.width = r.width * dpr;
+                cv.height = r.height * dpr;
+                cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+            });
+        }
+        window.addEventListener('resize', sizePreviewCanvases);
+        sizePreviewCanvases();
+
+        function drawMiniGrid(ctx, w, h, offset, color) {
+            ctx.fillStyle = '#060612';
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1;
+            const step = 32;
+            for (let x = 0; x < w; x += step) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+            }
+            for (let y = (offset % step) - step; y < h; y += step) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+            }
+        }
+
+        function renderPreviews(tSec) {
+            // Preview 1: Arena Classica & Nuclei
+            const w1 = prev1.parentElement.clientWidth, h1 = prev1.parentElement.clientHeight;
+            drawMiniGrid(c1, w1, h1, tSec * 60, 'rgba(0,243,255,0.09)');
+            const b1Y = ((tSec * 75) % (h1 + 30)) - 15;
+            c1.fillStyle = '#ff007f';
+            c1.fillRect(w1 * 0.15, b1Y, w1 * 0.42, 12);
+            // Nucleo dorato
+            c1.fillStyle = '#ffd700';
+            c1.beginPath(); c1.arc(w1 * 0.72, h1 * 0.45 + Math.sin(tSec * 4) * 8, 8, 0, Math.PI * 2); c1.fill();
+            // Navicella MK-I
+            const px1 = w1 * 0.55 + Math.sin(tSec * 2.2) * 45;
+            c1.strokeStyle = '#00f3ff'; c1.lineWidth = 2;
+            c1.beginPath(); c1.arc(px1, h1 * 0.75, 12, 0, Math.PI * 2); c1.stroke();
+            c1.fillStyle = '#fff';
+            c1.beginPath(); c1.arc(px1, h1 * 0.75, 4.5, 0, Math.PI * 2); c1.fill();
+
+            // Preview 2: Endgame LV. 25+ (Barriere viola, laser incrociati, droni élite)
+            const w2 = prev2.parentElement.clientWidth, h2 = prev2.parentElement.clientHeight;
+            drawMiniGrid(c2, w2, h2, tSec * 110, 'rgba(255,0,127,0.11)');
+            // Barriera oscillante viola
+            const oscX = w2 * 0.3 + Math.sin(tSec * 3) * 35;
+            c2.fillStyle = '#a855f7';
+            c2.fillRect(oscX, h2 * 0.25, w2 * 0.36, 12);
+            // Laser incrociati
+            const laserPulse = Math.sin(tSec * 5) > 0;
+            c2.strokeStyle = laserPulse ? '#ff007f' : 'rgba(255,0,127,0.4)';
+            c2.lineWidth = laserPulse ? 5 : 1.5;
+            c2.beginPath(); c2.moveTo(0, h2 * 0.52); c2.lineTo(w2, h2 * 0.52); c2.stroke();
+            c2.beginPath(); c2.moveTo(w2 * 0.35, 0); c2.lineTo(w2 * 0.35, h2); c2.stroke();
+            // Drone d'élite viola
+            const drX = w2 * 0.75 + Math.cos(tSec * 3) * 18;
+            const drY = h2 * 0.38 + Math.sin(tSec * 3) * 18;
+            c2.fillStyle = '#a855f7';
+            c2.beginPath(); c2.moveTo(drX, drY - 9); c2.lineTo(drX + 9, drY); c2.lineTo(drX, drY + 9); c2.lineTo(drX - 9, drY); c2.closePath(); c2.fill();
+            // Navicella MK-II
+            const px2 = w2 * 0.62 + Math.cos(tSec * 2.8) * 30;
+            c2.strokeStyle = '#a855f7'; c2.lineWidth = 2;
+            c2.beginPath(); c2.arc(px2, h2 * 0.76, 12, 0, Math.PI * 2); c2.stroke();
+            c2.fillStyle = '#fff';
+            c2.beginPath(); c2.arc(px2, h2 * 0.76, 4.5, 0, Math.PI * 2); c2.fill();
+
+            // Preview 3: Overdrive x12 & Scudo
+            const w3 = prev3.parentElement.clientWidth, h3 = prev3.parentElement.clientHeight;
+            drawMiniGrid(c3, w3, h3, tSec * 140, 'rgba(255,215,0,0.14)');
+            const px3 = w3 * 0.5 + Math.sin(tSec * 2.5) * 40;
+            const py3 = h3 * 0.62;
+            // Scudo + Aura Overdrive
+            c3.strokeStyle = '#00f3ff'; c3.lineWidth = 2;
+            c3.beginPath(); c3.arc(px3, py3, 21, 0, Math.PI * 2); c3.stroke();
+            c3.strokeStyle = '#ffd700'; c3.lineWidth = 2.5;
+            c3.beginPath(); c3.arc(px3, py3, 13, 0, Math.PI * 2); c3.stroke();
+            c3.fillStyle = '#fff';
+            c3.beginPath(); c3.arc(px3, py3, 5, 0, Math.PI * 2); c3.fill();
+            // Power-up S / E / M
+            const badges = [
+                { x: w3 * 0.22, y: h3 * 0.3, col: '#00f3ff', txt: 'S' },
+                { x: w3 * 0.50, y: h3 * 0.24, col: '#a855f7', txt: 'E' },
+                { x: w3 * 0.78, y: h3 * 0.3, col: '#10b981', txt: 'M' }
+            ];
+            badges.forEach(bg => {
+                c3.strokeStyle = bg.col; c3.lineWidth = 2;
+                c3.beginPath(); c3.arc(bg.x, bg.y, 11, 0, Math.PI * 2); c3.stroke();
+                c3.fillStyle = '#fff'; c3.font = 'bold 10px sans-serif'; c3.textAlign = 'center'; c3.textBaseline = 'middle';
+                c3.fillText(bg.txt, bg.x, bg.y);
+            });
+        }
+
+        /* Loop animazione unificato per Tutorial e Schermate */
+        let lastT = performance.now();
+        function mainAnimLoop(now) {
+            const dt = Math.min(0.05, (now - lastT) / 1000);
+            lastT = now;
+            updateAndDrawTutorial(dt);
+            renderPreviews(now / 1000);
+            requestAnimationFrame(mainAnimLoop);
+        }
+        requestAnimationFrame(mainAnimLoop);
+    })();
+    </script>
 </body>
 </html>
