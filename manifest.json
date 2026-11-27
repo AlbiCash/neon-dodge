@@ -1,23 +1,25 @@
 {
-  "name": "NEON DODGE // OVERDRIVE",
-  "short_name": "Neon Dodge",
-  "description": "Gioco arcade synthwave di riflessi e schivate - Alberto Denaro Games",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "fullscreen",
-  "orientation": "portrait",
-  "background_color": "#070711",
-  "theme_color": "#00f3ff",
-  "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
-  ]
+"name": "NEON DODGE // OVERDRIVE",
+"short_name": "Neon Dodge",
+"description": "Arcade synthwave di riflessi — Copyright 2026 AlbiCash",
+"start_url": "./game.html",
+"scope": "./",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#070711",
+"theme_color": "#070711",
+"icons": [
+{
+"src": "icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any maskable"
+},
+{
+"src": "icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any maskable"
+}
+]
 }

@@ -7,9 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Neon Dodge">
-<link id="pwa-manifest" rel="manifest">
-<link id="apple-icon" rel="apple-touch-icon">
-<title>NEON DODGE // OVERDRIVE v1.8.1</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>NEON DODGE // OVERDRIVE v1.8.4</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -112,8 +113,8 @@
     border-color: #555;
   }
 
-  /* Tracker Parola CASALOTTI (9 slot centrati in basso sopra il copyright) */
-  .casalotti-wrap {
+  /* Tracker Parola SUPERNOVA (9 slot centrati in basso sopra il copyright) */
+  .supernova-wrap {
     position: fixed;
     left: 50%;
     bottom: 24px;
@@ -125,7 +126,7 @@
     pointer-events: none;
     z-index: 12;
   }
-  .casalotti-timer-tag {
+  .supernova-timer-tag {
     display: none;
     background: rgba(255, 215, 0, 0.22);
     border: 1px solid var(--gold);
@@ -138,10 +139,10 @@
     text-transform: uppercase;
     box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
   }
-  .casalotti-timer-tag.visible {
+  .supernova-timer-tag.visible {
     display: inline-block;
   }
-  .casalotti-bar {
+  .supernova-bar {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -152,7 +153,7 @@
     border-radius: 12px;
     box-shadow: 0 0 16px rgba(0, 243, 255, 0.18);
   }
-  .casalotti-bar.bonus-active {
+  .supernova-bar.bonus-active {
     border-color: var(--gold);
     box-shadow: 0 0 22px rgba(255, 215, 0, 0.65);
   }
@@ -628,10 +629,10 @@
       font-size: 20px;
       border-radius: 12px;
     }
-    .casalotti-wrap {
+    .supernova-wrap {
       bottom: 22px;
     }
-    .casalotti-bar {
+    .supernova-bar {
       gap: 2.5px;
       padding: 4px 6px;
     }
@@ -727,24 +728,25 @@
       <div class="hud-sub" id="hud-ship-name" style="color:var(--cyan);">MK-I</div>
     </div>
     <div class="hud-right">
+      <button class="icon-btn" id="btn-pause" title="Pausa (P / Esc)">&#10074;&#10074;</button>
       <button class="icon-btn" id="btn-music" title="Musica Synthwave">&#9835;</button>
       <button class="icon-btn" id="btn-sfx" title="Effetti Sonori">&#128266;</button>
     </div>
   </div>
 
-  <!-- Tracker 9 Lettere CASALOTTI centrato in basso sopra il footer -->
-  <div class="casalotti-wrap">
-    <div class="casalotti-timer-tag" id="casalotti-timer-tag">BONUS CASALOTTI: 12.0s</div>
-    <div class="casalotti-bar" id="casalotti-bar">
-      <span class="c-slot" data-idx="0">C</span>
-      <span class="c-slot" data-idx="1">A</span>
-      <span class="c-slot" data-idx="2">S</span>
-      <span class="c-slot" data-idx="3">A</span>
-      <span class="c-slot" data-idx="4">L</span>
-      <span class="c-slot" data-idx="5">O</span>
-      <span class="c-slot" data-idx="6">T</span>
-      <span class="c-slot" data-idx="7">T</span>
-      <span class="c-slot" data-idx="8">I</span>
+  <!-- Tracker 9 Lettere SUPERNOVA centrato in basso sopra il footer -->
+  <div class="supernova-wrap">
+    <div class="supernova-timer-tag" id="supernova-timer-tag">BONUS SUPERNOVA: 12.0s</div>
+    <div class="supernova-bar" id="supernova-bar">
+      <span class="c-slot" data-idx="0">S</span>
+      <span class="c-slot" data-idx="1">U</span>
+      <span class="c-slot" data-idx="2">P</span>
+      <span class="c-slot" data-idx="3">E</span>
+      <span class="c-slot" data-idx="4">R</span>
+      <span class="c-slot" data-idx="5">N</span>
+      <span class="c-slot" data-idx="6">O</span>
+      <span class="c-slot" data-idx="7">V</span>
+      <span class="c-slot" data-idx="8">A</span>
     </div>
   </div>
 
@@ -758,9 +760,20 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">NEON DODGE v1.8.1 &bull; &copy; 2026 AlbiCash</div>
+      <div class="ver-hud">NEON DODGE v1.8.4 &bull; &copy; 2026 AlbiCash</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
+  </div>
+</div>
+
+<!-- SCHERMATA DI PAUSA -->
+<div class="overlay" id="pause-overlay" style="display:none;">
+  <div class="card">
+    <div class="title-badge" style="border-color:var(--cyan);color:var(--cyan);">Partita Sospesa</div>
+    <h1 style="font-size:30px;">PAUSA</h1>
+    <p class="subtitle">Premi <strong>P</strong>, <strong>Esc</strong> o il pulsante qui sotto per tornare nell'arena.</p>
+    <button class="btn-primary" id="btn-resume">RIPRENDI PARTITA</button>
+    <button class="btn-secondary" id="btn-pause-menu" style="border-color:rgba(255,255,255,0.2);">Torna al Menu Principale</button>
   </div>
 </div>
 
@@ -768,10 +781,10 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v1.8.1</span>
+      Overdrive Edition <span class="ver-pill">v1.8.4</span>
     </div>
     <h1>NEON DODGE</h1>
-    <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola <strong>CASALOTTI</strong> per scatenare 12 secondi di scarica d'urto e sopravvivi oltre il Livello 25.</p>
+    <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola <strong>SUPERNOVA</strong> per scatenare 12 secondi di <strong>x12 + immunità laser</strong> e sopravvivi oltre il Livello 25.</p>
 
     <div class="stats-row">
       <div class="stat-pill"><span>Record</span><strong id="menu-best">0</strong></div>
@@ -783,21 +796,17 @@
     <button class="btn-secondary" id="btn-hangar">&#128640; Hangar &amp; Navicelle</button>
 
     <div class="controls-hint">
-      <b>Mouse / Touch / WASD:</b> muovi la navicella &bull; <b>Spazio / Click / Doppio Tap:</b> Dash<br>
-      <strong>Bonus CASALOTTI:</strong> raccogli tutte e 9 le lettere per Onda d'Urto, +Nuclei, Scudo &amp; Tema Bonus!
+      <b>Mouse / Touch / WASD:</b> muovi la navicella &bull; <b>Spazio / Click:</b> Dash &bull; <b>P / Esc:</b> Pausa<br>
+      <strong>Bonus SUPERNOVA (12s):</strong> raccogli le 9 capsule lettera per x12, Immunità Laser, Magnete &amp; +15 Nuclei!
     </div>
 
     <div class="menu-footer">
       <div class="footer-links">
-        <button class="link-btn" id="btn-rules">
-          <span class="status-dot" id="rules-dot"></span> Regole &amp; Copyright
-        </button>
-        <button class="link-btn" id="btn-progress">
-          &#128202; Avanzamento &amp; Versione
-        </button>
+        <button class="link-btn" id="btn-rules">&#128220; Regole &amp; Info</button>
+        <button class="link-btn" id="btn-progress">&#128202; Statistiche</button>
         <a href="index.html" class="link-btn">&#127760; Sito &amp; Tutorial</a>
       </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.1</div>
+      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.4</div>
     </div>
   </div>
 </div>
@@ -835,11 +844,11 @@
   </div>
 </div>
 
-<!-- MODALE REGOLE & COPYRIGHT -->
+<!-- MODALE REGOLE & INFO -->
 <div class="modal" id="modal-rules">
   <div class="modal-card">
     <div class="modal-header">
-      <h2>Regole &amp; Copyright</h2>
+      <h2>Regole &amp; Info</h2>
       <button class="close-modal" data-close="modal-rules">&times;</button>
     </div>
     <div class="rules-list">
@@ -847,44 +856,45 @@
         <strong>1. Proprietà Intellettuale:</strong> NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash) è un software originale protetto da copyright. È vietata la redistribuzione commerciale non autorizzata.
       </div>
       <div class="rules-item">
-        <strong>2. Bonus Arcade CASALOTTI:</strong> Raccogli in ordine sparso tutte e 9 le lettere di <code>CASALOTTI</code> (incluse le doppie A e T) prima che svaniscano per attivare 12 secondi di scarica d'urto, +15 Nuclei, Scudo e la variante musicale dedicata! Nei livelli avanzati le lettere durano meno e possono uscire lettere già prese.
+        <strong>2. Bonus Arcade SUPERNOVA (12s):</strong> Raccogli in ordine sparso tutte e 9 le capsule lettera di <code>SUPERNOVA</code> prima che svaniscano per attivare 12 secondi con moltiplicatore fisso a <strong>x12</strong>, <strong>invulnerabilità ai laser</strong>, <strong>magnetismo attivo sui Nuclei</strong>, <strong>+2500 × Livello pt</strong>, <strong>+15 Nuclei</strong>, <strong>Scudo</strong> e tema musicale dedicato!
       </div>
       <div class="rules-item">
-        <strong>3. Fair Play &amp; Partite:</strong> I punteggi, i livelli raggiunti e i Nuclei raccolti vengono salvati localmente nel tuo browser tramite <code>localStorage</code>.
+        <strong>3. Power-Up Esagonali:</strong> I potenziamenti istantanei appaiono come <strong>esagoni rotanti</strong> con icona vettoriale (<strong>Scudo</strong> ciano, <strong>EMP Slow-Mo</strong> viola, <strong>Magnete</strong> verde) ed effetti sonori dedicati, ben distinti dalle capsule circolari delle lettere.
       </div>
       <div class="rules-item">
-        <strong>4. Avviso Fotosensibilità &amp; Privacy:</strong> Il gioco contiene luci al neon e bagliori in modalità Overdrive/Bonus. Fai pause regolari. Nessun dato viene inviato a server esterni.
+        <strong>4. Salvataggio Locale &amp; Privacy:</strong> I punteggi, i livelli raggiunti, i Nuclei e le navicelle sbloccate vengono salvati localmente nel tuo browser tramite <code>localStorage</code>. Nessun dato viene inviato a server esterni.
       </div>
     </div>
-    <button class="btn-primary" id="btn-accept-rules">ACCETTO LE REGOLE</button>
+    <button class="btn-primary" data-close="modal-rules">HO CAPITO</button>
   </div>
 </div>
 
-<!-- MODALE AVANZAMENTO & VERSIONE -->
+<!-- MODALE STATISTICHE GIOCATORE -->
 <div class="modal" id="modal-progress">
   <div class="modal-card">
     <div class="modal-header">
-      <h2>Avanzamento &amp; Versione</h2>
+      <h2>Statistiche Pilota</h2>
       <button class="close-modal" data-close="modal-progress">&times;</button>
     </div>
-    <div class="progress-wrap">
-      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
-        <span>Stato Build: v1.8.1 (Bonus CASALOTTI 12s &amp; Scala Livelli)</span>
-        <span style="color:var(--green);" id="prog-pct">96%</span>
-      </div>
-      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill"></div></div>
+
+    <div class="stats-row" style="margin-bottom:10px;">
+      <div class="stat-pill"><span>Record</span><strong id="stat-best">0</strong></div>
+      <div class="stat-pill"><span>Livello Max</span><strong id="stat-maxlv" style="color:var(--cyan);">1</strong></div>
+      <div class="stat-pill"><span>Partite</span><strong id="stat-games" style="color:var(--green);">0</strong></div>
+    </div>
+    <div class="stats-row" style="margin-bottom:10px;grid-template-columns:repeat(2,1fr);">
+      <div class="stat-pill"><span>Nuclei in Hangar</span><strong id="stat-cores" style="color:var(--gold);">0</strong></div>
+      <div class="stat-pill"><span>Nuclei Totali</span><strong id="stat-total-cores" style="color:var(--amber);">0</strong></div>
+    </div>
+    <div class="stats-row" style="margin-bottom:14px;grid-template-columns:repeat(2,1fr);">
+      <div class="stat-pill"><span>Sfioramenti Graze</span><strong id="stat-grazes" style="color:#38bdf8;">0</strong></div>
+      <div class="stat-pill"><span>SUPERNOVA Bonus</span><strong id="stat-supernova" style="color:var(--pink);">0</strong></div>
     </div>
 
-    <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:6px;text-transform:uppercase;">Checklist Funzionalità</div>
-    <div id="checklist-container" style="margin-bottom:14px;"></div>
-
-    <div style="font-size:12px;font-weight:700;color:var(--pink);margin-bottom:6px;text-transform:uppercase;">Cronologia Versioni</div>
-    <div class="release-note"><strong>v1.8.1:</strong> Tracker CASALOTTI spostato centrato in basso per liberare la visuale superiore, bonus e variante musicale estesi a 12 secondi con conto alla rovescia e difficoltà progressiva delle lettere nei livelli alti.</div>
-    <div class="release-note"><strong>v1.8.0:</strong> Aggiunto sistema bonus arcade CASALOTTI (9 lettere a ordine sparso, scarica d'urto pulisci-schermo, combo punti/nuclei/scudo e variante musicale dedicata).</div>
-    <div class="release-note"><strong>v1.7.4:</strong> Copyright &copy; 2026 AlbiCash, scala responsiva mobile (uiScale) potenziata per navicella, nuclei, ostacoli, testi e HUD touch.</div>
-    <div class="release-note"><strong>v1.7.2:</strong> Accettazione obbligatoria e salvata delle regole, fix avvio e compatibilità PWA/Mobile.</div>
-    <div class="release-note"><strong>v1.6.0:</strong> Livelli da 15s fino a LV. 25+, barriere oscillanti, laser incrociati, droni d'élite ed economia Hangar ribilanciata.</div>
-    <div class="release-note"><strong>v1.2.0:</strong> Colonna sonora synthwave Web Audio, Dash, Graze, Power-up e 4 navicelle con poteri.</div>
+    <p style="font-size:12px;color:#94a3b8;text-align:center;line-height:1.45;">
+      Tutte le statistiche sono salvate automaticamente sul tuo dispositivo.<br>
+      Per le novità delle versioni visita la sezione <a href="index.html#novita" style="color:var(--cyan);text-decoration:underline;">Novità sul sito</a>.
+    </p>
   </div>
 </div>
 
@@ -892,80 +902,10 @@
 (() => {
   'use strict';
 
-  /* ================= PWA DINAMICA (MANIFEST + ICONA SYNTHWAVE) ================= */
-  function setupDynamicPWA() {
-    try {
-      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-        const swCode = `
-          const CACHE_NAME = 'neon-dodge-v1.8.1';
-          self.addEventListener('install', (e) => { self.skipWaiting(); });
-          self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
-          self.addEventListener('fetch', (e) => {
-            if (e.request.method !== 'GET') return;
-            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      }
-
-      const makeIcon = (size) => {
-        const c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
-        const g = c.getContext('2d');
-        const grad = g.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#070711');
-        grad.addColorStop(0.5, '#130b2e');
-        grad.addColorStop(1, '#091d36');
-        g.fillStyle = grad;
-        g.fillRect(0, 0, size, size);
-
-        g.strokeStyle = '#00f3ff';
-        g.lineWidth = size * 0.04;
-        g.strokeRect(size * 0.06, size * 0.06, size * 0.88, size * 0.88);
-
-        g.fillStyle = '#ff007f';
-        g.beginPath();
-        g.moveTo(size * 0.5, size * 0.22);
-        g.lineTo(size * 0.76, size * 0.74);
-        g.lineTo(size * 0.5, size * 0.62);
-        g.lineTo(size * 0.24, size * 0.74);
-        g.closePath();
-        g.fill();
-
-        g.fillStyle = '#ffffff';
-        g.beginPath();
-        g.arc(size * 0.5, size * 0.52, size * 0.08, 0, Math.PI * 2);
-        g.fill();
-        return c.toDataURL('image/png');
-      };
-
-      const icon192 = makeIcon(192);
-      const icon512 = makeIcon(512);
-      const appleLink = document.getElementById('apple-icon');
-      if (appleLink) appleLink.href = icon192;
-
-      const manifestObj = {
-        name: 'NEON DODGE // OVERDRIVE',
-        short_name: 'Neon Dodge',
-        description: 'Arcade synthwave di riflessi - Copyright 2026 AlbiCash',
-        start_url: '.',
-        display: 'fullscreen',
-        orientation: 'portrait',
-        background_color: '#070711',
-        theme_color: '#00f3ff',
-        icons: [
-          { src: icon192, sizes: '192x192', type: 'image/png' },
-          { src: icon512, sizes: '512x512', type: 'image/png' }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/json' });
-      const manifestLink = document.getElementById('pwa-manifest');
-      if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
-    } catch (e) {}
+  /* ================= REGISTRAZIONE SERVICE WORKER PWA ================= */
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
-  setupDynamicPWA();
 
   /* ================= STORAGE SICURO ================= */
   const store = {
@@ -1052,47 +992,39 @@
     }
   ];
 
-  const CHECKLIST_ITEMS = [
-    { id: 'c1', label: 'Motore Arcade 60 FPS & Controlli Ibridi (Mouse/Touch/Tastiera)', done: true },
-    { id: 'c2', label: 'Colonna Sonora Synthwave Procedurale + Effetti Web Audio', done: true },
-    { id: 'c3', label: 'Sistema Dash Invulnerabile & Bonus Sfioramento (Graze)', done: true },
-    { id: 'c4', label: 'Endgame Ribilanciato fino a LV. 25+ (Barriere Oscillanti & Laser Multipli)', done: true },
-    { id: 'c5', label: 'Hangar con 4 Navicelle Speciali & Economia Nuclei Ribilanciata', done: true },
-    { id: 'c6', label: 'Accettazione Regole Obbligatoria & Persistenza Browser', done: true },
-    { id: 'c7', label: 'Scala Responsiva Mobile (uiScale) & HUD Touch Smartphone', done: true },
-    { id: 'c8', label: 'Bonus Arcade CASALOTTI (Ordine Sparso, Scarica d\'Urto & Tema Bonus)', done: true },
-    { id: 'c9', label: 'Classifiche Online Globali & Sfide Giornaliere (Prossimo step)', done: false }
-  ];
-
-  /* ================= COSTANTI PAROLA CASALOTTI ================= */
-  const CASALOTTI_WORD = ['C', 'A', 'S', 'A', 'L', 'O', 'T', 'T', 'I'];
+  /* ================= COSTANTI PAROLA SUPERNOVA ================= */
+  const SUPERNOVA_WORD = ['S', 'U', 'P', 'E', 'R', 'N', 'O', 'V', 'A'];
 
   /* ================= STATO PERSISTENTE ================= */
   let stateData = {
     bestScore: store.get('nd_best', 0),
     cores: store.get('nd_cores', 0),
+    totalCores: store.get('nd_total_cores', store.get('nd_cores', 0)),
+    gamesPlayed: store.get('nd_games_played', 0),
+    totalGrazes: store.get('nd_total_grazes', 0),
+    supernovaCompletions: store.get('nd_supernova_completions', store.get('nd_casalotti_completions', 0)),
     maxLevel: store.get('nd_maxlv', 1),
     unlocked: store.get('nd_unlocked', ['mk1']),
-    equipped: store.get('nd_equipped', 'mk1'),
-    rulesAccepted: store.get('nd_rules_accepted_v1', false),
-    checklist: store.get('nd_checklist', null)
+    equipped: store.get('nd_equipped', 'mk1')
   };
 
   function saveState() {
     store.set('nd_best', stateData.bestScore);
     store.set('nd_cores', stateData.cores);
+    store.set('nd_total_cores', stateData.totalCores);
+    store.set('nd_games_played', stateData.gamesPlayed);
+    store.set('nd_total_grazes', stateData.totalGrazes);
+    store.set('nd_supernova_completions', stateData.supernovaCompletions);
     store.set('nd_maxlv', stateData.maxLevel);
     store.set('nd_unlocked', stateData.unlocked);
     store.set('nd_equipped', stateData.equipped);
-    store.set('nd_rules_accepted_v1', stateData.rulesAccepted);
-    if (stateData.checklist) store.set('nd_checklist', stateData.checklist);
   }
 
   function getCurrentShip() {
     return SHIPS.find(s => s.id === stateData.equipped) || SHIPS[0];
   }
 
-  /* ================= AUDIO PROCEDURALE SYNTHWAVE + VARIANTE CASALOTTI ================= */
+  /* ================= AUDIO PROCEDURALE SYNTHWAVE + VARIANTE SUPERNOVA ================= */
   const audio = {
     ctx: null,
     sfxOn: true,
@@ -1131,7 +1063,7 @@
       this.playTone(base, 'triangle', 0.14, 0.16, base * 1.35);
       setTimeout(() => this.playTone(base * 1.5, 'sine', 0.18, 0.14, base * 1.8), 65);
     },
-    sfxCasalottiFanfare() {
+    sfxSupernovaFanfare() {
       if (!this.sfxOn || !this.ctx) return;
       const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
       notes.forEach((f, idx) => {
@@ -1144,6 +1076,19 @@
       this.playTone(523.25, 'sine', 0.12, 0.15);
       setTimeout(() => this.playTone(783.99, 'sine', 0.18, 0.15), 75);
     },
+    sfxShieldPickup() {
+      this.playTone(440, 'triangle', 0.14, 0.16, 660);
+      setTimeout(() => this.playTone(880, 'sine', 0.22, 0.16, 1174.66), 70);
+    },
+    sfxEmpPickup() {
+      this.playTone(360, 'sawtooth', 0.28, 0.16, 85);
+      setTimeout(() => this.playTone(180, 'sine', 0.22, 0.14, 60), 60);
+    },
+    sfxMagnetPickup() {
+      this.playTone(587.33, 'sine', 0.11, 0.15, 880);
+      setTimeout(() => this.playTone(739.99, 'sine', 0.11, 0.15, 1108.73), 65);
+      setTimeout(() => this.playTone(880, 'triangle', 0.16, 0.15, 1318.51), 130);
+    },
     sfxShieldBreak() { this.playTone(320, 'square', 0.35, 0.18, 70); },
     sfxCrash() { this.playTone(150, 'sawtooth', 0.55, 0.24, 32); },
     startMusic() {
@@ -1154,7 +1099,7 @@
       const mainBass = [55, 55, 65.41, 65.41, 49, 49, 73.42, 65.41];
       const mainLead = [220, 0, 261.63, 329.63, 293.66, 0, 246.94, 196];
 
-      // Variante tema luminoso CASALOTTI BONUS (Do maggiore / arpeggio celebrativo ascendente)
+      // Variante tema luminoso SUPERNOVA BONUS (Do maggiore / arpeggio celebrativo ascendente)
       const bonusBass = [65.41, 98.00, 82.41, 110.00, 87.31, 130.81, 98.00, 146.83];
       const bonusLead = [523.25, 659.25, 783.99, 1046.50, 880.00, 1046.50, 1174.66, 1318.51];
 
@@ -1162,15 +1107,18 @@
         if (!this.musicOn || !this.ctx || game.mode !== 'playing') return;
         const now = this.ctx.currentTime;
         const idx = this.step % 8;
-        const isBonusTheme = game.casalottiBonusTimer > 0;
+        const isBonusTheme = game.supernovaBonusTimer > 0;
         const slowFactor = game.slowMoTimer > 0 ? 0.65 : (game.overdriveTimer > 0 ? 1.18 : 1.0);
 
         if (isBonusTheme) {
-          // Arrangiamento luminoso CASALOTTI BONUS
+          // Arrangiamento luminoso SUPERNOVA BONUS + segnali acustici negli ultimi 3 secondi
+          const rem = game.supernovaBonusTimer;
+          const pitchBoost = rem <= 3.0 ? 1.12 : 1.0;
+
           const bOsc = this.ctx.createOscillator();
           const bGain = this.ctx.createGain();
           bOsc.type = 'triangle';
-          bOsc.frequency.setValueAtTime(bonusBass[idx], now);
+          bOsc.frequency.setValueAtTime(bonusBass[idx] * pitchBoost, now);
           bGain.gain.setValueAtTime(0.11, now);
           bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
           bOsc.connect(bGain);
@@ -1181,13 +1129,18 @@
           const lOsc = this.ctx.createOscillator();
           const lGain = this.ctx.createGain();
           lOsc.type = idx % 2 === 0 ? 'sine' : 'triangle';
-          lOsc.frequency.setValueAtTime(bonusLead[idx], now);
+          lOsc.frequency.setValueAtTime(bonusLead[idx] * pitchBoost, now);
           lGain.gain.setValueAtTime(0.085, now);
           lGain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
           lOsc.connect(lGain);
           lGain.connect(this.ctx.destination);
           lOsc.start(now);
           lOsc.stop(now + 0.20);
+
+          // Tick di avviso chiusura negli ultimi 3 secondi
+          if (rem <= 3.0 && idx % 2 === 0 && this.sfxOn) {
+            this.playTone(1320 + (3 - rem) * 140, 'sine', 0.06, 0.09);
+          }
         } else {
           // Tema principale Synthwave
           if (idx % 2 === 0) {
@@ -1296,8 +1249,8 @@
     overdriveTimer: 0,
     slowMoTimer: 0,
     magnetTimer: 0,
-    casalottiSlots: new Array(9).fill(false),
-    casalottiBonusTimer: 0,
+    supernovaSlots: new Array(9).fill(false),
+    supernovaBonusTimer: 0,
     shockwaves: [],
     shake: 0,
     gridOffset: 0,
@@ -1347,7 +1300,16 @@
         triggerDash();
       } else if (game.mode === 'menu' && e.code === 'Space') {
         e.preventDefault();
-        handleStartClick();
+        startNewGame();
+      }
+    }
+    if (e.code === 'KeyP' || e.code === 'Escape') {
+      if (game.mode === 'playing') {
+        e.preventDefault();
+        pauseGame();
+      } else if (game.mode === 'paused') {
+        e.preventDefault();
+        resumeGame();
       }
     }
   });
@@ -1441,43 +1403,43 @@
     }
   }
 
-  /* ================= GESTIONE PAROLA CASALOTTI ================= */
-  const cSlotEls = document.querySelectorAll('#casalotti-bar .c-slot');
-  const casalottiBarEl = document.getElementById('casalotti-bar');
-  const casalottiTimerTagEl = document.getElementById('casalotti-timer-tag');
+  /* ================= GESTIONE PAROLA SUPERNOVA ================= */
+  const cSlotEls = document.querySelectorAll('#supernova-bar .c-slot');
+  const supernovaBarEl = document.getElementById('supernova-bar');
+  const supernovaTimerTagEl = document.getElementById('supernova-timer-tag');
 
-  function updateCasalottiHUD() {
+  function updateSupernovaHUD() {
     cSlotEls.forEach((el, idx) => {
-      el.classList.toggle('collected', Boolean(game.casalottiSlots[idx]));
+      el.classList.toggle('collected', Boolean(game.supernovaSlots[idx]));
     });
-    const isBonus = game.casalottiBonusTimer > 0;
-    casalottiBarEl.classList.toggle('bonus-active', isBonus);
-    casalottiTimerTagEl.classList.toggle('visible', isBonus);
+    const isBonus = game.supernovaBonusTimer > 0;
+    supernovaBarEl.classList.toggle('bonus-active', isBonus);
+    supernovaTimerTagEl.classList.toggle('visible', isBonus);
     if (isBonus) {
-      casalottiTimerTagEl.textContent = 'BONUS CASALOTTI: ' + game.casalottiBonusTimer.toFixed(1) + 's';
+      supernovaTimerTagEl.textContent = 'BONUS SUPERNOVA: ' + game.supernovaBonusTimer.toFixed(1) + 's';
     }
   }
 
-  function getMissingCasalottiLetters() {
+  function getMissingSupernovaLetters() {
     const missing = [];
-    for (let i = 0; i < CASALOTTI_WORD.length; i++) {
-      if (!game.casalottiSlots[i]) missing.push(CASALOTTI_WORD[i]);
+    for (let i = 0; i < SUPERNOVA_WORD.length; i++) {
+      if (!game.supernovaSlots[i]) missing.push(SUPERNOVA_WORD[i]);
     }
     return missing;
   }
 
-  function getCompletedCasalottiLetters() {
+  function getCompletedSupernovaLetters() {
     const completed = [];
-    for (let i = 0; i < CASALOTTI_WORD.length; i++) {
-      if (game.casalottiSlots[i]) completed.push(CASALOTTI_WORD[i]);
+    for (let i = 0; i < SUPERNOVA_WORD.length; i++) {
+      if (game.supernovaSlots[i]) completed.push(SUPERNOVA_WORD[i]);
     }
     return completed;
   }
 
-  function spawnCasalottiLetter() {
+  function spawnSupernovaLetter() {
     if (game.letters.length >= 2) return;
-    const missing = getMissingCasalottiLetters();
-    const completed = getCompletedCasalottiLetters();
+    const missing = getMissingSupernovaLetters();
+    const completed = getCompletedSupernovaLetters();
 
     // Difficoltà crescente con il livello: dal LV.4 aumenta la chance di generare lettere già completate (15% -> 45%)
     let duplicateChance = 0;
@@ -1487,7 +1449,7 @@
 
     let char;
     if (missing.length === 0) {
-      char = CASALOTTI_WORD[Math.floor(Math.random() * CASALOTTI_WORD.length)];
+      char = SUPERNOVA_WORD[Math.floor(Math.random() * SUPERNOVA_WORD.length)];
     } else if (Math.random() < duplicateChance) {
       char = completed[Math.floor(Math.random() * completed.length)];
     } else {
@@ -1518,10 +1480,12 @@
     });
   }
 
-  function triggerCasalottiCompletion() {
+  function triggerSupernovaCompletion() {
     const ship = getCurrentShip();
-    game.casalottiBonusTimer = 12.0;
+    game.supernovaBonusTimer = 12.0;
     player.invulnTimer = Math.max(player.invulnTimer, 2.5);
+    stateData.supernovaCompletions += 1;
+    saveState();
 
     // 1. Combo Mista: Punti + Nuclei + Ripristino Scudo
     const bonusPts = Math.round(2500 * game.level * ship.scoreMult);
@@ -1545,15 +1509,15 @@
     spawnBurst(player.x, player.y, '#ffd700', 36);
 
     // 3. Stacco & Variante musicale di 12s
-    audio.sfxCasalottiFanfare();
+    audio.sfxSupernovaFanfare();
 
     // Testi celebrativi centrati nell'arena
-    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.34, 'CASALOTTI OVERDRIVE (12s)!', '#ffd700');
+    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.34, 'SUPERNOVA OVERDRIVE (12s)!', '#ffd700');
     addFloatText(player.x, player.y - 36 * uiScale, '+' + bonusPts.toLocaleString('it-IT') + ' PT • +15 NUCLEI • SCUDO!', '#00f3ff');
 
     // Reset parola per consentire nuovi cicli in run lunghe
-    game.casalottiSlots.fill(false);
-    updateCasalottiHUD();
+    game.supernovaSlots.fill(false);
+    updateSupernovaHUD();
   }
 
   function startNewGame() {
@@ -1570,8 +1534,8 @@
     game.overdriveTimer = 0;
     game.slowMoTimer = 0;
     game.magnetTimer = 0;
-    game.casalottiSlots.fill(false);
-    game.casalottiBonusTimer = 0;
+    game.supernovaSlots.fill(false);
+    game.supernovaBonusTimer = 0;
     game.shockwaves = [];
     game.shake = 0;
 
@@ -1597,18 +1561,32 @@
     player.shield = ship.startShield;
     player.trail = [];
 
-    updateCasalottiHUD();
+    updateSupernovaHUD();
     document.getElementById('menu-overlay').style.display = 'none';
     document.getElementById('gameover-overlay').style.display = 'none';
+    document.getElementById('pause-overlay').style.display = 'none';
     document.getElementById('hud').style.display = 'block';
     document.getElementById('hud-ship-name').textContent = ship.name.split(' ')[0];
 
     audio.startMusic();
   }
 
+  function pauseGame() {
+    if (game.mode !== 'playing') return;
+    game.mode = 'paused';
+    document.getElementById('pause-overlay').style.display = 'flex';
+  }
+
+  function resumeGame() {
+    if (game.mode !== 'paused') return;
+    game.mode = 'playing';
+    lastFrame = performance.now();
+    document.getElementById('pause-overlay').style.display = 'none';
+  }
+
   function endGame(reason) {
     game.mode = 'gameover';
-    game.casalottiBonusTimer = 0;
+    game.supernovaBonusTimer = 0;
     audio.sfxCrash();
     game.shake = 14;
     spawnBurst(player.x, player.y, '#ff007f', 32);
@@ -1617,9 +1595,12 @@
     if (finalScore > stateData.bestScore) stateData.bestScore = finalScore;
     if (game.level > stateData.maxLevel) stateData.maxLevel = game.level;
     stateData.cores += game.runCores;
+    stateData.totalCores += game.runCores;
+    stateData.gamesPlayed += 1;
     saveState();
 
     document.getElementById('hud').style.display = 'none';
+    document.getElementById('pause-overlay').style.display = 'none';
     document.getElementById('go-reason').textContent = reason;
     document.getElementById('go-score').textContent = finalScore.toLocaleString('it-IT');
     document.getElementById('go-best').textContent = stateData.bestScore.toLocaleString('it-IT');
@@ -1677,8 +1658,19 @@
     if (game.overdriveTimer > 0) {
       game.overdriveTimer -= dt;
       if (game.overdriveTimer <= 0) {
-        game.mult = 4.0;
+        game.mult = game.supernovaBonusTimer > 0 ? 12.0 : 4.0;
         game.odCharge = 0;
+      }
+    }
+
+    // Decremento timer Bonus SUPERNOVA (12s) con moltiplicatore fisso x12
+    if (game.supernovaBonusTimer > 0) {
+      game.supernovaBonusTimer = Math.max(0, game.supernovaBonusTimer - dt);
+      game.mult = 12.0;
+      if (game.supernovaBonusTimer <= 0) {
+        if (game.overdriveTimer <= 0) game.mult = 4.0;
+        updateSupernovaHUD();
+        addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.36, 'FINE BONUS SUPERNOVA', '#00f3ff');
       }
     }
 
@@ -1820,8 +1812,7 @@
         });
       }
     }
-
-    // 5. Power-up (Scudo, EMP, Magnete)
+    // 5. Power-up (Scudo, EMP, Magnete - esagoni rotanti)
     game.spawnTimers.powerup -= dt;
     if (game.spawnTimers.powerup <= 0) {
       game.spawnTimers.powerup = 11 + Math.random() * 5;
@@ -1833,16 +1824,17 @@
         y: -24 * uiScale,
         vy: 125,
         type,
-        r: 13.5 * uiScale
+        r: 16.5 * uiScale,
+        rot: Math.random() * Math.PI * 2
       });
     }
 
-    // 6. Lettere CASALOTTI (intervallo leggermente più lungo ai livelli alti)
+    // 6. Lettere SUPERNOVA (intervallo leggermente più lungo ai livelli alti)
     game.spawnTimers.letter -= dt;
     if (game.spawnTimers.letter <= 0) {
       const lvDelay = Math.min(2.2, (game.level - 1) * 0.11);
       game.spawnTimers.letter = 3.6 + lvDelay + Math.random() * 1.4;
-      spawnCasalottiLetter();
+      spawnSupernovaLetter();
     }
 
     /* ---------- AGGIORNAMENTO & COLLISIONI ---------- */
@@ -1884,8 +1876,11 @@
       if (b.y > H + 40 * uiScale) game.bars.splice(i, 1);
     }
 
-    // Nuclei
-    const magnetRange = Math.max(ship.passiveMagnet * uiScale, game.magnetTimer > 0 ? 290 * uiScale : 0);
+    // Nuclei (attirati anche durante i 12s di Bonus SUPERNOVA)
+    const magnetRange = Math.max(
+      ship.passiveMagnet * uiScale,
+      (game.magnetTimer > 0 || game.supernovaBonusTimer > 0) ? 290 * uiScale : 0
+    );
     for (let i = game.cores.length - 1; i >= 0; i--) {
       const c = game.cores[i];
       c.y += c.vy * effDt;
@@ -1910,7 +1905,7 @@
       if (c.y > H + 30 * uiScale) game.cores.splice(i, 1);
     }
 
-    // Lettere CASALOTTI
+    // Lettere SUPERNOVA
     for (let i = game.letters.length - 1; i >= 0; i--) {
       const lt = game.letters[i];
       lt.life -= dt;
@@ -1920,8 +1915,8 @@
       if (d < player.visualRadius + lt.r) {
         // Cerca il primo slot libero corrispondente a questa lettera
         let slotIdx = -1;
-        for (let s = 0; s < CASALOTTI_WORD.length; s++) {
-          if (CASALOTTI_WORD[s] === lt.char && !game.casalottiSlots[s]) {
+        for (let s = 0; s < SUPERNOVA_WORD.length; s++) {
+          if (SUPERNOVA_WORD[s] === lt.char && !game.supernovaSlots[s]) {
             slotIdx = s;
             break;
           }
@@ -1933,11 +1928,11 @@
         game.letters.splice(i, 1);
 
         if (slotIdx !== -1) {
-          game.casalottiSlots[slotIdx] = true;
-          updateCasalottiHUD();
-          const collectedCount = game.casalottiSlots.filter(Boolean).length;
-          if (collectedCount >= CASALOTTI_WORD.length) {
-            triggerCasalottiCompletion();
+          game.supernovaSlots[slotIdx] = true;
+          updateSupernovaHUD();
+          const collectedCount = game.supernovaSlots.filter(Boolean).length;
+          if (collectedCount >= SUPERNOVA_WORD.length) {
+            triggerSupernovaCompletion();
           } else {
             audio.sfxLetter(collectedCount);
             addFloatText(lt.x, lt.y - 18 * uiScale, 'LETTERA [' + lt.char + ']! (' + collectedCount + '/9)', '#00f3ff');
@@ -1956,7 +1951,7 @@
       }
     }
 
-    // Laser
+    // Laser (invulnerabilità completa durante Bonus SUPERNOVA o Overdrive)
     const laserHalfHit = 5.5 * (1 + (uiScale - 1) * 0.4);
     for (let i = game.lasers.length - 1; i >= 0; i--) {
       const l = game.lasers[i];
@@ -1966,7 +1961,7 @@
         l.fire -= effDt;
         const dist = l.horiz ? Math.abs(player.y - l.pos) : Math.abs(player.x - l.pos);
         if (dist < player.coreRadius + laserHalfHit) {
-          if (game.overdriveTimer <= 0 && absorbHit('Colpito da raggio laser ad alta energia.')) {
+          if (game.overdriveTimer <= 0 && game.supernovaBonusTimer <= 0 && absorbHit('Colpito da raggio laser ad alta energia.')) {
             return;
           }
         } else if (!l.grazed && dist < player.coreRadius + laserHalfHit + grazeDist) {
@@ -2008,31 +2003,36 @@
       }
     }
 
-    // Power-up
+    // Power-up (esagoni rotanti con suoni dedicati)
     for (let i = game.powerups.length - 1; i >= 0; i--) {
       const p = game.powerups[i];
       p.y += p.vy * dt;
+      p.rot += 1.6 * dt;
       const d = Math.hypot(player.x - p.x, player.y - p.y);
       if (d < player.visualRadius + p.r) {
-        audio.sfxPowerup();
         if (p.type === 'shield') {
+          audio.sfxShieldPickup();
           player.shield = true;
           addFloatText(p.x, p.y - 22 * uiScale, 'SCUDO ATTIVO', '#00f3ff');
+          spawnBurst(p.x, p.y, '#00f3ff', 16);
         } else if (p.type === 'emp') {
+          audio.sfxEmpPickup();
           game.slowMoTimer = 4.2 * ship.powerupDurMult;
           addFloatText(p.x, p.y - 22 * uiScale, 'EMP SLOW-MO', '#a855f7');
+          spawnBurst(p.x, p.y, '#a855f7', 16);
         } else if (p.type === 'magnet') {
+          audio.sfxMagnetPickup();
           game.magnetTimer = 6.0 * ship.powerupDurMult;
           addFloatText(p.x, p.y - 22 * uiScale, 'MAGNETE NUCLEI', '#10b981');
+          spawnBurst(p.x, p.y, '#10b981', 16);
         }
-        spawnBurst(p.x, p.y, '#ffffff', 14);
         game.powerups.splice(i, 1);
         continue;
       }
       if (p.y > H + 30 * uiScale) game.powerups.splice(i, 1);
     }
 
-    // Onde d'urto CASALOTTI
+    // Onde d'urto SUPERNOVA
     for (let i = game.shockwaves.length - 1; i >= 0; i--) {
       const sw = game.shockwaves[i];
       sw.life -= dt;
@@ -2063,6 +2063,7 @@
     const ship = getCurrentShip();
     const pts = Math.round(150 * ship.grazeBonusMult * ship.scoreMult);
     game.score += pts;
+    stateData.totalGrazes += 1;
     player.dashCooldown = Math.max(0, player.dashCooldown - 0.55);
     audio.sfxGraze();
     addFloatText(x, y - 26 * uiScale, '+' + pts + ' GRAZE!', '#38bdf8');
@@ -2085,8 +2086,8 @@
     document.getElementById('od-bar').style.width = odPct + '%';
     document.getElementById('od-txt').textContent = game.overdriveTimer > 0 ? 'ATTIVO!' : Math.round(odPct) + '%';
 
-    if (game.casalottiBonusTimer > 0) {
-      casalottiTimerTagEl.textContent = 'BONUS CASALOTTI: ' + game.casalottiBonusTimer.toFixed(1) + 's';
+    if (game.supernovaBonusTimer > 0) {
+      supernovaTimerTagEl.textContent = 'BONUS SUPERNOVA: ' + game.supernovaBonusTimer.toFixed(1) + 's';
     }
   }
 
@@ -2097,8 +2098,8 @@
       ctx.translate((Math.random() - 0.5) * game.shake, (Math.random() - 0.5) * game.shake);
     }
 
-    // Sfondo (tinta celebrativa leggera durante CASALOTTI BONUS)
-    if (game.casalottiBonusTimer > 0) {
+    // Sfondo (tinta celebrativa leggera durante SUPERNOVA BONUS)
+    if (game.supernovaBonusTimer > 0) {
       ctx.fillStyle = '#110a22';
     } else if (game.slowMoTimer > 0) {
       ctx.fillStyle = '#0b071c';
@@ -2132,7 +2133,7 @@
     ctx.fill();
 
     // Griglia Synthwave full-screen scalata
-    if (game.casalottiBonusTimer > 0) {
+    if (game.supernovaBonusTimer > 0) {
       ctx.strokeStyle = 'rgba(255, 215, 0, 0.18)';
     } else if (game.overdriveTimer > 0) {
       ctx.strokeStyle = 'rgba(255, 215, 0, 0.14)';
@@ -2160,11 +2161,11 @@
       ctx.fillRect(0, 0, arenaLeft, H);
       ctx.fillRect(arenaRight, 0, W - arenaRight, H);
 
-      const railColor = game.casalottiBonusTimer > 0 ? '#ffd700' : '#00f3ff';
+      const railColor = game.supernovaBonusTimer > 0 ? '#ffd700' : '#00f3ff';
       ctx.save();
       ctx.shadowBlur = 14;
       ctx.shadowColor = railColor;
-      ctx.strokeStyle = game.casalottiBonusTimer > 0 ? 'rgba(255, 215, 0, 0.7)' : 'rgba(0, 243, 255, 0.55)';
+      ctx.strokeStyle = game.supernovaBonusTimer > 0 ? 'rgba(255, 215, 0, 0.7)' : 'rgba(0, 243, 255, 0.55)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(arenaLeft, 0);
@@ -2182,7 +2183,7 @@
       ctx.rect(arenaLeft, 0, arenaWidth, H);
       ctx.clip();
 
-      // Onde d'urto CASALOTTI
+      // Onde d'urto SUPERNOVA
       game.shockwaves.forEach(sw => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
@@ -2250,7 +2251,7 @@
         ctx.shadowBlur = 0;
       });
 
-      // Lettere CASALOTTI nell'arena (lampeggio negli ultimi 1.3s)
+      // Lettere SUPERNOVA nell'arena (capsule circolari con lettera, lampeggio negli ultimi 1.3s)
       game.letters.forEach(lt => {
         ctx.save();
         if (lt.life < 1.3 && Math.floor(lt.life * 12) % 2 === 0) {
@@ -2281,23 +2282,81 @@
         ctx.restore();
       });
 
-      // Power-up
+      // Power-up: Esagoni rotanti con icone vettoriali dedicate (ben distinti dalle lettere circolari)
       game.powerups.forEach(p => {
         const col = p.type === 'shield' ? '#00f3ff' : (p.type === 'emp' ? '#a855f7' : '#10b981');
-        const sym = p.type === 'shield' ? 'S' : (p.type === 'emp' ? 'E' : 'M');
-        ctx.shadowBlur = 14 * uiScale;
+        const fillBg = p.type === 'shield'
+          ? 'rgba(0, 243, 255, 0.18)'
+          : (p.type === 'emp' ? 'rgba(168, 85, 247, 0.22)' : 'rgba(16, 185, 129, 0.20)');
+        const pulse = 1 + Math.sin(game.time * 7 + p.rot) * 0.07;
+        const rad = p.r * pulse;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+
+        // Cornice esagonale rotante
+        ctx.save();
+        ctx.rotate(p.rot);
+        ctx.shadowBlur = 16 * uiScale;
         ctx.shadowColor = col;
+        ctx.fillStyle = fillBg;
         ctx.strokeStyle = col;
         ctx.lineWidth = 2.6 * uiScale;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        for (let k = 0; k < 6; k++) {
+          const ang = (k * Math.PI) / 3;
+          const hx = Math.cos(ang) * rad;
+          const hy = Math.sin(ang) * rad;
+          if (k === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+        }
+        ctx.closePath();
+        ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold ' + Math.round(13 * uiScale) + 'px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(sym, p.x, p.y);
-        ctx.shadowBlur = 0;
+        ctx.restore();
+
+        // Icona vettoriale nitida al centro (non ruota per massima leggibilità)
+        const ic = 7.5 * uiScale;
+        ctx.strokeStyle = '#ffffff';
+        ctx.fillStyle = '#ffffff';
+        ctx.lineWidth = 2 * uiScale;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (p.type === 'shield') {
+          // Icona Scudo araldico
+          ctx.beginPath();
+          ctx.moveTo(0, -ic * 1.05);
+          ctx.lineTo(ic * 0.9, -ic * 0.6);
+          ctx.lineTo(ic * 0.78, ic * 0.25);
+          ctx.quadraticCurveTo(0, ic * 1.15, 0, ic * 1.15);
+          ctx.quadraticCurveTo(0, ic * 1.15, -ic * 0.78, ic * 0.25);
+          ctx.lineTo(-ic * 0.9, -ic * 0.6);
+          ctx.closePath();
+          ctx.stroke();
+        } else if (p.type === 'emp') {
+          // Icona Clessidra Slow-Mo / EMP
+          ctx.beginPath();
+          ctx.moveTo(-ic * 0.72, -ic * 0.9);
+          ctx.lineTo(ic * 0.72, -ic * 0.9);
+          ctx.lineTo(-ic * 0.72, ic * 0.9);
+          ctx.lineTo(ic * 0.72, ic * 0.9);
+          ctx.closePath();
+          ctx.stroke();
+        } else {
+          // Icona Calamita a ferro di cavallo (Magnete)
+          ctx.beginPath();
+          ctx.arc(0, -ic * 0.1, ic * 0.62, Math.PI, 0, false);
+          ctx.lineTo(ic * 0.62, ic * 0.78);
+          ctx.moveTo(-ic * 0.62, -ic * 0.1);
+          ctx.lineTo(-ic * 0.62, ic * 0.78);
+          ctx.stroke();
+          // Poli magnetici evidenziati
+          ctx.fillStyle = col;
+          ctx.fillRect(-ic * 0.82, ic * 0.45, ic * 0.4, ic * 0.38);
+          ctx.fillRect(ic * 0.42, ic * 0.45, ic * 0.4, ic * 0.38);
+        }
+
+        ctx.restore();
       });
 
       // Droni
@@ -2330,7 +2389,7 @@
 
       // Scia Player scalata
       const ship = getCurrentShip();
-      const shipColor = (game.overdriveTimer > 0 || game.casalottiBonusTimer > 0) ? '#ffd700' : ship.color;
+      const shipColor = (game.overdriveTimer > 0 || game.supernovaBonusTimer > 0) ? '#ffd700' : ship.color;
       player.trail.forEach(t => {
         ctx.fillStyle = shipColor;
         ctx.globalAlpha = Math.max(0, t.life * 1.4);
@@ -2393,8 +2452,8 @@
         ctx.stroke();
       }
 
-      // Aura celebrativa rotante durante i 12s di BONUS CASALOTTI
-      if (game.casalottiBonusTimer > 0) {
+      // Aura celebrativa rotante durante i 12s di BONUS SUPERNOVA
+      if (game.supernovaBonusTimer > 0) {
         const pulse = 1 + Math.sin(game.time * 10) * 0.08;
         ctx.strokeStyle = '#ffd700';
         ctx.lineWidth = 2.4 * uiScale;
@@ -2446,26 +2505,6 @@
     document.getElementById('menu-best').textContent = stateData.bestScore.toLocaleString('it-IT');
     document.getElementById('menu-cores').textContent = stateData.cores.toLocaleString('it-IT');
     document.getElementById('menu-maxlv').textContent = stateData.maxLevel;
-
-    const startBtn = document.getElementById('btn-start');
-    const dot = document.getElementById('rules-dot');
-    if (stateData.rulesAccepted) {
-      startBtn.textContent = 'GIOCA';
-      startBtn.classList.remove('locked');
-      dot.classList.add('ok');
-    } else {
-      startBtn.textContent = 'ACCETTA LE REGOLE PER GIOCARE';
-      startBtn.classList.add('locked');
-      dot.classList.remove('ok');
-    }
-  }
-
-  function handleStartClick() {
-    if (!stateData.rulesAccepted) {
-      openModal('modal-rules');
-      return;
-    }
-    startNewGame();
   }
 
   function openModal(id) {
@@ -2475,12 +2514,22 @@
     document.getElementById(id).classList.remove('open');
   }
 
-  document.querySelectorAll('.close-modal').forEach(btn => {
+  document.querySelectorAll('[data-close]').forEach(btn => {
     btn.addEventListener('click', () => closeModal(btn.dataset.close));
   });
 
-  document.getElementById('btn-start').addEventListener('click', handleStartClick);
+  document.getElementById('btn-start').addEventListener('click', startNewGame);
   document.getElementById('btn-retry').addEventListener('click', startNewGame);
+  document.getElementById('btn-resume').addEventListener('click', resumeGame);
+  document.getElementById('btn-pause').addEventListener('click', pauseGame);
+  document.getElementById('btn-pause-menu').addEventListener('click', () => {
+    game.mode = 'menu';
+    game.supernovaBonusTimer = 0;
+    document.getElementById('pause-overlay').style.display = 'none';
+    document.getElementById('hud').style.display = 'none';
+    document.getElementById('menu-overlay').style.display = 'flex';
+    refreshMenuUI();
+  });
   document.getElementById('btn-go-menu').addEventListener('click', () => {
     game.mode = 'menu';
     document.getElementById('gameover-overlay').style.display = 'none';
@@ -2489,12 +2538,6 @@
   });
 
   document.getElementById('btn-rules').addEventListener('click', () => openModal('modal-rules'));
-  document.getElementById('btn-accept-rules').addEventListener('click', () => {
-    stateData.rulesAccepted = true;
-    saveState();
-    refreshMenuUI();
-    closeModal('modal-rules');
-  });
 
   // Hangar
   function renderHangar() {
@@ -2550,34 +2593,19 @@
     openModal('modal-hangar');
   });
 
-  // Avanzamento & Versione
-  function renderChecklist() {
-    const saved = stateData.checklist || {};
-    const wrap = document.getElementById('checklist-container');
-    wrap.innerHTML = '';
-    let doneCount = 0;
-    CHECKLIST_ITEMS.forEach(item => {
-      const checked = saved[item.id] !== undefined ? saved[item.id] : item.done;
-      if (checked) doneCount++;
-      const row = document.createElement('label');
-      row.className = 'check-item';
-      row.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''}><span>${item.label}</span>`;
-      row.querySelector('input').addEventListener('change', (e) => {
-        const next = stateData.checklist || {};
-        next[item.id] = e.target.checked;
-        stateData.checklist = next;
-        saveState();
-        renderChecklist();
-      });
-      wrap.appendChild(row);
-    });
-    const pct = Math.round((doneCount / CHECKLIST_ITEMS.length) * 100);
-    document.getElementById('prog-pct').textContent = pct + '%';
-    document.getElementById('prog-fill').style.width = pct + '%';
+  // Statistiche Giocatore
+  function renderStats() {
+    document.getElementById('stat-best').textContent = stateData.bestScore.toLocaleString('it-IT');
+    document.getElementById('stat-maxlv').textContent = stateData.maxLevel;
+    document.getElementById('stat-games').textContent = stateData.gamesPlayed.toLocaleString('it-IT');
+    document.getElementById('stat-cores').textContent = stateData.cores.toLocaleString('it-IT');
+    document.getElementById('stat-total-cores').textContent = stateData.totalCores.toLocaleString('it-IT');
+    document.getElementById('stat-grazes').textContent = stateData.totalGrazes.toLocaleString('it-IT');
+    document.getElementById('stat-supernova').textContent = stateData.supernovaCompletions.toLocaleString('it-IT');
   }
 
   document.getElementById('btn-progress').addEventListener('click', () => {
-    renderChecklist();
+    renderStats();
     openModal('modal-progress');
   });
 
