@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v1.8.4</title>
+<title>NEON DODGE // OVERDRIVE v1.8.5</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -113,7 +113,7 @@
     border-color: #555;
   }
 
-  /* Tracker Parola SUPERNOVA (9 slot centrati in basso sopra il copyright) */
+  /* Tracker Parola SUPERNOVA */
   .supernova-wrap {
     position: fixed;
     left: 50%;
@@ -188,7 +188,14 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
+    gap: 10px;
     pointer-events: none;
+  }
+  .hud-bottom.hand-right {
+    flex-direction: row-reverse;
+  }
+  .hud-bottom.hand-left {
+    flex-direction: row;
   }
   .bars-wrap {
     display: flex;
@@ -363,12 +370,6 @@
     transform: translateY(-2px);
     box-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
   }
-  .btn-primary.locked {
-    background: linear-gradient(90deg, var(--amber), #fbbf24);
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.45);
-    color: #160d00;
-    font-size: 13.5px;
-  }
 
   .btn-secondary {
     width: 100%;
@@ -434,17 +435,6 @@
     border-color: var(--cyan);
     color: #fff;
   }
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--amber);
-    display: inline-block;
-  }
-  .status-dot.ok {
-    background: var(--green);
-    box-shadow: 0 0 8px var(--green);
-  }
   .copyright-text {
     font-size: 11.5px;
     color: #94a3b8;
@@ -501,6 +491,38 @@
     font-size: 18px;
   }
 
+  /* Tab Modale Guida / Note Legali */
+  .modal-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .tab-btn.active {
+    border-color: var(--cyan);
+    background: rgba(0, 243, 255, 0.16);
+    color: #fff;
+  }
+  .tab-pane {
+    display: none;
+  }
+  .tab-pane.active {
+    display: block;
+  }
+
   /* Hangar Grid */
   .ship-grid {
     display: grid;
@@ -546,7 +568,7 @@
   .ship-action.buy { background: var(--gold); color: #1b1200; }
   .ship-action.locked { background: rgba(255, 255, 255, 0.08); color: #777; cursor: not-allowed; }
 
-  /* Regole & Changelog */
+  /* Liste Pulite */
   .rules-list {
     font-size: 13px;
     color: #cbd5e1;
@@ -559,48 +581,12 @@
   .rules-item {
     background: rgba(255, 255, 255, 0.03);
     border-left: 3px solid var(--cyan);
-    padding: 9px 12px;
-    border-radius: 0 8px 8px 0;
+    padding: 10px 12px;
+    border-radius: 0 9px 9px 0;
   }
-  .progress-wrap {
-    margin-bottom: 14px;
-  }
-  .progress-bar-bg {
-    height: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 6px;
-  }
-  .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--cyan), var(--green));
-    width: 95%;
-  }
-  .check-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 12.5px;
-    padding: 7px 9px;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 8px;
-    margin-bottom: 6px;
-    cursor: pointer;
-  }
-  .check-item input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--cyan);
-  }
-  .release-note {
-    font-size: 12px;
-    color: #94a3b8;
-    margin-bottom: 8px;
-    padding-left: 10px;
-    border-left: 2px solid var(--pink);
-    line-height: 1.4;
-  }
+  .rules-item.gold { border-left-color: var(--gold); }
+  .rules-item.purple { border-left-color: var(--purple); }
+  .rules-item.pink { border-left-color: var(--pink); }
 
   /* ================= ADATTAMENTO SCALA RESPONSIVA MOBILE ================= */
   @media (max-width: 600px) {
@@ -630,7 +616,7 @@
       border-radius: 12px;
     }
     .supernova-wrap {
-      bottom: 22px;
+      bottom: 96px;
     }
     .supernova-bar {
       gap: 2.5px;
@@ -645,20 +631,21 @@
     .hud-bottom {
       left: 12px;
       right: 12px;
-      bottom: 14px;
+      bottom: 12px;
     }
     .bars-wrap {
-      width: 175px;
-      gap: 6px;
+      width: calc(100% - 88px);
+      max-width: 215px;
+      gap: 5px;
     }
     .bar-row {
-      padding: 6px 8px;
+      padding: 5px 8px;
     }
     .bar-head {
       font-size: 9.5px;
     }
     .bar-track {
-      height: 7px;
+      height: 6px;
     }
     .ver-hud {
       font-size: 9.5px;
@@ -667,8 +654,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 72px;
-      height: 72px;
+      flex-shrink: 0;
+      width: 74px;
+      height: 74px;
       font-size: 14px;
     }
     .card {
@@ -689,9 +677,6 @@
     .btn-primary {
       padding: 16px 18px;
       font-size: 16px;
-    }
-    .btn-primary.locked {
-      font-size: 14px;
     }
     .btn-secondary {
       padding: 14px 16px;
@@ -734,7 +719,7 @@
     </div>
   </div>
 
-  <!-- Tracker 9 Lettere SUPERNOVA centrato in basso sopra il footer -->
+  <!-- Tracker 9 Lettere SUPERNOVA -->
   <div class="supernova-wrap">
     <div class="supernova-timer-tag" id="supernova-timer-tag">BONUS SUPERNOVA: 12.0s</div>
     <div class="supernova-bar" id="supernova-bar">
@@ -750,7 +735,7 @@
     </div>
   </div>
 
-  <div class="hud-bottom">
+  <div class="hud-bottom hand-right" id="hud-bottom">
     <div class="bars-wrap">
       <div class="bar-row">
         <div class="bar-head"><span>Dash (Spazio/Click)</span><span id="dash-txt">PRONTO</span></div>
@@ -760,7 +745,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">NEON DODGE v1.8.4 &bull; &copy; 2026 AlbiCash</div>
+      <div class="ver-hud">NEON DODGE v1.8.5 &bull; &copy; 2026 AlbiCash</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -773,6 +758,7 @@
     <h1 style="font-size:30px;">PAUSA</h1>
     <p class="subtitle">Premi <strong>P</strong>, <strong>Esc</strong> o il pulsante qui sotto per tornare nell'arena.</p>
     <button class="btn-primary" id="btn-resume">RIPRENDI PARTITA</button>
+    <button class="btn-secondary" id="btn-pause-hand">&#9995; Comandi Touch: Destrorso (Dash a SX)</button>
     <button class="btn-secondary" id="btn-pause-menu" style="border-color:rgba(255,255,255,0.2);">Torna al Menu Principale</button>
   </div>
 </div>
@@ -781,7 +767,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v1.8.4</span>
+      Overdrive Edition <span class="ver-pill">v1.8.5</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola <strong>SUPERNOVA</strong> per scatenare 12 secondi di <strong>x12 + immunità laser</strong> e sopravvivi oltre il Livello 25.</p>
@@ -802,11 +788,12 @@
 
     <div class="menu-footer">
       <div class="footer-links">
-        <button class="link-btn" id="btn-rules">&#128220; Regole &amp; Info</button>
+        <button class="link-btn" id="btn-hand-mode">&#9995; Destrorso (Dash SX)</button>
+        <button class="link-btn" id="btn-rules">&#127918; Come si Gioca</button>
         <button class="link-btn" id="btn-progress">&#128202; Statistiche</button>
-        <a href="index.html" class="link-btn">&#127760; Sito &amp; Tutorial</a>
+        <a href="index.html" class="link-btn">&#127760; Sito Ufficiale</a>
       </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.4</div>
+      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.5</div>
     </div>
   </div>
 </div>
@@ -844,28 +831,50 @@
   </div>
 </div>
 
-<!-- MODALE REGOLE & INFO -->
+<!-- MODALE COME SI GIOCA & INFO (SEPARATE IN 2 TAB PULITE) -->
 <div class="modal" id="modal-rules">
   <div class="modal-card">
     <div class="modal-header">
-      <h2>Regole &amp; Info</h2>
+      <h2>Guida &amp; Informazioni</h2>
       <button class="close-modal" data-close="modal-rules">&times;</button>
     </div>
-    <div class="rules-list">
-      <div class="rules-item">
-        <strong>1. Proprietà Intellettuale:</strong> NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash) è un software originale protetto da copyright. È vietata la redistribuzione commerciale non autorizzata.
-      </div>
-      <div class="rules-item">
-        <strong>2. Bonus Arcade SUPERNOVA (12s):</strong> Raccogli in ordine sparso tutte e 9 le capsule lettera di <code>SUPERNOVA</code> prima che svaniscano per attivare 12 secondi con moltiplicatore fisso a <strong>x12</strong>, <strong>invulnerabilità ai laser</strong>, <strong>magnetismo attivo sui Nuclei</strong>, <strong>+2500 × Livello pt</strong>, <strong>+15 Nuclei</strong>, <strong>Scudo</strong> e tema musicale dedicato!
-      </div>
-      <div class="rules-item">
-        <strong>3. Power-Up Esagonali:</strong> I potenziamenti istantanei appaiono come <strong>esagoni rotanti</strong> con icona vettoriale (<strong>Scudo</strong> ciano, <strong>EMP Slow-Mo</strong> viola, <strong>Magnete</strong> verde) ed effetti sonori dedicati, ben distinti dalle capsule circolari delle lettere.
-      </div>
-      <div class="rules-item">
-        <strong>4. Salvataggio Locale &amp; Privacy:</strong> I punteggi, i livelli raggiunti, i Nuclei e le navicelle sbloccate vengono salvati localmente nel tuo browser tramite <code>localStorage</code>. Nessun dato viene inviato a server esterni.
+
+    <div class="modal-tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-gameplay">&#127918; Come si Gioca</button>
+      <button type="button" class="tab-btn" data-tab="tab-legal">&#9878;&#65039; Note Legali</button>
+    </div>
+
+    <!-- TAB 1: SOLO MECCANICHE DI GIOCO -->
+    <div class="tab-pane active" id="tab-gameplay">
+      <div class="rules-list">
+        <div class="rules-item">
+          <strong>Nucleo Centrale &amp; Schivata:</strong> Solo il puntino bianco al centro della navicella subisce danni. Sfiora barriere e laser per attivare il <strong>GRAZE (+150 pt)</strong> e ricaricare prima il Dash.
+        </div>
+        <div class="rules-item gold">
+          <strong>Bonus SUPERNOVA (12s):</strong> Raccogli in ordine sparso le 9 capsule circolari <code>S-U-P-E-R-N-O-V-A</code> per ottenere <strong>moltiplicatore x12</strong>, <strong>immunità ai laser</strong>, <strong>magnetismo attivo</strong>, <strong>+15 Nuclei</strong> e Scudo.
+        </div>
+        <div class="rules-item purple">
+          <strong>Power-Up Esagonali:</strong> Gli esagoni rotanti attivano potenziamenti istantanei: <strong>Scudo</strong> (ciano), <strong>EMP Slow-Mo</strong> (viola) e <strong>Magnete Nuclei</strong> (verde).
+        </div>
       </div>
     </div>
-    <button class="btn-primary" data-close="modal-rules">HO CAPITO</button>
+
+    <!-- TAB 2: SOLO NOTE LEGALI, PRIVACY E SALUTE -->
+    <div class="tab-pane" id="tab-legal">
+      <div class="rules-list">
+        <div class="rules-item">
+          <strong>Copyright &amp; Licenza:</strong> NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash) è un'opera originale protetta da diritto d'autore. È vietata la redistribuzione commerciale non autorizzata.
+        </div>
+        <div class="rules-item purple">
+          <strong>Salvataggio Locale &amp; Privacy:</strong> Record, livelli, Nuclei e statistiche restano salvati esclusivamente nella memoria del tuo browser (<code>localStorage</code>). Nessun dato personale viene inviato all'esterno.
+        </div>
+        <div class="rules-item pink">
+          <strong>Avviso Fotosensibilità:</strong> Il gioco contiene bagliori al neon ed effetti visivi ad alto contrasto. Si consiglia di fare brevi pause durante sessioni prolungate.
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-primary" data-close="modal-rules">CHIUDI</button>
   </div>
 </div>
 
@@ -1005,7 +1014,8 @@
     supernovaCompletions: store.get('nd_supernova_completions', store.get('nd_casalotti_completions', 0)),
     maxLevel: store.get('nd_maxlv', 1),
     unlocked: store.get('nd_unlocked', ['mk1']),
-    equipped: store.get('nd_equipped', 'mk1')
+    equipped: store.get('nd_equipped', 'mk1'),
+    handedness: store.get('nd_handedness', 'right')
   };
 
   function saveState() {
@@ -1018,6 +1028,35 @@
     store.set('nd_maxlv', stateData.maxLevel);
     store.set('nd_unlocked', stateData.unlocked);
     store.set('nd_equipped', stateData.equipped);
+    store.set('nd_handedness', stateData.handedness);
+  }
+
+  function applyHandednessUI() {
+    const isLeft = stateData.handedness === 'left';
+    const hudBottom = document.getElementById('hud-bottom');
+    const menuHandBtn = document.getElementById('btn-hand-mode');
+    const pauseHandBtn = document.getElementById('btn-pause-hand');
+
+    if (hudBottom) {
+      hudBottom.classList.toggle('hand-left', isLeft);
+      hudBottom.classList.toggle('hand-right', !isLeft);
+    }
+    if (menuHandBtn) {
+      menuHandBtn.innerHTML = isLeft
+        ? '&#9995; Mancino (Dash DX)'
+        : '&#9995; Destrorso (Dash SX)';
+    }
+    if (pauseHandBtn) {
+      pauseHandBtn.innerHTML = isLeft
+        ? '&#9995; Comandi Touch: Mancino (Dash a DX)'
+        : '&#9995; Comandi Touch: Destrorso (Dash a SX)';
+    }
+  }
+
+  function toggleHandedness() {
+    stateData.handedness = stateData.handedness === 'left' ? 'right' : 'left';
+    saveState();
+    applyHandednessUI();
   }
 
   function getCurrentShip() {
@@ -1095,11 +1134,8 @@
       this.init();
       if (this.timer) clearInterval(this.timer);
 
-      // Tema principale dark synthwave (La minore)
       const mainBass = [55, 55, 65.41, 65.41, 49, 49, 73.42, 65.41];
       const mainLead = [220, 0, 261.63, 329.63, 293.66, 0, 246.94, 196];
-
-      // Variante tema luminoso SUPERNOVA BONUS (Do maggiore / arpeggio celebrativo ascendente)
       const bonusBass = [65.41, 98.00, 82.41, 110.00, 87.31, 130.81, 98.00, 146.83];
       const bonusLead = [523.25, 659.25, 783.99, 1046.50, 880.00, 1046.50, 1174.66, 1318.51];
 
@@ -1111,7 +1147,6 @@
         const slowFactor = game.slowMoTimer > 0 ? 0.65 : (game.overdriveTimer > 0 ? 1.18 : 1.0);
 
         if (isBonusTheme) {
-          // Arrangiamento luminoso SUPERNOVA BONUS + segnali acustici negli ultimi 3 secondi
           const rem = game.supernovaBonusTimer;
           const pitchBoost = rem <= 3.0 ? 1.12 : 1.0;
 
@@ -1137,12 +1172,10 @@
           lOsc.start(now);
           lOsc.stop(now + 0.20);
 
-          // Tick di avviso chiusura negli ultimi 3 secondi
           if (rem <= 3.0 && idx % 2 === 0 && this.sfxOn) {
             this.playTone(1320 + (3 - rem) * 140, 'sine', 0.06, 0.09);
           }
         } else {
-          // Tema principale Synthwave
           if (idx % 2 === 0) {
             const kOsc = this.ctx.createOscillator();
             const kGain = this.ctx.createGain();
@@ -1217,7 +1250,6 @@
     canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
-    // Contenimento arena desktop: centrata max 600px con sfondo full-screen
     arenaWidth = Math.min(W, MAX_ARENA_WIDTH);
     arenaLeft = (W - arenaWidth) * 0.5;
     arenaRight = arenaLeft + arenaWidth;
@@ -1315,7 +1347,6 @@
   });
   window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 
-  // Input puntatore
   let lastTapTime = 0;
   function updatePointerTarget(clientX, clientY) {
     if (game.mode !== 'playing') return;
@@ -1441,7 +1472,6 @@
     const missing = getMissingSupernovaLetters();
     const completed = getCompletedSupernovaLetters();
 
-    // Difficoltà crescente con il livello: dal LV.4 aumenta la chance di generare lettere già completate (15% -> 45%)
     let duplicateChance = 0;
     if (game.level >= 4 && completed.length > 0 && missing.length > 0) {
       duplicateChance = Math.min(0.45, 0.15 + (game.level - 4) * 0.02);
@@ -1462,7 +1492,6 @@
     const lx = arenaLeft + marginX + Math.random() * Math.max(40, arenaWidth - marginX * 2);
     const ly = minY + Math.random() * (maxY - minY);
 
-    // Permanenza nell'arena più breve man mano che sale il livello (da 6.0-8.5s al LV.1 fino a 3.5-5.0s ai livelli alti)
     const lvRatio = Math.min(1, (game.level - 1) / 20);
     const minDur = 6.0 - lvRatio * 2.5;
     const spanDur = 2.5 - lvRatio * 1.0;
@@ -1487,13 +1516,11 @@
     stateData.supernovaCompletions += 1;
     saveState();
 
-    // 1. Combo Mista: Punti + Nuclei + Ripristino Scudo
     const bonusPts = Math.round(2500 * game.level * ship.scoreMult);
     game.score += bonusPts;
     game.runCores += 15;
     player.shield = true;
 
-    // 2. Scarica d'urto ad effetti (onda multi-anello + pulizia ostacoli)
     game.shake = 18;
     const maxR = Math.hypot(arenaWidth, H);
     game.shockwaves.push(
@@ -1508,14 +1535,11 @@
     game.drones = [];
     spawnBurst(player.x, player.y, '#ffd700', 36);
 
-    // 3. Stacco & Variante musicale di 12s
     audio.sfxSupernovaFanfare();
 
-    // Testi celebrativi centrati nell'arena
     addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.34, 'SUPERNOVA OVERDRIVE (12s)!', '#ffd700');
     addFloatText(player.x, player.y - 36 * uiScale, '+' + bonusPts.toLocaleString('it-IT') + ' PT • +15 NUCLEI • SCUDO!', '#00f3ff');
 
-    // Reset parola per consentire nuovi cicli in run lunghe
     game.supernovaSlots.fill(false);
     updateSupernovaHUD();
   }
@@ -1640,7 +1664,6 @@
     const ship = getCurrentShip();
     game.time += dt;
 
-    // Progressione: 15 secondi per livello
     const newLevel = Math.floor(game.time / 15) + 1;
     if (newLevel > game.level) {
       game.level = newLevel;
@@ -1663,7 +1686,6 @@
       }
     }
 
-    // Decremento timer Bonus SUPERNOVA (12s) con moltiplicatore fisso x12
     if (game.supernovaBonusTimer > 0) {
       game.supernovaBonusTimer = Math.max(0, game.supernovaBonusTimer - dt);
       game.mult = 12.0;
@@ -1674,10 +1696,8 @@
       }
     }
 
-    // Punti sopravvivenza
     game.score += dt * (22 + game.level * 5) * game.mult * ship.scoreMult;
 
-    // Movimento Player
     if (player.dashTimer > 0) {
       player.dashTimer -= dt;
       player.x += player.vx * dt;
@@ -1706,7 +1726,6 @@
       }
     }
 
-    // Limiti arena (vincolati entro arenaLeft..arenaRight)
     const pad = 20 * uiScale;
     player.x = Math.max(arenaLeft + pad, Math.min(arenaRight - pad, player.x));
     player.y = Math.max(pad + 56, Math.min(H - pad, player.y));
@@ -1718,7 +1737,6 @@
     }
 
     /* ---------- SPAWN ENTITÀ ---------- */
-    // 1. Barriere (contenute in arenaLeft..arenaRight)
     game.spawnTimers.bar -= effDt;
     if (game.spawnTimers.bar <= 0) {
       const interval = Math.max(0.36, 1.15 - game.level * 0.036);
@@ -1737,7 +1755,6 @@
       });
     }
 
-    // 2. Nuclei (economia bilanciata: max 3 simultanei, ogni ~3.2s)
     game.spawnTimers.core -= dt;
     if (game.spawnTimers.core <= 0) {
       game.spawnTimers.core = 3.2;
@@ -1752,7 +1769,6 @@
       }
     }
 
-    // 3. Laser a caricamento (dopo 2.5s sicuri)
     if (game.time > 2.5) {
       game.spawnTimers.laser -= effDt;
       if (game.spawnTimers.laser <= 0) {
@@ -1782,7 +1798,6 @@
       }
     }
 
-    // 4. Droni inseguitori con preavviso olografico dai bordi dell'arena
     if (game.time > 2.8) {
       game.spawnTimers.drone -= effDt;
       if (game.spawnTimers.drone <= 0) {
@@ -1812,7 +1827,7 @@
         });
       }
     }
-    // 5. Power-up (Scudo, EMP, Magnete - esagoni rotanti)
+
     game.spawnTimers.powerup -= dt;
     if (game.spawnTimers.powerup <= 0) {
       game.spawnTimers.powerup = 11 + Math.random() * 5;
@@ -1829,7 +1844,6 @@
       });
     }
 
-    // 6. Lettere SUPERNOVA (intervallo leggermente più lungo ai livelli alti)
     game.spawnTimers.letter -= dt;
     if (game.spawnTimers.letter <= 0) {
       const lvDelay = Math.min(2.2, (game.level - 1) * 0.11);
@@ -1840,7 +1854,6 @@
     /* ---------- AGGIORNAMENTO & COLLISIONI ---------- */
     const grazeDist = 26 * ship.grazeRadiusMult * uiScale;
 
-    // Barriere (rimbalzo sui bordi dell'arena contenuta)
     for (let i = game.bars.length - 1; i >= 0; i--) {
       const b = game.bars[i];
       b.y += b.vy * effDt;
@@ -1876,7 +1889,6 @@
       if (b.y > H + 40 * uiScale) game.bars.splice(i, 1);
     }
 
-    // Nuclei (attirati anche durante i 12s di Bonus SUPERNOVA)
     const magnetRange = Math.max(
       ship.passiveMagnet * uiScale,
       (game.magnetTimer > 0 || game.supernovaBonusTimer > 0) ? 290 * uiScale : 0
@@ -1905,7 +1917,6 @@
       if (c.y > H + 30 * uiScale) game.cores.splice(i, 1);
     }
 
-    // Lettere SUPERNOVA
     for (let i = game.letters.length - 1; i >= 0; i--) {
       const lt = game.letters[i];
       lt.life -= dt;
@@ -1913,7 +1924,6 @@
 
       const d = Math.hypot(player.x - lt.x, player.y - lt.y);
       if (d < player.visualRadius + lt.r) {
-        // Cerca il primo slot libero corrispondente a questa lettera
         let slotIdx = -1;
         for (let s = 0; s < SUPERNOVA_WORD.length; s++) {
           if (SUPERNOVA_WORD[s] === lt.char && !game.supernovaSlots[s]) {
@@ -1951,7 +1961,6 @@
       }
     }
 
-    // Laser (invulnerabilità completa durante Bonus SUPERNOVA o Overdrive)
     const laserHalfHit = 5.5 * (1 + (uiScale - 1) * 0.4);
     for (let i = game.lasers.length - 1; i >= 0; i--) {
       const l = game.lasers[i];
@@ -1972,7 +1981,6 @@
       }
     }
 
-    // Droni
     for (let i = game.drones.length - 1; i >= 0; i--) {
       const dr = game.drones[i];
       if (dr.ghost > 0) {
@@ -2003,7 +2011,6 @@
       }
     }
 
-    // Power-up (esagoni rotanti con suoni dedicati)
     for (let i = game.powerups.length - 1; i >= 0; i--) {
       const p = game.powerups[i];
       p.y += p.vy * dt;
@@ -2032,7 +2039,6 @@
       if (p.y > H + 30 * uiScale) game.powerups.splice(i, 1);
     }
 
-    // Onde d'urto SUPERNOVA
     for (let i = game.shockwaves.length - 1; i >= 0; i--) {
       const sw = game.shockwaves[i];
       sw.life -= dt;
@@ -2041,7 +2047,6 @@
       if (sw.life <= 0) game.shockwaves.splice(i, 1);
     }
 
-    // Particelle e testi fluttuanti
     for (let i = game.particles.length - 1; i >= 0; i--) {
       const pt = game.particles[i];
       pt.x += pt.vx * dt;
@@ -2098,7 +2103,6 @@
       ctx.translate((Math.random() - 0.5) * game.shake, (Math.random() - 0.5) * game.shake);
     }
 
-    // Sfondo (tinta celebrativa leggera durante SUPERNOVA BONUS)
     if (game.supernovaBonusTimer > 0) {
       ctx.fillStyle = '#110a22';
     } else if (game.slowMoTimer > 0) {
@@ -2108,7 +2112,6 @@
     }
     ctx.fillRect(0, 0, W, H);
 
-    // Stelle ambientali full-screen
     bgStars.forEach(st => {
       const alpha = 0.25 + 0.55 * Math.abs(Math.sin(game.time * 1.6 + st.phase));
       ctx.globalAlpha = alpha;
@@ -2119,7 +2122,6 @@
     });
     ctx.globalAlpha = 1;
 
-    // Sole Synthwave all'orizzonte full-screen
     const sunR = Math.min(W, H) * 0.22;
     const sunX = W * 0.5;
     const sunY = H * 0.24;
@@ -2132,7 +2134,6 @@
     ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2);
     ctx.fill();
 
-    // Griglia Synthwave full-screen scalata
     if (game.supernovaBonusTimer > 0) {
       ctx.strokeStyle = 'rgba(255, 215, 0, 0.18)';
     } else if (game.overdriveTimer > 0) {
@@ -2155,7 +2156,6 @@
       ctx.stroke();
     }
 
-    // Fasce laterali oscurate e rotaie neon su schermi desktop larghi (> MAX_ARENA_WIDTH)
     if (arenaLeft > 0) {
       ctx.fillStyle = 'rgba(3, 4, 10, 0.68)';
       ctx.fillRect(0, 0, arenaLeft, H);
@@ -2177,13 +2177,11 @@
     }
 
     if (game.mode === 'playing') {
-      // Clipping al campo di gioco attivo (arenaLeft..arenaRight) per le entità di gioco
       ctx.save();
       ctx.beginPath();
       ctx.rect(arenaLeft, 0, arenaWidth, H);
       ctx.clip();
 
-      // Onde d'urto SUPERNOVA
       game.shockwaves.forEach(sw => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
@@ -2197,7 +2195,6 @@
         ctx.restore();
       });
 
-      // Laser (contenuti entro arenaLeft..arenaRight)
       game.lasers.forEach(l => {
         if (l.warn > 0) {
           ctx.strokeStyle = 'rgba(255, 0, 127, 0.5)';
@@ -2225,7 +2222,6 @@
         }
       });
 
-      // Barriere
       game.bars.forEach(b => {
         ctx.shadowBlur = 14 * uiScale;
         ctx.shadowColor = b.vx !== 0 ? '#a855f7' : '#ff007f';
@@ -2236,7 +2232,6 @@
         ctx.shadowBlur = 0;
       });
 
-      // Nuclei
       game.cores.forEach(c => {
         ctx.shadowBlur = 14 * uiScale;
         ctx.shadowColor = '#ffd700';
@@ -2251,7 +2246,6 @@
         ctx.shadowBlur = 0;
       });
 
-      // Lettere SUPERNOVA nell'arena (capsule circolari con lettera, lampeggio negli ultimi 1.3s)
       game.letters.forEach(lt => {
         ctx.save();
         if (lt.life < 1.3 && Math.floor(lt.life * 12) % 2 === 0) {
@@ -2267,7 +2261,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // Anello interno ciano
         ctx.strokeStyle = '#00f3ff';
         ctx.lineWidth = 1.4 * uiScale;
         ctx.beginPath();
@@ -2282,7 +2275,6 @@
         ctx.restore();
       });
 
-      // Power-up: Esagoni rotanti con icone vettoriali dedicate (ben distinti dalle lettere circolari)
       game.powerups.forEach(p => {
         const col = p.type === 'shield' ? '#00f3ff' : (p.type === 'emp' ? '#a855f7' : '#10b981');
         const fillBg = p.type === 'shield'
@@ -2294,7 +2286,6 @@
         ctx.save();
         ctx.translate(p.x, p.y);
 
-        // Cornice esagonale rotante
         ctx.save();
         ctx.rotate(p.rot);
         ctx.shadowBlur = 16 * uiScale;
@@ -2314,7 +2305,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Icona vettoriale nitida al centro (non ruota per massima leggibilità)
         const ic = 7.5 * uiScale;
         ctx.strokeStyle = '#ffffff';
         ctx.fillStyle = '#ffffff';
@@ -2323,7 +2313,6 @@
         ctx.lineJoin = 'round';
 
         if (p.type === 'shield') {
-          // Icona Scudo araldico
           ctx.beginPath();
           ctx.moveTo(0, -ic * 1.05);
           ctx.lineTo(ic * 0.9, -ic * 0.6);
@@ -2334,7 +2323,6 @@
           ctx.closePath();
           ctx.stroke();
         } else if (p.type === 'emp') {
-          // Icona Clessidra Slow-Mo / EMP
           ctx.beginPath();
           ctx.moveTo(-ic * 0.72, -ic * 0.9);
           ctx.lineTo(ic * 0.72, -ic * 0.9);
@@ -2343,14 +2331,12 @@
           ctx.closePath();
           ctx.stroke();
         } else {
-          // Icona Calamita a ferro di cavallo (Magnete)
           ctx.beginPath();
           ctx.arc(0, -ic * 0.1, ic * 0.62, Math.PI, 0, false);
           ctx.lineTo(ic * 0.62, ic * 0.78);
           ctx.moveTo(-ic * 0.62, -ic * 0.1);
           ctx.lineTo(-ic * 0.62, ic * 0.78);
           ctx.stroke();
-          // Poli magnetici evidenziati
           ctx.fillStyle = col;
           ctx.fillRect(-ic * 0.82, ic * 0.45, ic * 0.4, ic * 0.38);
           ctx.fillRect(ic * 0.42, ic * 0.45, ic * 0.4, ic * 0.38);
@@ -2359,7 +2345,6 @@
         ctx.restore();
       });
 
-      // Droni
       game.drones.forEach(dr => {
         ctx.save();
         ctx.translate(dr.x, dr.y);
@@ -2387,7 +2372,6 @@
         ctx.restore();
       });
 
-      // Scia Player scalata
       const ship = getCurrentShip();
       const shipColor = (game.overdriveTimer > 0 || game.supernovaBonusTimer > 0) ? '#ffd700' : ship.color;
       player.trail.forEach(t => {
@@ -2399,7 +2383,6 @@
       });
       ctx.globalAlpha = 1;
 
-      // Player Ship scalata con uiScale
       ctx.save();
       ctx.translate(player.x, player.y);
       if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 18) % 2 === 0) {
@@ -2437,13 +2420,11 @@
       ctx.fill();
       ctx.stroke();
 
-      // Nucleo centrale (Hitbox reale)
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.arc(0, 0, player.coreRadius, 0, Math.PI * 2);
       ctx.fill();
 
-      // Scudo visivo
       if (player.shield) {
         ctx.strokeStyle = '#00f3ff';
         ctx.lineWidth = 2.2 * uiScale;
@@ -2452,7 +2433,6 @@
         ctx.stroke();
       }
 
-      // Aura celebrativa rotante durante i 12s di BONUS SUPERNOVA
       if (game.supernovaBonusTimer > 0) {
         const pulse = 1 + Math.sin(game.time * 10) * 0.08;
         ctx.strokeStyle = '#ffd700';
@@ -2465,11 +2445,9 @@
       }
       ctx.restore();
 
-      // Fine clipping arena attiva
       ctx.restore();
     }
 
-    // Particelle
     game.particles.forEach(pt => {
       ctx.fillStyle = pt.color;
       ctx.globalAlpha = Math.max(0, pt.life * 1.5);
@@ -2477,7 +2455,6 @@
     });
     ctx.globalAlpha = 1;
 
-    // Testi fluttuanti scalati su mobile
     game.floatTexts.forEach(ft => {
       ctx.fillStyle = ft.color;
       ctx.globalAlpha = Math.max(0, ft.life);
@@ -2500,7 +2477,7 @@
   }
   requestAnimationFrame(loop);
 
-  /* ================= UI, REGOLE, HANGAR & MODALI ================= */
+  /* ================= UI, GUIDA, HANGAR & MODALI ================= */
   function refreshMenuUI() {
     document.getElementById('menu-best').textContent = stateData.bestScore.toLocaleString('it-IT');
     document.getElementById('menu-cores').textContent = stateData.cores.toLocaleString('it-IT');
@@ -2518,10 +2495,23 @@
     btn.addEventListener('click', () => closeModal(btn.dataset.close));
   });
 
+  // Tab switch nella modale Guida & Note Legali
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById(btn.dataset.tab);
+      if (target) target.classList.add('active');
+    });
+  });
+
   document.getElementById('btn-start').addEventListener('click', startNewGame);
   document.getElementById('btn-retry').addEventListener('click', startNewGame);
   document.getElementById('btn-resume').addEventListener('click', resumeGame);
   document.getElementById('btn-pause').addEventListener('click', pauseGame);
+  document.getElementById('btn-hand-mode').addEventListener('click', toggleHandedness);
+  document.getElementById('btn-pause-hand').addEventListener('click', toggleHandedness);
   document.getElementById('btn-pause-menu').addEventListener('click', () => {
     game.mode = 'menu';
     game.supernovaBonusTimer = 0;
@@ -2621,6 +2611,7 @@
     btnSfx.classList.toggle('muted', !audio.sfxOn);
   });
 
+  applyHandednessUI();
   refreshMenuUI();
 })();
 </script>

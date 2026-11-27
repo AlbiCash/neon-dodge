@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <title>NEON DODGE // OVERDRIVE v1.8.4 — Sito Ufficiale &amp; Tutorial</title>
+    <title>NEON DODGE // OVERDRIVE v1.8.5 — Sito Ufficiale &amp; Tutorial</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Arcade & UI -->
@@ -120,14 +120,12 @@
             100% { background-position: 0 48px; }
         }
 
-        /* Canvas interattivi */
         canvas {
             display: block;
             width: 100%;
             height: 100%;
         }
 
-        /* Effetto card hover */
         .hover-lift {
             transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
         }
@@ -150,7 +148,7 @@
                     NEON <span class="text-cyan-400">DODGE</span>
                 </span>
                 <span class="hidden sm:inline-block font-arcade text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold">
-                    v1.8.4
+                    v1.8.5
                 </span>
             </a>
 
@@ -160,7 +158,7 @@
                 <a href="#schermate" class="hover:text-cyan-400 transition">Schermate</a>
                 <a href="#hangar" class="hover:text-cyan-400 transition">Hangar</a>
                 <a href="#novita" class="hover:text-pink-400 transition">Novità</a>
-                <a href="#regole" class="hover:text-cyan-400 transition">Regole</a>
+                <a href="#info-app" class="hover:text-cyan-400 transition">App &amp; Info</a>
                 <a href="#supporta" class="hover:text-amber-300 transition">&#9749; Caffè</a>
             </div>
 
@@ -178,26 +176,23 @@
             <a href="#schermate" class="hover:text-cyan-400 py-0.5">Schermate</a>
             <a href="#hangar" class="hover:text-cyan-400 py-0.5">Hangar</a>
             <a href="#novita" class="hover:text-pink-400 py-0.5">Novità</a>
-            <a href="#regole" class="hover:text-cyan-400 py-0.5">Regole</a>
+            <a href="#info-app" class="hover:text-cyan-400 py-0.5">App &amp; Info</a>
             <a href="#supporta" class="hover:text-amber-300 py-0.5">&#9749; Caffè</a>
         </div>
     </nav>
 
     <!-- ==================== 2. HERO SECTION CON PARALLASSE ==================== -->
     <header id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16 px-4">
-        <!-- Layer 1: Cielo stellato & bagliori -->
         <div id="p-stars" class="parallax-layer absolute inset-0 pointer-events-none">
             <div class="absolute top-16 left-[12%] w-72 h-72 rounded-full bg-cyan-500/15 blur-[110px]"></div>
             <div class="absolute bottom-24 right-[10%] w-80 h-80 rounded-full bg-pink-600/20 blur-[120px]"></div>
             <canvas id="starfieldCanvas" class="w-full h-full opacity-80"></canvas>
         </div>
 
-        <!-- Layer 2: Sole Synthwave al tramonto -->
         <div id="p-sun" class="parallax-layer absolute top-[18%] sm:top-[15%] left-1/2 -translate-x-1/2 pointer-events-none">
             <div class="synth-sun w-56 h-56 sm:w-80 sm:h-80 rounded-full opacity-90"></div>
         </div>
 
-        <!-- Layer 3: Orizzonte & Griglia 3D Prospettica -->
         <div id="p-grid" class="parallax-layer absolute inset-x-0 bottom-0 h-[44vh] pointer-events-none">
             <div class="w-full h-[2px] bg-gradient-to-r from-transparent via-pink-500 to-transparent shadow-[0_0_20px_#ff007f]"></div>
             <div class="perspective-grid-wrap relative w-full h-full bg-gradient-to-b from-[#130826]/90 to-[#070711]">
@@ -205,11 +200,10 @@
             </div>
         </div>
 
-        <!-- Layer 4: Contenuto Principale Hero -->
         <div id="p-content" class="parallax-layer relative z-10 max-w-4xl mx-auto text-center">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85 border border-pink-500/45 text-pink-300 font-arcade text-xs font-bold tracking-widest uppercase mb-5 shadow-lg">
                 <span>Overdrive Edition</span>
-                <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px]">v1.8.4</span>
+                <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px]">v1.8.5</span>
             </div>
 
             <h1 class="font-arcade text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
@@ -223,7 +217,6 @@
                 Benvenuto nell'arena synthwave! Sfiora i raggi laser per il bonus <strong class="text-cyan-300">GRAZE</strong>, completa in ordine sparso la parola <strong class="text-amber-300">SUPERNOVA</strong> per scatenare <strong class="text-pink-400">12 secondi di scarica d'urto e musica bonus</strong>, e scala la classifica oltre il <strong class="text-cyan-300">Livello 25</strong>.
             </p>
 
-            <!-- CTA Buttons -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a href="game.html" class="btn-play-glow w-full sm:w-auto px-8 py-4 rounded-2xl font-arcade font-black text-base sm:text-lg tracking-wider text-slate-950 uppercase">
                     &#9654; GIOCA ORA
@@ -233,15 +226,14 @@
                 </a>
             </div>
 
-            <!-- Pillole Caratteristiche -->
             <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto text-xs">
                 <div class="glass-panel rounded-xl py-2.5 px-3">
                     <span class="block font-arcade font-bold text-amber-400">SUPERNOVA</span>
                     <span class="text-slate-400">Bonus 12s &amp; Tema Audio</span>
                 </div>
                 <div class="glass-panel rounded-xl py-2.5 px-3">
-                    <span class="block font-arcade font-bold text-cyan-400">ARENA EQUA</span>
-                    <span class="text-slate-400">Bilanciata PC &amp; Mobile</span>
+                    <span class="block font-arcade font-bold text-cyan-400">COMANDI TOUCH</span>
+                    <span class="text-slate-400">Destrorso &amp; Mancino</span>
                 </div>
                 <div class="glass-panel rounded-xl py-2.5 px-3">
                     <span class="block font-arcade font-bold text-pink-400">LV. 25+</span>
@@ -269,7 +261,6 @@
             </div>
 
             <div class="glass-panel rounded-3xl p-4 sm:p-6 md:p-8 border border-cyan-400/35">
-                <!-- Barra 5 Step -->
                 <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mb-6" id="tut-step-pills">
                     <button type="button" data-step="0" class="tut-tab py-2 px-1 sm:px-2 rounded-xl font-arcade text-[9px] sm:text-xs font-bold uppercase border transition cursor-pointer">
                         1. Nucleo
@@ -288,13 +279,10 @@
                     </button>
                 </div>
 
-                <!-- Area Simulatore -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <!-- Canvas Arena Interattiva -->
                     <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-cyan-500/40 bg-[#060612] h-[310px] sm:h-[350px] shadow-inner">
                         <canvas id="tutorialCanvas"></canvas>
 
-                        <!-- Badge stato in sovrimpressione -->
                         <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
                             <span id="tut-hud-badge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-cyan-400/40 font-arcade text-[10px] sm:text-xs font-bold text-cyan-300 shrink-0">
                                 STEP 1 / 5
@@ -304,7 +292,6 @@
                             </span>
                         </div>
 
-                        <!-- Mini Tracker SUPERNOVA nella demo Step 5 -->
                         <div id="tut-supernova-tracker" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-slate-950/90 border border-cyan-400/40 px-2.5 py-1 rounded-xl pointer-events-none">
                             <span class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-cyan-400 text-slate-950">S</span>
                             <span class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-cyan-400 text-slate-950">U</span>
@@ -317,13 +304,11 @@
                             <span data-missing="2" class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-slate-800 text-slate-400">A</span>
                         </div>
 
-                        <!-- Pulsante Dash Touch dentro la demo -->
                         <button id="tut-dash-btn" type="button" class="hidden absolute bottom-3 right-3 w-14 h-14 rounded-full bg-cyan-500/25 border-2 border-cyan-400 text-cyan-300 font-arcade font-bold text-[11px] shadow-lg active:scale-90 transition cursor-pointer">
                             DASH
                         </button>
                     </div>
 
-                    <!-- Pannello Spiegazione & Controlli Step -->
                     <div class="lg:col-span-5 flex flex-col justify-between h-full">
                         <div>
                             <div class="inline-block px-2.5 py-0.5 rounded bg-pink-500/15 border border-pink-500/40 text-pink-300 font-arcade text-[10px] font-bold uppercase mb-2" id="tut-tag">
@@ -348,7 +333,6 @@
                             </div>
                         </div>
 
-                        <!-- Pulsanti Navigazione Step -->
                         <div class="flex flex-wrap items-center gap-2">
                             <button id="tut-prev-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-arcade text-xs font-bold uppercase transition cursor-pointer">
                                 &larr; Prec.
@@ -368,7 +352,6 @@
 
     <!-- ==================== 4. GALLERIA SCHERMATE ANIMATE (SHOWCASE) ==================== -->
     <section id="schermate" class="relative py-20 px-4 sm:px-6 border-t border-pink-500/20 overflow-hidden">
-        <!-- Decorazione Parallasse Sfondo -->
         <div id="p-showcase-orb" class="parallax-layer absolute -right-24 top-20 w-96 h-96 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"></div>
 
         <div class="max-w-6xl mx-auto relative z-10">
@@ -383,7 +366,6 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card Schermata 1 -->
                 <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col">
                     <div class="relative h-52 bg-[#060612] border-b border-cyan-500/25">
                         <canvas id="previewCanvas1"></canvas>
@@ -405,12 +387,11 @@
                     </div>
                 </div>
 
-                <!-- Card Schermata 2 -->
                 <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col border-amber-400/45">
                     <div class="relative h-52 bg-[#060612] border-b border-amber-400/35">
                         <canvas id="previewCanvas3"></canvas>
                         <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-amber-400/60 font-arcade text-[10px] font-bold text-amber-300">
-                            AGG. v1.8.4 • SUPERNOVA
+                            BONUS SUPERNOVA
                         </span>
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between">
@@ -427,7 +408,6 @@
                     </div>
                 </div>
 
-                <!-- Card Schermata 3 -->
                 <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col border-pink-500/35">
                     <div class="relative h-52 bg-[#060612] border-b border-pink-500/30">
                         <canvas id="previewCanvas2"></canvas>
@@ -466,7 +446,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <!-- Navicella 1: MK-I -->
                 <div class="glass-panel rounded-3xl p-5 hover-lift flex flex-col justify-between border-cyan-400/40">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -492,7 +471,6 @@
                     </div>
                 </div>
 
-                <!-- Navicella 2: MK-II -->
                 <div class="glass-panel rounded-3xl p-5 hover-lift flex flex-col justify-between border-purple-500/40">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -518,7 +496,6 @@
                     </div>
                 </div>
 
-                <!-- Navicella 3: MK-III -->
                 <div class="glass-panel rounded-3xl p-5 hover-lift flex flex-col justify-between border-emerald-500/40">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -544,7 +521,6 @@
                     </div>
                 </div>
 
-                <!-- Navicella 4: MK-IV -->
                 <div class="glass-panel rounded-3xl p-5 hover-lift flex flex-col justify-between border-amber-400/50">
                     <div>
                         <div class="flex items-center justify-between mb-3">
@@ -573,52 +549,94 @@
         </div>
     </section>
 
-    <!-- ==================== 6. REGOLE UFFICIALI & GUIDA APP MOBILE ==================== -->
-    <section id="regole" class="relative py-20 px-4 sm:px-6 border-t border-cyan-500/20">
+    <!-- ==================== 6. NOVITÀ & CRONOLOGIA VERSIONI ==================== -->
+    <section id="novita" class="relative py-20 px-4 sm:px-6 border-t border-pink-500/20 bg-gradient-to-b from-[#070711] via-[#0d0920] to-[#070711]">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-12">
-                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-cyan-400">Regolamento &amp; Installazione</span>
-                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1">
-                    REGOLE UFFICIALI &amp; APP MOBILE
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-pink-400">Aggiornamenti Continui</span>
+                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-pink">
+                    NOVITÀ &amp; CRONOLOGIA VERSIONI
                 </h2>
                 <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
-                    Consulta le norme di utilizzo, le regole di punteggio e come installare NEON DODGE sul tuo smartphone.
+                    Tutte le evoluzioni introdotte in NEON DODGE // OVERDRIVE fino all'attuale release <strong class="text-cyan-300">v1.8.5</strong>.
                 </p>
             </div>
 
-            <!-- Griglia Regole -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
-                <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-cyan-400">
-                    <h3 class="font-arcade text-sm font-bold text-cyan-300 uppercase mb-2">1. Proprietà Intellettuale</h3>
+            <div class="space-y-4">
+                <!-- v1.8.5 -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-cyan-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 font-arcade text-xs font-black text-cyan-300">v1.8.5</span>
+                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Comandi Touch Destrorso / Mancino &amp; Guida Riorganizzata</h3>
+                        </div>
+                        <span class="text-[11px] font-arcade text-emerald-400 uppercase font-bold">Release Attuale</span>
+                    </div>
                     <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        <strong>NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash)</strong> è un'opera digitale originale protetta da copyright. Il gioco è gratuito per uso personale via browser; è vietata la redistribuzione commerciale o la rimozione dei crediti d'autore senza autorizzazione.
+                        Introdotto lo switch ergonomico <strong>Destrorso / Mancino</strong> nel menu e nella schermata di Pausa: di default il pulsante <strong>DASH</strong> su smartphone è posizionato in basso a sinistra per chi guida la navicella con la mano destra, evitando sovrapposizioni con le lettere <code>SUPERNOVA</code>. Separate inoltre le istruzioni di gioco dalle note legali.
                     </p>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-amber-400">
-                    <h3 class="font-arcade text-sm font-bold text-amber-300 uppercase mb-2">2. Regola Bonus SUPERNOVA</h3>
+                <!-- v1.8.4 -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-amber-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 font-arcade text-xs font-black text-amber-300">v1.8.4</span>
+                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Bonus SUPERNOVA, Power-Up Esagonali &amp; Audio Dedicato</h3>
+                        </div>
+                        <span class="text-[11px] font-arcade text-slate-400 uppercase">Gameplay &amp; Audio</span>
+                    </div>
                     <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Raccogli in ordine sparso le 9 capsule lettera di <code class="text-cyan-300">SUPERNOVA</code> prima che svaniscano per attivare <strong>12 secondi</strong> con <strong>moltiplicatore x12</strong>, <strong>invulnerabilità ai laser</strong>, <strong>magnetismo attivo</strong>, <strong>+2500 × Lv pt</strong>, <strong>+15 Nuclei</strong> e tema musicale dedicato.
+                        Il bonus parola diventa <strong>SUPERNOVA</strong> (9 capsule circolari <code>S-U-P-E-R-N-O-V-A</code>). I power-up istantanei (<strong>Scudo</strong>, <strong>EMP Slow-Mo</strong>, <strong>Magnete</strong>) sono ora <strong>esagoni rotanti con icone vettoriali</strong> e possiedono <strong>3 effetti sonori dedicati</strong> alla raccolta.
                     </p>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-pink-500">
-                    <h3 class="font-arcade text-sm font-bold text-pink-400 uppercase mb-2">3. Power-Up Esagonali &amp; Salvataggio</h3>
+                <!-- v1.8.3 -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-pink-500">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-500/50 font-arcade text-xs font-black text-pink-300">v1.8.3</span>
+                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Avvio Immediato, Pausa &amp; Statistiche Pilota</h3>
+                        </div>
+                        <span class="text-[11px] font-arcade text-slate-400 uppercase">UX &amp; Statistiche</span>
+                    </div>
                     <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        I power-up (<strong>Scudo</strong>, <strong>EMP Slow-Mo</strong>, <strong>Magnete</strong>) hanno forma esagonale rotante con icona vettoriale ed effetti audio dedicati per non confondersi con le lettere circolari. Tutti i progressi sono salvati in <code class="text-cyan-300">localStorage</code>.
+                        Rimosso il blocco iniziale delle regole per entrare subito in partita. Introdotta la schermata di <strong>Pausa</strong> (<code>P</code> / <code>Esc</code>) e il pannello <strong>Statistiche reali</strong> nel gioco (partite giocate, nuclei totali raccolti, sfioramenti Graze e bonus completati).
                     </p>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5 border-l-4 border-l-purple-400">
-                    <h3 class="font-arcade text-sm font-bold text-purple-300 uppercase mb-2">4. Avviso Fotosensibilità &amp; Privacy</h3>
+                <!-- v1.7.4 - v1.8.2 -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-purple-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/50 font-arcade text-xs font-black text-purple-300">v1.7.4 &ndash; v1.8.2</span>
+                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Arena Bilanciata, Scala Mobile &amp; Hangar</h3>
+                        </div>
+                        <span class="text-[11px] font-arcade text-slate-400 uppercase">Fondamenta</span>
+                    </div>
                     <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Il gioco presenta effetti al neon ad alto contrasto e bagliori in modalità Overdrive e Bonus: si consigliano pause regolari. Nessun dato personale o telemetria viene inviato a server esterni.
+                        Introdotto il sistema <code>uiScale</code> per smartphone, contenimento dell'arena desktop a 600px con rotaie al neon per garantire la stessa difficoltà tra PC e mobile, oltre alle 4 navicelle sbloccabili nell'Hangar.
                     </p>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. INSTALLAZIONE APP MOBILE & NOTE LEGALI ==================== -->
+    <section id="info-app" class="relative py-20 px-4 sm:px-6 border-t border-cyan-500/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-cyan-400">Mobile &amp; Trasparenza</span>
+                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1">
+                    APP MOBILE &amp; NOTE LEGALI
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
+                    Installa NEON DODGE nella schermata Home del tuo telefono e consulta le informazioni su copyright e privacy.
+                </p>
+            </div>
 
             <!-- Box Installazione App Mobile (PWA) -->
-            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-emerald-400/35">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-emerald-400/35 mb-8">
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                     <div class="max-w-xl">
                         <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-arcade text-[10px] font-bold uppercase mb-2">
@@ -628,7 +646,7 @@
                             INSTALLA NEON DODGE SUL CELLULARE
                         </h3>
                         <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                            La build <strong>v1.8.4</strong> integra la scala responsiva dedicata agli smartphone e il supporto PWA a schermo intero senza barra del browser:
+                            La build <strong>v1.8.5</strong> supporta l'installazione diretta su smartphone a schermo intero senza barra del browser, con comandi ottimizzati per <strong>destrorsi e mancini</strong>:
                         </p>
                         <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-300">
                             <li><strong class="text-cyan-300">&#9656; Android (Chrome):</strong> Apri il gioco, tocca il menu <strong>&#8942;</strong> in alto a destra e seleziona <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</li>
@@ -644,97 +662,34 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ==================== 6B. NOVITÀ & CRONOLOGIA VERSIONI ==================== -->
-    <section id="novita" class="relative py-20 px-4 sm:px-6 border-t border-pink-500/20 bg-gradient-to-b from-[#070711] via-[#0d0920] to-[#070711]">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-12">
-                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-pink-400">Aggiornamenti Continui</span>
-                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-pink">
-                    NOVITÀ &amp; CRONOLOGIA VERSIONI
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
-                    Tutte le evoluzioni introdotte in NEON DODGE // OVERDRIVE fino all'attuale release <strong class="text-cyan-300">v1.8.4</strong>.
-                </p>
-            </div>
-
-            <div class="space-y-4">
-                <!-- v1.8.4 -->
-                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-amber-400">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 font-arcade text-xs font-black text-amber-300">v1.8.4</span>
-                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Bonus SUPERNOVA, Power-Up Esagonali &amp; Audio Dedicato</h3>
-                        </div>
-                        <span class="text-[11px] font-arcade text-emerald-400 uppercase font-bold">Release Attuale</span>
-                    </div>
+            <!-- 3 Schede Note Legali & Privacy (coerenti tra loro) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-cyan-400">
+                    <h3 class="font-arcade text-sm font-bold text-cyan-300 uppercase mb-2">Copyright &amp; Licenza</h3>
                     <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Il bonus parola diventa <strong>SUPERNOVA</strong> (9 capsule circolari <code>S-U-P-E-R-N-O-V-A</code>). Per eliminare ogni ambiguità visiva, i power-up istantanei (<strong>Scudo</strong>, <strong>EMP Slow-Mo</strong>, <strong>Magnete</strong>) sono ora <strong>esagoni rotanti con icone vettoriali</strong> e possiedono <strong>3 effetti sonori dedicati</strong> alla raccolta.
+                        <strong>NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash)</strong> è un software originale protetto da diritto d'autore. Il gioco è gratuito per uso personale; è vietata la redistribuzione commerciale non autorizzata.
                     </p>
                 </div>
 
-                <!-- v1.8.3 -->
-                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-cyan-400">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 font-arcade text-xs font-black text-cyan-300">v1.8.3</span>
-                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Avvio Immediato, Pausa &amp; Statistiche Pilota</h3>
-                        </div>
-                        <span class="text-[11px] font-arcade text-slate-400 uppercase">UX &amp; Statistiche</span>
-                    </div>
+                <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-purple-400">
+                    <h3 class="font-arcade text-sm font-bold text-purple-300 uppercase mb-2">Privacy &amp; Dati Locali</h3>
                     <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Rimosso il blocco iniziale delle regole: ora basta premere <strong>GIOCA</strong> per entrare subito in azione. Introdotta la schermata di <strong>Pausa</strong> (<code>P</code> / <code>Esc</code>), il pannello <strong>Statistiche reali</strong> nel gioco (partite giocate, nuclei totali raccolti, sfioramenti Graze e bonus completati) e perfezionata la gestione del timer bonus.
+                        Tutti i progressi (record, Nuclei, navicelle sbloccate e statistiche) vengono salvati esclusivamente in locale nel tuo browser tramite <code class="text-cyan-300">localStorage</code>. Nessun dato personale viene inviato a server esterni.
                     </p>
                 </div>
 
-                <!-- v1.8.2 -->
-                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-amber-400">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 font-arcade text-xs font-black text-amber-300">v1.8.2</span>
-                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Potenziamento Bonus CASALOTTI</h3>
-                        </div>
-                        <span class="text-[11px] font-arcade text-slate-400 uppercase">Gameplay</span>
-                    </div>
+                <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-pink-500">
+                    <h3 class="font-arcade text-sm font-bold text-pink-400 uppercase mb-2">Avviso Fotosensibilità</h3>
                     <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Il completamento della parola <strong>CASALOTTI</strong> attiva ora per <strong>12 secondi</strong> il moltiplicatore fisso a <strong>x12</strong>, l'<strong>invulnerabilità totale ai laser</strong>, il <strong>magnetismo automatico</strong> sui Nuclei e segnali acustici di conto alla rovescia negli ultimi 3 secondi del tema musicale dedicato.
-                    </p>
-                </div>
-
-                <!-- v1.8.1 & v1.8.0 -->
-                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-pink-500">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="px-2.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-500/50 font-arcade text-xs font-black text-pink-300">v1.8.0 &ndash; v1.8.1</span>
-                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Sistema Lettere CASALOTTI &amp; Onda d'Urto</h3>
-                        </div>
-                        <span class="text-[11px] font-arcade text-slate-400 uppercase">Meccanica Arcade</span>
-                    </div>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Aggiunte le capsule lettera collezionabili in ordine sparso con tracker luminoso centrato in basso, onda d'urto pulisci-schermo al completamento, premio combo (punti + 15 Nuclei + Scudo) e difficoltà progressiva delle lettere nei livelli avanzati.
-                    </p>
-                </div>
-
-                <!-- v1.7.4 -->
-                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-purple-400">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/50 font-arcade text-xs font-black text-purple-300">v1.7.4</span>
-                            <h3 class="font-arcade text-sm sm:text-base font-bold text-white">Scala Responsiva Mobile &amp; Arena Equa</h3>
-                        </div>
-                        <span class="text-[11px] font-arcade text-slate-400 uppercase">Mobile &amp; PWA</span>
-                    </div>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Introdotto il sistema <code>uiScale</code> per smartphone, pulsante <strong>DASH</strong> touch dedicato, contenimento dell'arena desktop a 600px con rotaie al neon per garantire la stessa difficoltà tra PC e mobile, oltre alle 4 navicelle sbloccabili nell'Hangar.
+                        Il gioco presenta effetti luminosi al neon e bagliori ad alto contrasto durante le fasi di Overdrive e Bonus. Si consigliano brevi pause regolari durante sessioni prolungate.
                     </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 7. SUPPORTO INDIPENDENTE ("OFFRIMI UN CAFFÈ") ==================== -->
+    <!-- ==================== 8. SUPPORTO INDIPENDENTE ("OFFRIMI UN CAFFÈ") ==================== -->
     <section id="supporta" class="relative py-16 px-4 sm:px-6 border-t border-amber-400/20 bg-gradient-to-b from-[#070711] via-[#120d24] to-[#070711]">
         <div class="max-w-4xl mx-auto">
             <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-amber-400/35 text-center relative overflow-hidden">
@@ -751,7 +706,6 @@
                 </p>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                    <!-- Inserisci nel tuo href il link Ko-fi / BuyMeACoffee / PayPal.me quando lo pubblichi -->
                     <button type="button" id="btn-coffee-modal" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-pink-500 hover:brightness-110 text-slate-950 font-arcade font-black text-xs sm:text-sm tracking-wider uppercase shadow-[0_0_24px_rgba(255,215,0,0.35)] transition cursor-pointer">
                         &#9749; Offrimi un Caffè
                     </button>
@@ -766,7 +720,7 @@
         </div>
     </section>
 
-    <!-- Modale Cortesia Caffè (configurabile con link Ko-fi / PayPal / BuyMeACoffee) -->
+    <!-- Modale Cortesia Caffè -->
     <div id="coffee-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
         <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-amber-400/50 text-center relative">
             <button type="button" id="close-coffee-modal" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">&times;</button>
@@ -776,7 +730,6 @@
                 Il tuo supporto aiuta a finanziare nuovi livelli, brani synthwave e funzionalità extra per <strong>NEON DODGE // OVERDRIVE</strong>. Scegli il canale che preferisci:
             </p>
             <div class="space-y-2.5 mb-4">
-                <!-- Sostituisci gli URL placeholder con i tuoi link personali -->
                 <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-arcade font-black text-xs uppercase tracking-wider transition">
                     Supporta su Ko-fi &#8599;
                 </a>
@@ -790,7 +743,7 @@
         </div>
     </div>
 
-    <!-- ==================== 8. FOOTER ==================== -->
+    <!-- ==================== 9. FOOTER ==================== -->
     <footer class="border-t border-slate-800/90 bg-[#05050c] py-10 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
@@ -798,7 +751,7 @@
                     NEON <span class="text-cyan-400">DODGE</span> // OVERDRIVE
                 </div>
                 <p class="text-xs text-slate-400 mt-1">
-                    &copy; 2026 AlbiCash &bull; NEON DODGE // OVERDRIVE v1.8.4 &bull; Tutti i diritti riservati.
+                    &copy; 2026 AlbiCash &bull; NEON DODGE // OVERDRIVE v1.8.5 &bull; Tutti i diritti riservati.
                 </p>
             </div>
 
@@ -807,7 +760,7 @@
                 <a href="#tutorial" class="text-slate-400 hover:text-cyan-400 transition">Tutorial</a>
                 <a href="#hangar" class="text-slate-400 hover:text-cyan-400 transition">Hangar</a>
                 <a href="#novita" class="text-slate-400 hover:text-pink-400 transition">Novità</a>
-                <a href="#regole" class="text-slate-400 hover:text-cyan-400 transition">Regole</a>
+                <a href="#info-app" class="text-slate-400 hover:text-cyan-400 transition">App &amp; Info</a>
                 <a href="#supporta" class="text-amber-300 hover:text-amber-200 transition">&#9749; Caffè</a>
                 <a href="game.html" class="px-4 py-2 rounded-xl bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950 transition">
                     Gioca Ora
@@ -821,9 +774,7 @@
     (() => {
         'use strict';
 
-        /* -------------------------------------------------------------------------
-         * A. EFFETTO PARALLASSE MULTI-LIVELLO (SCROLL + PUNTATORE)
-         * ------------------------------------------------------------------------- */
+        /* A. EFFETTO PARALLASSE MULTI-LIVELLO */
         const pStars = document.getElementById('p-stars');
         const pSun = document.getElementById('p-sun');
         const pGrid = document.getElementById('p-grid');
@@ -889,9 +840,7 @@
         }
         requestAnimationFrame(drawStarfield);
 
-        /* -------------------------------------------------------------------------
-         * B. SIMULATORE DI VOLO INTERATTIVO GUIDATO (5 STEP)
-         * ------------------------------------------------------------------------- */
+        /* B. SIMULATORE DI VOLO INTERATTIVO GUIDATO (5 STEP) */
         const tutCanvas = document.getElementById('tutorialCanvas');
         const tCtx = tutCanvas.getContext('2d');
         const tutTabs = document.querySelectorAll('.tut-tab');
@@ -940,7 +889,7 @@
                 goal: 'Raccogli 3 Nuclei per attivare Overdrive'
             },
             {
-                tag: 'Step 5 • Bonus Arcade v1.8.4',
+                tag: 'Step 5 • Bonus Arcade SUPERNOVA',
                 title: 'Bonus Arcade SUPERNOVA (12s)',
                 desc: 'Completa le 9 capsule lettera di <strong>SUPERNOVA</strong> in ordine sparso! Raccogli le ultime 3 lettere (<strong>O - V - A</strong>) per scatenare <strong>12 secondi</strong> con <strong>moltiplicatore x12</strong>, <strong>invulnerabilità ai laser</strong>, <strong>magnetismo nuclei</strong>, +15 Nuclei e musica bonus!',
                 desk: 'Raccogli le ultime 3 capsule lettera (O, V, A)',
@@ -1017,7 +966,6 @@
                 s.className = 'tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-slate-800 text-slate-400';
             });
 
-            // Reset entità demo
             resizeTutCanvas();
             tPlayer.x = tW * 0.5;
             tPlayer.y = tH * 0.68;
@@ -1090,7 +1038,6 @@
         document.getElementById('tut-reset-btn').addEventListener('click', () => loadTutorialStep(currentStep));
         tutDashBtn.addEventListener('click', (e) => { e.stopPropagation(); triggerTutDash(); });
 
-        // Input sulla demo
         function setTutPointer(clientX, clientY) {
             const rect = tutCanvas.getBoundingClientRect();
             tPlayer.targetX = clientX - rect.left;
@@ -1171,7 +1118,6 @@
                 if (tPlayer.trail[i].life <= 0) tPlayer.trail.splice(i, 1);
             }
 
-            // Ostacoli demo
             for (let i = tObstacles.length - 1; i >= 0; i--) {
                 const b = tObstacles[i];
                 if (b.vy !== 0) {
@@ -1207,7 +1153,6 @@
                 }
             }
 
-            // Nuclei demo (Step 4)
             for (let i = tCores.length - 1; i >= 0; i--) {
                 const c = tCores[i];
                 if (Math.hypot(tPlayer.x - c.x, tPlayer.y - c.y) < 24) {
@@ -1224,7 +1169,6 @@
                 }
             }
 
-            // Lettere SUPERNOVA demo (Step 5)
             for (let i = tLetters.length - 1; i >= 0; i--) {
                 const lt = tLetters[i];
                 if (Math.hypot(tPlayer.x - lt.x, tPlayer.y - lt.y) < 28) {
@@ -1268,7 +1212,6 @@
                 if (f.life <= 0) tFloats.splice(i, 1);
             }
 
-            // Render Tutorial Canvas
             tCtx.fillStyle = tPlayer.supernovaTimer > 0 ? '#110a22' : '#060612';
             tCtx.fillRect(0, 0, tW, tH);
 
@@ -1281,7 +1224,6 @@
                 tCtx.beginPath(); tCtx.moveTo(0, y); tCtx.lineTo(tW, y); tCtx.stroke();
             }
 
-            // Onde d'urto demo
             for (const sw of tShockwaves) {
                 tCtx.save();
                 tCtx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
@@ -1291,7 +1233,6 @@
                 tCtx.restore();
             }
 
-            // Barriere
             for (const b of tObstacles) {
                 tCtx.shadowBlur = 14;
                 tCtx.shadowColor = '#ff007f';
@@ -1301,7 +1242,6 @@
                 tCtx.fillRect(b.x + 3, b.y + 4, b.w - 6, 4);
                 tCtx.shadowBlur = 0;
 
-                // Cerchio visivo zona Graze nello Step 2
                 if (currentStep === 1) {
                     tCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
                     tCtx.setLineDash([5, 5]);
@@ -1310,7 +1250,6 @@
                 }
             }
 
-            // Nuclei
             for (const c of tCores) {
                 tCtx.shadowBlur = 14;
                 tCtx.shadowColor = '#ffd700';
@@ -1321,7 +1260,6 @@
                 tCtx.shadowBlur = 0;
             }
 
-            // Capsule Lettere SUPERNOVA nella demo
             for (const lt of tLetters) {
                 tCtx.save();
                 tCtx.shadowBlur = 14;
@@ -1338,7 +1276,6 @@
                 tCtx.restore();
             }
 
-            // Scia
             const pCol = (tPlayer.overdriveTimer > 0 || tPlayer.supernovaTimer > 0) ? '#ffd700' : '#00f3ff';
             for (const tr of tPlayer.trail) {
                 tCtx.fillStyle = pCol;
@@ -1347,7 +1284,6 @@
             }
             tCtx.globalAlpha = 1;
 
-            // Navicella Demo
             tCtx.save();
             tCtx.translate(tPlayer.x, tPlayer.y);
             if (tPlayer.dashTimer > 0) tCtx.globalAlpha = 0.6;
@@ -1361,7 +1297,6 @@
             tCtx.fill();
             tCtx.stroke();
 
-            // Nucleo centrale bianco (Hitbox)
             tCtx.fillStyle = '#ffffff';
             tCtx.beginPath();
             tCtx.arc(0, 0, 6, 0, Math.PI * 2);
@@ -1386,7 +1321,6 @@
             }
             tCtx.restore();
 
-            // Particelle & Testi
             for (const p of tParticles) {
                 tCtx.fillStyle = p.color;
                 tCtx.globalAlpha = Math.max(0, p.life * 2);
@@ -1406,9 +1340,7 @@
 
         loadTutorialStep(0);
 
-        /* -------------------------------------------------------------------------
-         * C. 3 MINI-CANVAS ANIMATI PER LA GALLERIA SCHERMATE
-         * ------------------------------------------------------------------------- */
+        /* C. 3 MINI-CANVAS ANIMATI PER LA GALLERIA SCHERMATE */
         const prev1 = document.getElementById('previewCanvas1');
         const prev2 = document.getElementById('previewCanvas2');
         const prev3 = document.getElementById('previewCanvas3');
@@ -1443,7 +1375,6 @@
         }
 
         function renderPreviews(tSec) {
-            // Preview 1: Arena bilanciata con rotaie neon e Nuclei
             const w1 = prev1.parentElement.clientWidth, h1 = prev1.parentElement.clientHeight;
             drawMiniGrid(c1, w1, h1, tSec * 70, 'rgba(0,243,255,0.12)');
             const railPad = Math.max(18, w1 * 0.14);
@@ -1467,7 +1398,6 @@
             c1.fillStyle = '#fff';
             c1.beginPath(); c1.arc(px1, h1 * 0.72, 4.5, 0, Math.PI * 2); c1.fill();
 
-            // Preview 2: Endgame LV. 25+ con Laser incrociati e Droni d'Élite
             const w2 = prev2.parentElement.clientWidth, h2 = prev2.parentElement.clientHeight;
             drawMiniGrid(c2, w2, h2, tSec * 120, 'rgba(255,0,127,0.12)');
             const laserCycle = tSec % 2.2;
@@ -1487,12 +1417,10 @@
             c2.strokeStyle = '#ff007f'; c2.lineWidth = 2;
             c2.beginPath(); c2.arc(w2 * 0.32, h2 * 0.74, 12, 0, Math.PI * 2); c2.stroke();
 
-            // Preview 3: Bonus SUPERNOVA 12s, Capsule Lettere & Scudo
             const w3 = prev3.parentElement.clientWidth, h3 = prev3.parentElement.clientHeight;
             drawMiniGrid(c3, w3, h3, tSec * 140, 'rgba(255,215,0,0.14)');
             const px3 = w3 * 0.5 + Math.sin(tSec * 2.5) * 38;
             const py3 = h3 * 0.64;
-            // Scudo + Aura dorata SUPERNOVA
             c3.strokeStyle = '#00f3ff'; c3.lineWidth = 2;
             c3.beginPath(); c3.arc(px3, py3, 21, 0, Math.PI * 2); c3.stroke();
             c3.strokeStyle = '#ffd700'; c3.lineWidth = 2.5;
@@ -1503,7 +1431,6 @@
             c3.beginPath(); c3.arc(px3, py3, 13, 0, Math.PI * 2); c3.stroke();
             c3.fillStyle = '#fff';
             c3.beginPath(); c3.arc(px3, py3, 5, 0, Math.PI * 2); c3.fill();
-            // Capsule Lettere S - U - P
             const badges = [
                 { x: w3 * 0.24, y: h3 * 0.30, txt: 'S' },
                 { x: w3 * 0.50, y: h3 * 0.24, txt: 'U' },
@@ -1518,9 +1445,7 @@
             });
         }
 
-        /* -------------------------------------------------------------------------
-         * D. MODALE CAFFÈ & CONDIVISIONE RAPIDA
-         * ------------------------------------------------------------------------- */
+        /* D. MODALE CAFFÈ & CONDIVISIONE RAPIDA */
         const coffeeModal = document.getElementById('coffee-modal');
         const btnCoffeeModal = document.getElementById('btn-coffee-modal');
         const closeCoffeeModal = document.getElementById('close-coffee-modal');
@@ -1578,7 +1503,6 @@
             }
         });
 
-        /* Loop animazione unificato per Tutorial e Schermate */
         let lastT = performance.now();
         function mainAnimLoop(now) {
             const dt = Math.min(0.05, (now - lastT) / 1000);
