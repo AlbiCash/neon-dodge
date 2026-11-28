@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.5 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.52</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -719,9 +719,9 @@
     </div>
   </div>
 
-  <!-- Tracker 9 Lettere SUPERNOVA -->
+  <!-- Tracker lettere del bonus attivo (PULSAR/SUPERNOVA/BLACK HOLE) -->
   <div class="supernova-wrap">
-    <div class="supernova-timer-tag" id="supernova-timer-tag">BONUS SUPERNOVA: 12.0s</div>
+    <div class="supernova-timer-tag" id="supernova-timer-tag">BONUS PULSAR: 8.0s</div>
     <div class="supernova-bar" id="supernova-bar">
       <span class="c-slot" data-idx="0">S</span>
       <span class="c-slot" data-idx="1">U</span>
@@ -745,7 +745,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">NEON DODGE v0.5 beta &bull; &copy; 2026 AlbiCash</div>
+      <div class="ver-hud">NEON DODGE v0.52 &bull; &copy; 2026 AlbiCash</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -767,10 +767,10 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.5 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.52</span>
     </div>
     <h1>NEON DODGE</h1>
-    <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola della tua progressione (<strong>PULSAR</strong>, <strong>SUPERNOVA</strong> o <strong>BLACK HOLE</strong>) per scatenare un <strong>Overdrive x12</strong> con immunità laser e sopravvivi oltre il Livello 25.</p>
+    <p class="subtitle" id="menu-subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per l'<strong>Overdrive x12</strong> (immunità ai laser) e completa la parola della tua progressione (<strong>PULSAR</strong>, <strong>SUPERNOVA</strong> o <strong>BLACK HOLE</strong>) per il bonus.</p>
 
     <div class="stats-row">
       <div class="stat-pill"><span>Record</span><strong id="menu-best">0</strong></div>
@@ -783,7 +783,7 @@
 
     <div class="controls-hint">
       <b>Mouse / Touch / WASD:</b> muovi la navicella &bull; <b>Spazio / Click:</b> Dash &bull; <b>P / Esc:</b> Pausa<br>
-      <strong>Bonus della tua progressione:</strong> raccogli le capsule lettera della parola (PULSAR, SUPERNOVA o BLACK HOLE) per x12, Immunità Laser, Magnete &amp; +15 Nuclei!
+      <strong>Bonus parola:</strong> raccogli le lettere di PULSAR, SUPERNOVA o BLACK HOLE in ordine sparso per x12, magnete, scudo &amp; +15 Nuclei.
     </div>
 
     <div class="menu-footer">
@@ -793,7 +793,7 @@
         <button class="link-btn" id="btn-progress">&#128202; Statistiche</button>
         <a href="index.html" class="link-btn">&#127760; Sito Ufficiale</a>
       </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v0.5 beta</div>
+      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v0.52</div>
     </div>
   </div>
 </div>
@@ -835,26 +835,38 @@
 <div class="modal" id="modal-rules">
   <div class="modal-card">
     <div class="modal-header">
-      <h2>Guida &amp; Informazioni</h2>
+      <h2>Come si Gioca</h2>
       <button class="close-modal" data-close="modal-rules">&times;</button>
     </div>
 
     <div class="modal-tabs">
       <button type="button" class="tab-btn active" data-tab="tab-gameplay">&#127918; Come si Gioca</button>
-      <button type="button" class="tab-btn" data-tab="tab-legal">&#9878;&#65039; Note Legali</button>
+      <button type="button" class="tab-btn" data-tab="tab-legal">&#9878;&#65039; Legale &amp; Privacy</button>
     </div>
 
-    <!-- TAB 1: SOLO MECCANICHE DI GIOCO -->
+    <!-- TAB 1: MECCANICHE DI GIOCO (ALLINEATE AL CODICE v0.52) -->
     <div class="tab-pane active" id="tab-gameplay">
       <div class="rules-list">
         <div class="rules-item">
-          <strong>Nucleo Centrale &amp; Schivata:</strong> Solo il puntino bianco al centro della navicella subisce danni. Sfiora barriere e laser per attivare il <strong>GRAZE (+150 pt)</strong> e ricaricare prima il Dash.
+          <strong>Obiettivo:</strong> sopravvivi il più a lungo possibile schivando laser, barriere e droni. Punteggio e livello crescono con il tempo e con il moltiplicatore.
+        </div>
+        <div class="rules-item">
+          <strong>Comandi:</strong> muovi la navicella con mouse, touch o WASD. <strong>Spazio / Click</strong> attiva il Dash (uno scatto breve con ricarica). <strong>P / Esc</strong> mette in pausa. Dal menu puoi scegliere la modalità Destrorso o Mancino.
+        </div>
+        <div class="rules-item">
+          <strong>Pericoli e GRAZE:</strong> solo il puntino bianco al centro della navicella subisce danni. Sfiorare laser e barriere senza colpire fa <strong>GRAZE</strong>: punti bonus e Dash ricaricato più in fretta. I droni (losanghe) inseguono per pochi secondi all'inizio (2 s fino al livello 4, 3 s fino al livello 8), poi proseguono in linea retta: dal livello 9 l'inseguimento è senza limiti.
         </div>
         <div class="rules-item gold">
-          <strong>Bonus in progressione (PULSAR, SUPERNOVA, BLACK HOLE):</strong> Raccogli in ordine sparso le capsule circolari della parola della tua progressione per ottenere <strong>moltiplicatore x12</strong>, <strong>immunità ai laser</strong>, <strong>magnetismo attivo</strong>, <strong>+15 Nuclei</strong> e Scudo.
+          <strong>Nuclei e Overdrive:</strong> i Nuclei alzano il moltiplicatore fino a <strong>x12</strong>. Al x12 si attiva l'<strong>Overdrive</strong>, che dura alcuni secondi e ti rende immune ai laser. Durata e punti dipendono dalla navicella.
+        </div>
+        <div class="rules-item gold">
+          <strong>Bonus parola:</strong> raccogli in ordine sparso le lettere della parola attiva. Al completamento hai <strong>x12</strong> per 8 s (PULSAR) o 12 s (SUPERNOVA e BLACK HOLE), <strong>magnete attivo</strong>, <strong>+15 Nuclei</strong>, <strong>scudo</strong> e 2,5 s di invulnerabilità. Dal livello 1 la parola è <strong>PULSAR</strong> (6 lettere), dal livello 10 <strong>SUPERNOVA</strong> (9), dal livello 20 <strong>BLACK HOLE</strong> (9). Anche i bonus già completati nella partita fanno salire la parola di grado.
         </div>
         <div class="rules-item purple">
-          <strong>Power-Up Esagonali:</strong> Gli esagoni rotanti attivano potenziamenti istantanei: <strong>Scudo</strong> (ciano), <strong>EMP Slow-Mo</strong> (viola) e <strong>Magnete Nuclei</strong> (verde).
+          <strong>Power-Up Esagonali:</strong> potenziamenti immediati. <strong>Scudo</strong> (ciano) assorbe un colpo, <strong>EMP Slow-Mo</strong> (viola) rallenta il gioco per qualche secondo, <strong>Magnete Nuclei</strong> (verde) attira i Nuclei per alcuni secondi.
+        </div>
+        <div class="rules-item">
+          <strong>Hangar:</strong> ogni navicella cambia Dash, durata dei bonus, punteggio e un potere unico. Il primo telaio (MK-I) è quello base; gli altri si sbloccano con i Nuclei.
         </div>
       </div>
     </div>
@@ -2006,7 +2018,7 @@
             triggerSupernovaCompletion();
           } else {
             audio.sfxLetter(collectedCount);
-            addFloatText(lt.x, lt.y - 18 * uiScale, 'LETTERA [' + lt.char + ']! (' + collectedCount + '/9)', '#00f3ff');
+            addFloatText(lt.x, lt.y - 18 * uiScale, 'LETTERA [' + lt.char + ']! (' + collectedCount + '/' + game.bonusWord.length + ')', '#00f3ff');
           }
         } else {
           const dupPts = Math.round(150 * ship.scoreMult);
