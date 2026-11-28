@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <title>NEON DODGE // OVERDRIVE v0.52 — Sito Ufficiale &amp; Tutorial</title>
+    <title>NEON DODGE // OVERDRIVE v0.54 — Sito Ufficiale &amp; Come si gioca</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Arcade & UI -->
@@ -148,15 +148,15 @@
                     NEON <span class="text-cyan-400">DODGE</span>
                 </span>
                 <span class="hidden sm:inline-block font-arcade text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-bold">
-                    v0.52
+                    v0.54
                 </span>
             </a>
 
             <!-- Link Sezioni -->
             <div class="hidden md:flex items-center gap-5 text-xs font-arcade font-bold tracking-wider uppercase text-slate-300">
                 <a href="#novita" class="hover:text-pink-400 transition">Novità</a>
-                <a href="#tutorial" class="hover:text-cyan-400 transition">Tutorial</a>
-                <a href="#schermate" class="hover:text-cyan-400 transition">Schermate</a>
+                <a href="#come-si-gioca" class="hover:text-cyan-400 transition">Come si gioca</a>
+                <a href="#progressione" class="hover:text-cyan-400 transition">Progressione</a>
                 <a href="#hangar" class="hover:text-cyan-400 transition">Hangar</a>
                 <a href="#info-app" class="hover:text-cyan-400 transition">&#128241; Installa</a>
                 <a href="#supporta" class="hover:text-amber-300 transition">&#9749; Caffè</a>
@@ -173,8 +173,8 @@
         <!-- Menu rapido mobile -->
         <div class="flex md:hidden items-center justify-around py-1.5 px-2 border-t border-slate-800/80 bg-slate-950/90 text-[10px] font-arcade font-bold tracking-wider uppercase text-slate-400">
             <a href="#novita" class="hover:text-pink-400 py-0.5">Novità</a>
-            <a href="#tutorial" class="hover:text-cyan-400 py-0.5">Tutorial</a>
-            <a href="#schermate" class="hover:text-cyan-400 py-0.5">Schermate</a>
+            <a href="#come-si-gioca" class="hover:text-cyan-400 py-0.5">Come si gioca</a>
+            <a href="#progressione" class="hover:text-cyan-400 py-0.5">Progressione</a>
             <a href="#hangar" class="hover:text-cyan-400 py-0.5">Hangar</a>
             <a href="#info-app" class="hover:text-cyan-400 py-0.5">&#128241; Installa</a>
             <a href="#supporta" class="hover:text-amber-300 py-0.5">&#9749; Caffè</a>
@@ -204,7 +204,7 @@
             <div class="text-center lg:text-left">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-950/85 border border-pink-500/45 text-pink-300 font-arcade text-xs font-bold tracking-widest uppercase mb-5 shadow-lg">
                     <span>NEON DODGE // OVERDRIVE</span>
-                    <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px]">v0.52</span>
+                    <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px]">v0.54</span>
                 </div>
 
                 <h1 class="font-arcade text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-white mb-5 leading-tight">
@@ -222,8 +222,8 @@
                         &#9654; GIOCA ORA
                         <span class="block text-[10px] font-bold tracking-normal normal-case opacity-80">gratis · senza account</span>
                     </a>
-                    <a href="#tutorial" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-950/85 hover:bg-slate-900 border border-cyan-400/50 text-cyan-300 font-arcade font-bold text-sm tracking-wider uppercase transition">
-                        Guarda il tutorial
+                    <a href="#come-si-gioca" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-slate-950/85 hover:bg-slate-900 border border-cyan-400/50 text-cyan-300 font-arcade font-bold text-sm tracking-wider uppercase transition">
+                        Come si gioca
                     </a>
                     <a href="#info-app" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-arcade font-bold text-sm tracking-wider uppercase transition">
                         &#128241; Installa
@@ -255,186 +255,173 @@
         </div>
     </header>
 
-    <!-- ==================== 3. TUTORIAL INTERATTIVO GUIDATO (5 STEP) ==================== -->
-    <section id="tutorial" class="relative py-20 px-4 sm:px-6 border-t border-cyan-500/20 bg-gradient-to-b from-[#070711] via-[#0b0d21] to-[#070711]">
+    <!-- ==================== 3. COME SI GIOCA (DEMO ANIMATE) ==================== -->
+    <section id="come-si-gioca" class="relative py-20 px-4 sm:px-6 border-t border-cyan-500/20 bg-gradient-to-b from-[#070711] via-[#0b0d21] to-[#070711]">
         <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-10">
-                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-cyan-400">Addestramento Pilota</span>
-                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-cyan">
-                    SIMULATORE DI VOLO INTERATTIVO
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
-                    Mettiti subito ai comandi: esplora i 5 step guidati per padroneggiare movimento, Graze, Dash, Overdrive e il bonus <strong class="text-amber-300">della tua progressione</strong>.
-                </p>
+            <div class="text-center mb-12">
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-cyan-400">Guida rapida</span>
+                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-cyan">COME SI GIOCA</h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">Quattro demo animate: guarda come funziona ogni meccanica, poi provala tu.</p>
             </div>
 
-            <div class="glass-panel rounded-3xl p-4 sm:p-6 md:p-8 border border-cyan-400/35">
-                <div class="grid grid-cols-5 gap-1.5 sm:gap-2 mb-6" id="tut-step-pills">
-                    <button type="button" data-step="0" class="tut-tab py-2 px-1 sm:px-2 rounded-xl font-arcade text-[9px] sm:text-xs font-bold uppercase border transition cursor-pointer">
-                        1. Nucleo
-                    </button>
-                    <button type="button" data-step="1" class="tut-tab py-2 px-1 sm:px-2 rounded-xl font-arcade text-[9px] sm:text-xs font-bold uppercase border transition cursor-pointer">
-                        2. Graze
-                    </button>
-                    <button type="button" data-step="2" class="tut-tab py-2 px-1 sm:px-2 rounded-xl font-arcade text-[9px] sm:text-xs font-bold uppercase border transition cursor-pointer">
-                        3. Dash
-                    </button>
-                    <button type="button" data-step="3" class="tut-tab py-2 px-1 sm:px-2 rounded-xl font-arcade text-[9px] sm:text-xs font-bold uppercase border transition cursor-pointer">
-                        4. Overdrive
-                    </button>
-                    <button type="button" data-step="4" class="tut-tab py-2 px-1 sm:px-2 rounded-xl font-arcade text-[9px] sm:text-xs font-bold uppercase border transition cursor-pointer">
-                        5. Bonus in progressione
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-cyan-500/40 bg-[#060612] h-[310px] sm:h-[350px] shadow-inner">
-                        <canvas id="tutorialCanvas"></canvas>
-
-                        <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                            <span id="tut-hud-badge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-cyan-400/40 font-arcade text-[10px] sm:text-xs font-bold text-cyan-300 shrink-0">
-                                STEP 1 / 5
-                            </span>
-                            <span id="tut-goal-badge" class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-amber-400/40 font-arcade text-[10px] sm:text-xs font-bold text-amber-300 truncate">
-                                Obiettivo: Muovi la navicella
-                            </span>
-                        </div>
-
-                        <div id="tut-supernova-tracker" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-slate-950/90 border border-cyan-400/40 px-2.5 py-1 rounded-xl pointer-events-none">
-                            <span class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-cyan-400 text-slate-950">S</span>
-                            <span class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-cyan-400 text-slate-950">U</span>
-                            <span class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-cyan-400 text-slate-950">P</span>
-                            <span class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-cyan-400 text-slate-950">E</span>
-                            <span class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-cyan-400 text-slate-950">R</span>
-                            <span class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-cyan-400 text-slate-950">N</span>
-                            <span data-missing="0" class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-slate-800 text-slate-400">O</span>
-                            <span data-missing="1" class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-slate-800 text-slate-400">V</span>
-                            <span data-missing="2" class="tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-slate-800 text-slate-400">A</span>
-                        </div>
-
-                        <button id="tut-dash-btn" type="button" class="hidden absolute bottom-3 right-3 w-14 h-14 rounded-full bg-cyan-500/25 border-2 border-cyan-400 text-cyan-300 font-arcade font-bold text-[11px] shadow-lg active:scale-90 transition cursor-pointer">
-                            DASH
-                        </button>
+            <div class="grid md:grid-cols-2 gap-6">
+                <article class="glass-panel rounded-2xl p-4 sm:p-5 border border-cyan-400/25">
+                    <div class="relative w-full rounded-xl overflow-hidden border border-slate-800 bg-[#060612]" style="aspect-ratio: 4 / 3;">
+                        <canvas data-demo="dodge" class="absolute inset-0 w-full h-full" style="position:absolute;inset:0;width:100%;height:100%;display:block;" role="img" aria-label="Demo animata: 1 · Schiva"></canvas>
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 text-slate-300 font-arcade text-[9px] font-bold uppercase tracking-widest">Demo</span>
                     </div>
-
-                    <div class="lg:col-span-5 flex flex-col justify-between h-full">
-                        <div>
-                            <div class="inline-block px-2.5 py-0.5 rounded bg-pink-500/15 border border-pink-500/40 text-pink-300 font-arcade text-[10px] font-bold uppercase mb-2" id="tut-tag">
-                                Meccanica Base
-                            </div>
-                            <h3 id="tut-title" class="font-arcade text-xl sm:text-2xl font-black text-white mb-2">
-                                Movimento &amp; Nucleo Hitbox
-                            </h3>
-                            <p id="tut-desc" class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-4">
-                                Muovi la navicella con il <strong>Mouse</strong>, il <strong>Dito (Touch)</strong> o i tasti <strong>WASD / Frecce</strong>. Nota il piccolo <strong>puntino bianco centrale</strong>: solo quello è la tua hitbox reale in stile Bullet-Hell!
-                            </p>
-
-                            <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 space-y-1.5 mb-5">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-cyan-400 font-bold">&#9670; Desktop:</span>
-                                    <span id="tut-ctrl-desk">Muovi il cursore o usa WASD / Frecce</span>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <span class="text-pink-400 font-bold">&#9670; Mobile:</span>
-                                    <span id="tut-ctrl-mob">Trascina il dito sullo schermo</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button id="tut-prev-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-arcade text-xs font-bold uppercase transition cursor-pointer">
-                                &larr; Prec.
-                            </button>
-                            <button id="tut-reset-btn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-300 font-arcade text-xs font-bold uppercase transition cursor-pointer">
-                                &#8635; Riprova
-                            </button>
-                            <button id="tut-next-btn" type="button" class="flex-1 px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-arcade text-xs font-black uppercase transition cursor-pointer">
-                                Step Successivo &rarr;
-                            </button>
-                        </div>
+                    <div class="mt-4">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-pink-500/15 border border-pink-500/40 text-pink-300 font-arcade text-[10px] font-bold uppercase mb-2">Base</span>
+                        <h3 class="font-arcade text-lg sm:text-xl font-black text-white mb-2">1 · Schiva</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">La navicella passa attraverso i varchi delle barriere. Solo il puntino bianco al centro subisce danni.</p>
                     </div>
-                </div>
+                </article>
+                <article class="glass-panel rounded-2xl p-4 sm:p-5 border border-cyan-400/25">
+                    <div class="relative w-full rounded-xl overflow-hidden border border-slate-800 bg-[#060612]" style="aspect-ratio: 4 / 3;">
+                        <canvas data-demo="graze" class="absolute inset-0 w-full h-full" style="position:absolute;inset:0;width:100%;height:100%;display:block;" role="img" aria-label="Demo animata: 2 · GRAZE e Dash"></canvas>
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 text-slate-300 font-arcade text-[9px] font-bold uppercase tracking-widest">Demo</span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-pink-500/15 border border-pink-500/40 text-pink-300 font-arcade text-[10px] font-bold uppercase mb-2">Riflessi</span>
+                        <h3 class="font-arcade text-lg sm:text-xl font-black text-white mb-2">2 · GRAZE e Dash</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Sfiorare un laser senza colpirlo fa GRAZE: punti bonus e Dash ricaricato più in fretta. Spazio o click attiva lo scatto.</p>
+                    </div>
+                </article>
+                <article class="glass-panel rounded-2xl p-4 sm:p-5 border border-cyan-400/25">
+                    <div class="relative w-full rounded-xl overflow-hidden border border-slate-800 bg-[#060612]" style="aspect-ratio: 4 / 3;">
+                        <canvas data-demo="overdrive" class="absolute inset-0 w-full h-full" style="position:absolute;inset:0;width:100%;height:100%;display:block;" role="img" aria-label="Demo animata: 3 · Nuclei e Overdrive"></canvas>
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 text-slate-300 font-arcade text-[9px] font-bold uppercase tracking-widest">Demo</span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-pink-500/15 border border-pink-500/40 text-pink-300 font-arcade text-[10px] font-bold uppercase mb-2">Moltiplicatore</span>
+                        <h3 class="font-arcade text-lg sm:text-xl font-black text-white mb-2">3 · Nuclei e Overdrive</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Raccogli i Nuclei per salire fino a x12. Al x12 si attiva l'Overdrive: sei immune ai laser.</p>
+                    </div>
+                </article>
+                <article class="glass-panel rounded-2xl p-4 sm:p-5 border border-cyan-400/25">
+                    <div class="relative w-full rounded-xl overflow-hidden border border-slate-800 bg-[#060612]" style="aspect-ratio: 4 / 3;">
+                        <canvas data-demo="word" class="absolute inset-0 w-full h-full" style="position:absolute;inset:0;width:100%;height:100%;display:block;" role="img" aria-label="Demo animata: 4 · Parola bonus"></canvas>
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 text-slate-300 font-arcade text-[9px] font-bold uppercase tracking-widest">Demo</span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-pink-500/15 border border-pink-500/40 text-pink-300 font-arcade text-[10px] font-bold uppercase mb-2">Bonus</span>
+                        <h3 class="font-arcade text-lg sm:text-xl font-black text-white mb-2">4 · Parola bonus</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">Raccogli le lettere della parola (PULSAR all'inizio) in ordine sparso. Completarla dà x12, scudo, magnete e +15 Nuclei.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="game.html" class="btn-play-glow inline-block px-8 py-4 rounded-2xl font-arcade font-black text-base tracking-wider text-slate-950 uppercase">&#9654; GIOCA ORA</a>
             </div>
         </div>
     </section>
 
-    <!-- ==================== 4. GALLERIA SCHERMATE ANIMATE (SHOWCASE) ==================== -->
-    <section id="schermate" class="relative py-20 px-4 sm:px-6 border-t border-pink-500/20 overflow-hidden">
+        <!-- ==================== 4. PROGRESSIONE: REGISTRO DI VOLO ==================== -->
+    <section id="progressione" class="relative py-20 px-4 sm:px-6 border-t border-pink-500/20 overflow-hidden">
         <div id="p-showcase-orb" class="parallax-layer absolute -right-24 top-20 w-96 h-96 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"></div>
 
-        <div class="max-w-6xl mx-auto relative z-10">
-            <div class="text-center mb-12">
-                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-pink-400">Anteprima Live</span>
-                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-pink">
-                    SCHERMATE &amp; MECCANICHE DI GIOCO
-                </h2>
-                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
-                    Arena calibrata sia su PC che su smartphone, sfide crescenti ogni 15 secondi e la caccia alle capsule lettera del bonus della tua progressione.
-                </p>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-10">
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-pink-400">Registro di volo</span>
+                <h2 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-pink">LA PARTITA, MINUTO PER MINUTO</h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">Ogni 15 secondi la partita sale di un livello. Ecco cosa cambia, in ordine.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col">
-                    <div class="relative h-52 bg-[#060612] border-b border-cyan-500/25">
-                        <canvas id="previewCanvas1"></canvas>
-                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-cyan-400/50 font-arcade text-[10px] font-bold text-cyan-300">
-                            ARENA BILANCIATA
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-arcade text-base font-bold text-white mb-1.5">Campo Arcade &amp; Nuclei</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Su browser desktop l'arena mantiene una <strong>larghezza massima calibrata (600px)</strong> con rotaie al neon sullo sfondo full-screen, offrendo la stessa sfida intensa dello smartphone.
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-arcade text-cyan-400">
-                            <span>Equità PC / Mobile</span>
-                            <span>+100 pt × Combo</span>
-                        </div>
-                    </div>
+            <div class="grid grid-cols-3 gap-3 mb-10 text-center">
+                <div class="glass-panel rounded-xl py-3 px-2">
+                    <span class="block font-arcade text-lg font-black text-cyan-300">15 s</span>
+                    <span class="text-[11px] text-slate-400">per livello</span>
                 </div>
-
-                <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col border-amber-400/45">
-                    <div class="relative h-52 bg-[#060612] border-b border-amber-400/35">
-                        <canvas id="previewCanvas3"></canvas>
-                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-amber-400/60 font-arcade text-[10px] font-bold text-amber-300">
-                            BONUS IN PROGRESSIONE
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-arcade text-base font-bold text-white mb-1.5">Bonus in progressione (PULSAR · SUPERNOVA · BLACK HOLE)</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Raccogli in ordine sparso le 9 capsule lettera <code>S-U-P-E-R-N-O-V-A</code> per scatenare <strong>12 secondi</strong> di <strong>moltiplicatore x12</strong>, <strong>scudo</strong> e <strong>2,5 s di invulnerabilità</strong>, <strong>magnetismo nuclei</strong>, <strong>+2500 × Lv pt</strong> e <strong>+15 Nuclei</strong>! (PULSAR dura 8 secondi.)
-                            </p>
-                        </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-arcade text-amber-400">
-                            <span>x12 + Scudo</span>
-                            <span>Tema Musicale 12s</span>
-                        </div>
-                    </div>
+                <div class="glass-panel rounded-xl py-3 px-2">
+                    <span class="block font-arcade text-lg font-black text-amber-300">3</span>
+                    <span class="text-[11px] text-slate-400">parole bonus</span>
                 </div>
+                <div class="glass-panel rounded-xl py-3 px-2">
+                    <span class="block font-arcade text-lg font-black text-pink-300">4</span>
+                    <span class="text-[11px] text-slate-400">navicelle</span>
+                </div>
+            </div>
 
-                <div class="glass-panel rounded-3xl overflow-hidden hover-lift flex flex-col border-pink-500/35">
-                    <div class="relative h-52 bg-[#060612] border-b border-pink-500/30">
-                        <canvas id="previewCanvas2"></canvas>
-                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-slate-950/85 border border-pink-500/60 font-arcade text-[10px] font-bold text-pink-300">
-                            ENDGAME LV. 25+
-                        </span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="font-arcade text-base font-bold text-white mb-1.5">Laser Incrociati &amp; Droni d'Élite</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed">
-                                Salendo di livello compaiono <strong>barriere oscillanti</strong>, <strong>laser multipli incrociati</strong>, <strong>droni d'élite viola</strong> e capsule lettere sempre più rapide da intercettare.
-                            </p>
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-pink-500/30" style="background-image: repeating-linear-gradient(to bottom, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 4px);">
+                <ol class="relative before:absolute before:left-[15px] sm:before:left-[27px] before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-cyan-400 before:via-pink-500 before:to-amber-300">
+                    <li class="relative pl-10 sm:pl-14 pb-9 last:pb-0">
+                        <span class="absolute left-[9px] sm:left-[21px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-pink-400 shadow-[0_0_12px_#ff007f]"></span>
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                            <span class="font-arcade text-xs font-black text-cyan-300 tracking-widest">LV 01</span>
+                            <span class="font-mono text-[11px] text-slate-500">00:00</span>
                         </div>
-                        <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-arcade text-pink-400">
-                            <span>Preavviso Olografico</span>
-                            <span>Sfida Infinita</span>
+                        <h3 class="font-arcade text-base sm:text-lg font-bold text-white">Si parte</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-1">Barriere e laser da subito. Dopo pochi secondi compaiono i primi droni. La parola bonus è <strong>PULSAR</strong> (6 lettere).</p>
+                    </li>
+                    <li class="relative pl-10 sm:pl-14 pb-9 last:pb-0">
+                        <span class="absolute left-[9px] sm:left-[21px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-pink-400 shadow-[0_0_12px_#ff007f]"></span>
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                            <span class="font-arcade text-xs font-black text-cyan-300 tracking-widest">LV 04</span>
+                            <span class="font-mono text-[11px] text-slate-500">00:45</span>
                         </div>
-                    </div>
+                        <h3 class="font-arcade text-base sm:text-lg font-bold text-white">Droni inseguitori</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-1">I droni a losanga ti inseguono per <strong>2 secondi</strong>, poi proseguono in linea retta.</p>
+                    </li>
+                    <li class="relative pl-10 sm:pl-14 pb-9 last:pb-0">
+                        <span class="absolute left-[9px] sm:left-[21px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-pink-400 shadow-[0_0_12px_#ff007f]"></span>
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                            <span class="font-arcade text-xs font-black text-cyan-300 tracking-widest">LV 06</span>
+                            <span class="font-mono text-[11px] text-slate-500">01:15</span>
+                        </div>
+                        <h3 class="font-arcade text-base sm:text-lg font-bold text-white">Barriere oscillanti</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-1">Alcune barriere iniziano a muoversi lateralmente. La probabilità cresce con il livello.</p>
+                    </li>
+                    <li class="relative pl-10 sm:pl-14 pb-9 last:pb-0">
+                        <span class="absolute left-[9px] sm:left-[21px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-pink-400 shadow-[0_0_12px_#ff007f]"></span>
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                            <span class="font-arcade text-xs font-black text-cyan-300 tracking-widest">LV 08</span>
+                            <span class="font-mono text-[11px] text-slate-500">01:45</span>
+                        </div>
+                        <h3 class="font-arcade text-base sm:text-lg font-bold text-white">Inseguimento più lungo</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-1">I droni inseguono per <strong>3 secondi</strong>.</p>
+                    </li>
+                    <li class="relative pl-10 sm:pl-14 pb-9 last:pb-0">
+                        <span class="absolute left-[9px] sm:left-[21px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-pink-400 shadow-[0_0_12px_#ff007f]"></span>
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                            <span class="font-arcade text-xs font-black text-cyan-300 tracking-widest">LV 09</span>
+                            <span class="font-mono text-[11px] text-slate-500">02:00</span>
+                        </div>
+                        <h3 class="font-arcade text-base sm:text-lg font-bold text-white">Inseguimento senza limiti</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-1">Dal livello 9 i droni inseguono senza un tempo massimo: sfuggirli diventa più difficile.</p>
+                    </li>
+                    <li class="relative pl-10 sm:pl-14 pb-9 last:pb-0">
+                        <span class="absolute left-[9px] sm:left-[21px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-pink-400 shadow-[0_0_12px_#ff007f]"></span>
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                            <span class="font-arcade text-xs font-black text-cyan-300 tracking-widest">LV 10</span>
+                            <span class="font-mono text-[11px] text-slate-500">02:15</span>
+                        </div>
+                        <h3 class="font-arcade text-base sm:text-lg font-bold text-white">Laser doppi &amp; SUPERNOVA</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-1">Compaiono coppie di laser. La parola bonus diventa <strong>SUPERNOVA</strong> (9 lettere).</p>
+                    </li>
+                    <li class="relative pl-10 sm:pl-14 pb-9 last:pb-0">
+                        <span class="absolute left-[9px] sm:left-[21px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-pink-400 shadow-[0_0_12px_#ff007f]"></span>
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                            <span class="font-arcade text-xs font-black text-cyan-300 tracking-widest">LV 12</span>
+                            <span class="font-mono text-[11px] text-slate-500">02:45</span>
+                        </div>
+                        <h3 class="font-arcade text-base sm:text-lg font-bold text-white">Droni élite</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-1">Droni viola, più veloci e più resistenti nel tempo di vita. Compaiono in una parte dei lanci.</p>
+                    </li>
+                    <li class="relative pl-10 sm:pl-14 pb-9 last:pb-0">
+                        <span class="absolute left-[9px] sm:left-[21px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-950 border-2 border-pink-400 shadow-[0_0_12px_#ff007f]"></span>
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
+                            <span class="font-arcade text-xs font-black text-cyan-300 tracking-widest">LV 20</span>
+                            <span class="font-mono text-[11px] text-slate-500">04:45</span>
+                        </div>
+                        <h3 class="font-arcade text-base sm:text-lg font-bold text-white">BLACK HOLE</h3>
+                        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mt-1">La parola diventa <strong>BLACK HOLE</strong> (9 lettere), con un magnete più ampio.</p>
+                    </li>
+                </ol>
+
+                <div class="mt-10 pt-6 border-t border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <strong class="text-amber-300 font-arcade">Nella stessa partita</strong><br>
+                    Completare un bonus fa salire di grado la parola: PULSAR → SUPERNOVA → BLACK HOLE. Dal livello 20 la sfida continua, con velocità e lanci che crescono fino a un limite massimo.
                 </div>
             </div>
         </div>
@@ -618,7 +605,7 @@
                             INSTALLA NEON DODGE SUL CELLULARE
                         </h3>
                         <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                            La versione <strong>v0.52</strong> supporta l'installazione diretta su smartphone a schermo intero senza barra del browser, con comandi ottimizzati per <strong>destrorsi e mancini</strong>:
+                            La versione <strong>v0.54</strong> supporta l'installazione diretta su smartphone a schermo intero senza barra del browser, con comandi ottimizzati per <strong>destrorsi e mancini</strong>:
                         </p>
                         <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-300">
                             <li><strong class="text-cyan-300">&#9656; Android (Chrome):</strong> Apri il gioco, tocca il menu <strong>&#8942;</strong> in alto a destra e seleziona <strong>"Installa app"</strong> o <strong>"Aggiungi a schermata Home"</strong>.</li>
@@ -723,14 +710,14 @@
                     NEON <span class="text-cyan-400">DODGE</span> // OVERDRIVE
                 </div>
                 <p class="text-xs text-slate-400 mt-1">
-                    &copy; 2026 AlbiCash &bull; NEON DODGE // OVERDRIVE v0.52 &bull; Tutti i diritti riservati.
+                    &copy; 2026 AlbiCash &bull; NEON DODGE // OVERDRIVE v0.54 &bull; Tutti i diritti riservati.
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-arcade font-bold uppercase">
                 <a href="#top" class="text-slate-400 hover:text-cyan-400 transition">Inizio</a>
                 <a href="#novita" class="text-slate-400 hover:text-pink-400 transition">Novità</a>
-                <a href="#tutorial" class="text-slate-400 hover:text-cyan-400 transition">Tutorial</a>
+                <a href="#come-si-gioca" class="text-slate-400 hover:text-cyan-400 transition">Come si gioca</a>
                 <a href="#hangar" class="text-slate-400 hover:text-cyan-400 transition">Hangar</a>
                 <a href="#info-app" class="text-slate-400 hover:text-cyan-400 transition">&#128241; Installa</a>
                 <a href="#supporta" class="text-amber-300 hover:text-amber-200 transition">&#9749; Caffè</a>
@@ -741,7 +728,7 @@
         </div>
     </footer>
 
-    <!-- ==================== JAVASCRIPT: PARALLASSE, TUTORIAL & ANTEPRIME ==================== -->
+    <!-- ==================== JAVASCRIPT: PARALLASSE & ANTEPRIME ==================== -->
     <script>
     (() => {
         'use strict';
@@ -812,611 +799,6 @@
         }
         requestAnimationFrame(drawStarfield);
 
-        /* B. SIMULATORE DI VOLO INTERATTIVO GUIDATO (5 STEP) */
-        const tutCanvas = document.getElementById('tutorialCanvas');
-        const tCtx = tutCanvas.getContext('2d');
-        const tutTabs = document.querySelectorAll('.tut-tab');
-        const tutHudBadge = document.getElementById('tut-hud-badge');
-        const tutGoalBadge = document.getElementById('tut-goal-badge');
-        const tutTag = document.getElementById('tut-tag');
-        const tutTitle = document.getElementById('tut-title');
-        const tutDesc = document.getElementById('tut-desc');
-        const tutCtrlDesk = document.getElementById('tut-ctrl-desk');
-        const tutCtrlMob = document.getElementById('tut-ctrl-mob');
-        const tutDashBtn = document.getElementById('tut-dash-btn');
-        const tutSupernovaTracker = document.getElementById('tut-supernova-tracker');
-        const tutMissingSlots = document.querySelectorAll('#tut-supernova-tracker [data-missing]');
-
-        const TUTORIAL_STEPS = [
-            {
-                tag: 'Step 1 • Controlli & Precisione',
-                title: 'Movimento & Nucleo Hitbox',
-                desc: 'Muovi la navicella nell\'arena di prova. Osserva il <strong>piccolo nucleo bianco centrale</strong>: in NEON DODGE solo quel punto centrale subisce collisioni, permettendoti schivate millimetriche!',
-                desk: 'Muovi il mouse dentro il riquadro o usa WASD / Frecce',
-                mob: 'Tocca e trascina il dito nell\'arena',
-                goal: 'Muovi la navicella per esplorare l\'arena'
-            },
-            {
-                tag: 'Step 2 • Rischio & Ricompensa',
-                title: 'Schivata & Bonus Graze (+150)',
-                desc: 'Avvicinati alla barriera al plasma senza toccare il nucleo bianco centrale: sfiorandola attiverai il <strong>GRAZE (+150 pt)</strong> e accelererai la ricarica del tuo Dash!',
-                desk: 'Sfiora la barriera rosa passando vicino al bordo',
-                mob: 'Passa vicino alla barriera senza colpirla',
-                goal: 'Esegui almeno 1 sfioramento (GRAZE)'
-            },
-            {
-                tag: 'Step 3 • Evasione Istantanea',
-                title: 'Dash Invulnerabile',
-                desc: 'Premi <strong>SPAZIO</strong>, fai <strong>Click</strong> nell\'arena o tocca il pulsante <strong>DASH</strong> per scattare ad alta velocità diventando <strong>completamente invulnerabile</strong> attraverso le barriere!',
-                desk: 'Premi SPAZIO o clicca nell\'arena per scattare',
-                mob: 'Tocca il pulsante DASH o fai doppio tap',
-                goal: 'Attiva il Dash per attraversare la barriera'
-            },
-            {
-                tag: 'Step 4 • Moltiplicatore Massimo',
-                title: 'Nuclei & Overdrive x12',
-                desc: 'Raccogli i <strong>3 Nuclei Dorati</strong> nell\'arena di prova: al massimo della carica si attiva la modalità <strong>OVERDRIVE</strong>, che ti rende invulnerabile e polverizza gli ostacoli!',
-                desk: 'Raccogli tutti e 3 i Nuclei dorati',
-                mob: 'Guida la navicella sui 3 Nuclei dorati',
-                goal: 'Raccogli 3 Nuclei per attivare Overdrive'
-            },
-            {
-                tag: 'Step 5 • Bonus in progressione',
-                title: 'Bonus in progressione: SUPERNOVA (12s)',
-                desc: 'Esempio con <strong>SUPERNOVA</strong> (secondo bonus): completa le 9 capsule in ordine sparso! Ogni bonus completato sblocca la parola successiva: PULSAR, SUPERNOVA, BLACK HOLE. Raccogli le ultime 3 lettere (<strong>O - V - A</strong>) per scatenare <strong>12 secondi</strong> con <strong>moltiplicatore x12</strong>, <strong>scudo</strong>, <strong>2,5 s di invulnerabilità</strong>, <strong>magnetismo nuclei</strong>, +15 Nuclei e musica bonus! L'<strong>immunità ai laser</strong> arriva invece con l'Overdrive, al moltiplicatore x12 raccogliendo Nuclei.',
-                desk: 'Raccogli le ultime 3 capsule lettera (O, V, A)',
-                mob: 'Passa sopra le capsule O, V e A nell\'arena',
-                goal: 'Completa SUPERNOVA (6/9)'
-            }
-        ];
-
-        let currentStep = 0;
-        let tW = 0, tH = 0;
-        const tPlayer = {
-            x: 150, y: 180, targetX: null, targetY: null,
-            dashTimer: 0, dashCd: 0, vx: 0, vy: 0,
-            trail: [], overdriveTimer: 0, supernovaTimer: 0
-        };
-        const tKeys = {};
-        let tObstacles = [];
-        let tCores = [];
-        let tLetters = [];
-        let tShockwaves = [];
-        let tFloats = [];
-        let tParticles = [];
-        let tStepDone = false;
-        let tCoresCollected = 0;
-        let tLettersCollected = 0;
-
-        function resizeTutCanvas() {
-            const rect = tutCanvas.parentElement.getBoundingClientRect();
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            tW = rect.width;
-            tH = rect.height;
-            tutCanvas.width = tW * dpr;
-            tutCanvas.height = tH * dpr;
-            tCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        window.addEventListener('resize', resizeTutCanvas);
-
-        function addTutFloat(x, y, text, color) {
-            tFloats.push({ x, y, text, color, life: 1.15 });
-        }
-
-        function spawnTutBurst(x, y, color, count = 12) {
-            for (let i = 0; i < count; i++) {
-                const a = Math.random() * Math.PI * 2;
-                const s = 50 + Math.random() * 160;
-                tParticles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, life: 0.45 });
-            }
-        }
-
-        function loadTutorialStep(idx) {
-            currentStep = (idx + TUTORIAL_STEPS.length) % TUTORIAL_STEPS.length;
-            const info = TUTORIAL_STEPS[currentStep];
-
-            tutTabs.forEach((btn, i) => {
-                if (i === currentStep) {
-                    btn.className = 'tut-tab py-2 px-1 sm:px-2 rounded-xl font-arcade text-[9px] sm:text-xs font-bold uppercase border border-cyan-400 bg-cyan-500/20 text-cyan-300 shadow-[0_0_12px_rgba(0,243,255,0.3)] cursor-pointer';
-                } else {
-                    btn.className = 'tut-tab py-2 px-1 sm:px-2 rounded-xl font-arcade text-[9px] sm:text-xs font-bold uppercase border border-slate-800 bg-slate-950/70 text-slate-400 hover:text-white cursor-pointer';
-                }
-            });
-
-            tutHudBadge.textContent = `STEP ${currentStep + 1} / 5`;
-            tutGoalBadge.textContent = info.goal;
-            tutGoalBadge.className = 'px-2.5 py-1 rounded-lg bg-slate-950/85 border border-amber-400/40 font-arcade text-[10px] sm:text-xs font-bold text-amber-300 truncate';
-            tutTag.textContent = info.tag;
-            tutTitle.textContent = info.title;
-            tutDesc.innerHTML = info.desc;
-            tutCtrlDesk.textContent = info.desk;
-            tutCtrlMob.textContent = info.mob;
-
-            tutDashBtn.classList.toggle('hidden', currentStep !== 2);
-            tutSupernovaTracker.classList.toggle('hidden', currentStep !== 4);
-            tutMissingSlots.forEach(s => {
-                s.className = 'tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-slate-800 text-slate-400';
-            });
-
-            resizeTutCanvas();
-            tPlayer.x = tW * 0.5;
-            tPlayer.y = tH * 0.68;
-            tPlayer.targetX = null;
-            tPlayer.targetY = null;
-            tPlayer.dashTimer = 0;
-            tPlayer.dashCd = 0;
-            tPlayer.overdriveTimer = 0;
-            tPlayer.supernovaTimer = 0;
-            tPlayer.trail = [];
-            tObstacles = [];
-            tCores = [];
-            tLetters = [];
-            tShockwaves = [];
-            tFloats = [];
-            tParticles = [];
-            tStepDone = false;
-            tCoresCollected = 0;
-            tLettersCollected = 0;
-
-            if (currentStep === 1) {
-                tObstacles.push({ x: tW * 0.25, y: 40, w: tW * 0.5, h: 16, vy: 85, grazed: false });
-            } else if (currentStep === 2) {
-                tObstacles.push({ x: 20, y: tH * 0.44, w: tW - 40, h: 18, vy: 0, grazed: false });
-            } else if (currentStep === 3) {
-                tCores = [
-                    { x: tW * 0.25, y: tH * 0.35, r: 11 },
-                    { x: tW * 0.50, y: tH * 0.25, r: 11 },
-                    { x: tW * 0.75, y: tH * 0.35, r: 11 }
-                ];
-                tObstacles.push({ x: tW * 0.32, y: tH * 0.52, w: tW * 0.36, h: 15, vy: 0, grazed: false });
-            } else if (currentStep === 4) {
-                tLetters = [
-                    { char: 'O', x: tW * 0.24, y: tH * 0.34, r: 15 },
-                    { char: 'V', x: tW * 0.50, y: tH * 0.26, r: 15 },
-                    { char: 'A', x: tW * 0.76, y: tH * 0.34, r: 15 }
-                ];
-                tObstacles.push(
-                    { x: tW * 0.14, y: tH * 0.50, w: tW * 0.26, h: 14, vy: 0, grazed: false },
-                    { x: tW * 0.60, y: tH * 0.50, w: tW * 0.26, h: 14, vy: 0, grazed: false }
-                );
-            }
-        }
-
-        function markStepCompleted(msg) {
-            if (tStepDone) return;
-            tStepDone = true;
-            tutGoalBadge.textContent = msg;
-            tutGoalBadge.className = 'px-2.5 py-1 rounded-lg bg-emerald-950/90 border border-emerald-400 font-arcade text-[10px] sm:text-xs font-bold text-emerald-300';
-        }
-
-        function triggerTutDash() {
-            if (tPlayer.dashCd > 0 || tPlayer.dashTimer > 0) return;
-            tPlayer.dashTimer = 0.28;
-            tPlayer.dashCd = 1.2;
-            tPlayer.vy = -620;
-            tPlayer.vx = 0;
-            spawnTutBurst(tPlayer.x, tPlayer.y, '#00f3ff', 14);
-            addTutFloat(tPlayer.x, tPlayer.y - 20, 'DASH INVULNERABILE!', '#00f3ff');
-            if (currentStep === 2) {
-                markStepCompleted('✓ DASH ESEGUITO!');
-            }
-        }
-
-        tutTabs.forEach(btn => {
-            btn.addEventListener('click', () => loadTutorialStep(Number(btn.dataset.step)));
-        });
-        document.getElementById('tut-prev-btn').addEventListener('click', () => loadTutorialStep(currentStep - 1));
-        document.getElementById('tut-next-btn').addEventListener('click', () => loadTutorialStep(currentStep + 1));
-        document.getElementById('tut-reset-btn').addEventListener('click', () => loadTutorialStep(currentStep));
-        tutDashBtn.addEventListener('click', (e) => { e.stopPropagation(); triggerTutDash(); });
-
-        function setTutPointer(clientX, clientY) {
-            const rect = tutCanvas.getBoundingClientRect();
-            tPlayer.targetX = clientX - rect.left;
-            tPlayer.targetY = clientY - rect.top;
-            if (currentStep === 0) markStepCompleted('✓ CONTROLLI VERIFICATI!');
-        }
-
-        tutCanvas.addEventListener('mousemove', (e) => setTutPointer(e.clientX, e.clientY));
-        tutCanvas.addEventListener('mousedown', (e) => {
-            setTutPointer(e.clientX, e.clientY);
-            if (currentStep === 2) triggerTutDash();
-        });
-        tutCanvas.addEventListener('touchstart', (e) => {
-            if (e.touches.length > 0) {
-                const t = e.touches[0];
-                setTutPointer(t.clientX, t.clientY);
-            }
-        }, { passive: true });
-        tutCanvas.addEventListener('touchmove', (e) => {
-            if (e.touches.length > 0) {
-                e.preventDefault();
-                const t = e.touches[0];
-                setTutPointer(t.clientX, t.clientY);
-            }
-        }, { passive: false });
-
-        window.addEventListener('keydown', (e) => {
-            tKeys[e.code] = true;
-            if (e.code === 'Space' && document.activeElement === document.body) {
-                const rect = tutCanvas.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom > 0 && currentStep === 2) {
-                    e.preventDefault();
-                    triggerTutDash();
-                }
-            }
-        });
-        window.addEventListener('keyup', (e) => { tKeys[e.code] = false; });
-
-        function updateAndDrawTutorial(dt) {
-            if (tPlayer.dashCd > 0) tPlayer.dashCd = Math.max(0, tPlayer.dashCd - dt);
-            if (tPlayer.overdriveTimer > 0) tPlayer.overdriveTimer = Math.max(0, tPlayer.overdriveTimer - dt);
-            if (tPlayer.supernovaTimer > 0) tPlayer.supernovaTimer = Math.max(0, tPlayer.supernovaTimer - dt);
-
-            if (tPlayer.dashTimer > 0) {
-                tPlayer.dashTimer -= dt;
-                tPlayer.x += tPlayer.vx * dt;
-                tPlayer.y += tPlayer.vy * dt;
-            } else {
-                let kx = 0, ky = 0;
-                if (tKeys['ArrowLeft'] || tKeys['KeyA']) kx -= 1;
-                if (tKeys['ArrowRight'] || tKeys['KeyD']) kx += 1;
-                if (tKeys['ArrowUp'] || tKeys['KeyW']) ky -= 1;
-                if (tKeys['ArrowDown'] || tKeys['KeyS']) ky += 1;
-
-                if (kx !== 0 || ky !== 0) {
-                    tPlayer.targetX = null;
-                    const len = Math.hypot(kx, ky);
-                    tPlayer.x += (kx / len) * 320 * dt;
-                    tPlayer.y += (ky / len) * 320 * dt;
-                    if (currentStep === 0) markStepCompleted('✓ CONTROLLI VERIFICATI!');
-                } else if (tPlayer.targetX !== null && tPlayer.targetY !== null) {
-                    const dx = tPlayer.targetX - tPlayer.x;
-                    const dy = tPlayer.targetY - tPlayer.y;
-                    const d = Math.hypot(dx, dy);
-                    if (d > 1) {
-                        const s = Math.min(d, d * 12 * dt + 90 * dt);
-                        tPlayer.x += (dx / d) * s;
-                        tPlayer.y += (dy / d) * s;
-                    }
-                }
-            }
-
-            tPlayer.x = Math.max(20, Math.min(tW - 20, tPlayer.x));
-            tPlayer.y = Math.max(44, Math.min(tH - 20, tPlayer.y));
-            tPlayer.trail.push({ x: tPlayer.x, y: tPlayer.y, life: 0.22 });
-            for (let i = tPlayer.trail.length - 1; i >= 0; i--) {
-                tPlayer.trail[i].life -= dt;
-                if (tPlayer.trail[i].life <= 0) tPlayer.trail.splice(i, 1);
-            }
-
-            for (let i = tObstacles.length - 1; i >= 0; i--) {
-                const b = tObstacles[i];
-                if (b.vy !== 0) {
-                    b.y += b.vy * dt;
-                    if (b.y > tH + 20) {
-                        b.y = -20;
-                        b.grazed = false;
-                    }
-                }
-
-                const cx = Math.max(b.x, Math.min(tPlayer.x, b.x + b.w));
-                const cy = Math.max(b.y, Math.min(tPlayer.y, b.y + b.h));
-                const dist = Math.hypot(tPlayer.x - cx, tPlayer.y - cy);
-
-                if (dist < 6) {
-                    if (tPlayer.overdriveTimer > 0 || tPlayer.supernovaTimer > 0) {
-                        spawnTutBurst(cx, cy, '#ffd700', 18);
-                        addTutFloat(cx, cy - 10, 'OSTACOLO DISTRUTTO!', '#ffd700');
-                        tObstacles.splice(i, 1);
-                        continue;
-                    } else if (tPlayer.dashTimer <= 0) {
-                        spawnTutBurst(tPlayer.x, tPlayer.y, '#ff007f', 12);
-                        addTutFloat(tPlayer.x, tPlayer.y - 20, 'IMPATTO! RIPROVA', '#ff007f');
-                        tPlayer.x = tW * 0.5;
-                        tPlayer.y = tH * 0.74;
-                        tPlayer.targetX = null;
-                    }
-                } else if (!b.grazed && dist < 34) {
-                    b.grazed = true;
-                    addTutFloat(tPlayer.x, tPlayer.y - 24, '+150 GRAZE!', '#38bdf8');
-                    spawnTutBurst(cx, cy, '#38bdf8', 8);
-                    if (currentStep === 1) markStepCompleted('✓ GRAZE RIUSCITO!');
-                }
-            }
-
-            for (let i = tCores.length - 1; i >= 0; i--) {
-                const c = tCores[i];
-                if (Math.hypot(tPlayer.x - c.x, tPlayer.y - c.y) < 24) {
-                    tCoresCollected++;
-                    spawnTutBurst(c.x, c.y, '#ffd700', 14);
-                    tCores.splice(i, 1);
-                    if (tCoresCollected >= 3) {
-                        tPlayer.overdriveTimer = 5.0;
-                        addTutFloat(tPlayer.x, tPlayer.y - 28, 'OVERDRIVE x12 ATTIVO!', '#ffd700');
-                        markStepCompleted('✓ OVERDRIVE ATTIVATO!');
-                    } else {
-                        addTutFloat(c.x, c.y - 16, `NUCLEO ${tCoresCollected}/3`, '#ffd700');
-                    }
-                }
-            }
-
-            for (let i = tLetters.length - 1; i >= 0; i--) {
-                const lt = tLetters[i];
-                if (Math.hypot(tPlayer.x - lt.x, tPlayer.y - lt.y) < 28) {
-                    if (tutMissingSlots[tLettersCollected]) {
-                        tutMissingSlots[tLettersCollected].className = 'tut-c-slot px-1.5 py-0.5 rounded text-[10px] font-arcade font-black bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950';
-                    }
-                    tLettersCollected++;
-                    spawnTutBurst(lt.x, lt.y, '#00f3ff', 14);
-                    tLetters.splice(i, 1);
-
-                    if (tLettersCollected >= 3) {
-                        tPlayer.supernovaTimer = 12.0;
-                        tObstacles.forEach(ob => spawnTutBurst(ob.x + ob.w * 0.5, ob.y + ob.h * 0.5, '#ffd700', 12));
-                        tObstacles = [];
-                        tShockwaves.push({ x: tPlayer.x, y: tPlayer.y, r: 10, maxR: Math.hypot(tW, tH), life: 0.85, maxLife: 0.85 });
-                        spawnTutBurst(tPlayer.x, tPlayer.y, '#ffd700', 28);
-                        addTutFloat(tW * 0.5, tH * 0.35, 'SUPERNOVA BONUS (12s)!', '#ffd700');
-                        markStepCompleted('✓ SUPERNOVA COMPLETATO!');
-                    } else {
-                        tutGoalBadge.textContent = `Completa SUPERNOVA (${6 + tLettersCollected}/9)`;
-                        addTutFloat(lt.x, lt.y - 18, `LETTERA [${lt.char}]! (${6 + tLettersCollected}/9)`, '#00f3ff');
-                    }
-                }
-            }
-
-            for (let i = tShockwaves.length - 1; i >= 0; i--) {
-                const sw = tShockwaves[i];
-                sw.life -= dt;
-                sw.r = 10 + (1 - Math.max(0, sw.life / sw.maxLife)) * sw.maxR;
-                if (sw.life <= 0) tShockwaves.splice(i, 1);
-            }
-
-            for (let i = tParticles.length - 1; i >= 0; i--) {
-                const p = tParticles[i];
-                p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
-                if (p.life <= 0) tParticles.splice(i, 1);
-            }
-            for (let i = tFloats.length - 1; i >= 0; i--) {
-                const f = tFloats[i];
-                f.y -= 34 * dt; f.life -= dt;
-                if (f.life <= 0) tFloats.splice(i, 1);
-            }
-
-            tCtx.fillStyle = tPlayer.supernovaTimer > 0 ? '#110a22' : '#060612';
-            tCtx.fillRect(0, 0, tW, tH);
-
-            tCtx.strokeStyle = (tPlayer.overdriveTimer > 0 || tPlayer.supernovaTimer > 0) ? 'rgba(255,215,0,0.16)' : 'rgba(0,243,255,0.08)';
-            tCtx.lineWidth = 1;
-            for (let x = 0; x < tW; x += 36) {
-                tCtx.beginPath(); tCtx.moveTo(x, 0); tCtx.lineTo(x, tH); tCtx.stroke();
-            }
-            for (let y = 0; y < tH; y += 36) {
-                tCtx.beginPath(); tCtx.moveTo(0, y); tCtx.lineTo(tW, y); tCtx.stroke();
-            }
-
-            for (const sw of tShockwaves) {
-                tCtx.save();
-                tCtx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
-                tCtx.strokeStyle = '#ffd700';
-                tCtx.lineWidth = 5;
-                tCtx.beginPath(); tCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2); tCtx.stroke();
-                tCtx.restore();
-            }
-
-            for (const b of tObstacles) {
-                tCtx.shadowBlur = 14;
-                tCtx.shadowColor = '#ff007f';
-                tCtx.fillStyle = '#ff007f';
-                tCtx.fillRect(b.x, b.y, b.w, b.h);
-                tCtx.fillStyle = 'rgba(255,255,255,0.6)';
-                tCtx.fillRect(b.x + 3, b.y + 4, b.w - 6, 4);
-                tCtx.shadowBlur = 0;
-
-                if (currentStep === 1) {
-                    tCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
-                    tCtx.setLineDash([5, 5]);
-                    tCtx.strokeRect(b.x - 24, b.y - 24, b.w + 48, b.h + 48);
-                    tCtx.setLineDash([]);
-                }
-            }
-
-            for (const c of tCores) {
-                tCtx.shadowBlur = 14;
-                tCtx.shadowColor = '#ffd700';
-                tCtx.fillStyle = '#ffd700';
-                tCtx.beginPath(); tCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2); tCtx.fill();
-                tCtx.fillStyle = '#fff';
-                tCtx.beginPath(); tCtx.arc(c.x - 2, c.y - 2, 3.5, 0, Math.PI * 2); tCtx.fill();
-                tCtx.shadowBlur = 0;
-            }
-
-            for (const lt of tLetters) {
-                tCtx.save();
-                tCtx.shadowBlur = 14;
-                tCtx.shadowColor = '#00f3ff';
-                tCtx.fillStyle = 'rgba(10, 18, 40, 0.92)';
-                tCtx.strokeStyle = '#ffd700';
-                tCtx.lineWidth = 2.5;
-                tCtx.beginPath(); tCtx.arc(lt.x, lt.y, lt.r, 0, Math.PI * 2); tCtx.fill(); tCtx.stroke();
-                tCtx.fillStyle = '#ffffff';
-                tCtx.font = 'bold 14px "Orbitron", sans-serif';
-                tCtx.textAlign = 'center';
-                tCtx.textBaseline = 'middle';
-                tCtx.fillText(lt.char, lt.x, lt.y + 1);
-                tCtx.restore();
-            }
-
-            const pCol = (tPlayer.overdriveTimer > 0 || tPlayer.supernovaTimer > 0) ? '#ffd700' : '#00f3ff';
-            for (const tr of tPlayer.trail) {
-                tCtx.fillStyle = pCol;
-                tCtx.globalAlpha = Math.max(0, tr.life * 1.5);
-                tCtx.beginPath(); tCtx.arc(tr.x, tr.y, 7, 0, Math.PI * 2); tCtx.fill();
-            }
-            tCtx.globalAlpha = 1;
-
-            tCtx.save();
-            tCtx.translate(tPlayer.x, tPlayer.y);
-            if (tPlayer.dashTimer > 0) tCtx.globalAlpha = 0.6;
-            tCtx.shadowBlur = 18;
-            tCtx.shadowColor = pCol;
-            tCtx.strokeStyle = pCol;
-            tCtx.fillStyle = 'rgba(10, 15, 30, 0.9)';
-            tCtx.lineWidth = 2.5;
-            tCtx.beginPath();
-            tCtx.arc(0, 0, 16, 0, Math.PI * 2);
-            tCtx.fill();
-            tCtx.stroke();
-
-            tCtx.fillStyle = '#ffffff';
-            tCtx.beginPath();
-            tCtx.arc(0, 0, 6, 0, Math.PI * 2);
-            tCtx.fill();
-
-            if (tPlayer.supernovaTimer > 0) {
-                tCtx.strokeStyle = '#ffd700';
-                tCtx.lineWidth = 2;
-                tCtx.setLineDash([6, 4]);
-                tCtx.beginPath();
-                tCtx.arc(0, 0, 26, 0, Math.PI * 2);
-                tCtx.stroke();
-                tCtx.setLineDash([]);
-            }
-
-            if (currentStep === 0) {
-                tCtx.strokeStyle = 'rgba(255,255,255,0.65)';
-                tCtx.lineWidth = 1;
-                tCtx.beginPath();
-                tCtx.arc(0, 0, 10, 0, Math.PI * 2);
-                tCtx.stroke();
-            }
-            tCtx.restore();
-
-            for (const p of tParticles) {
-                tCtx.fillStyle = p.color;
-                tCtx.globalAlpha = Math.max(0, p.life * 2);
-                tCtx.fillRect(p.x - 2, p.y - 2, 4, 4);
-            }
-            tCtx.globalAlpha = 1;
-
-            for (const f of tFloats) {
-                tCtx.fillStyle = f.color;
-                tCtx.globalAlpha = Math.max(0, f.life);
-                tCtx.font = 'bold 12px "Orbitron", sans-serif';
-                tCtx.textAlign = 'center';
-                tCtx.fillText(f.text, f.x, f.y);
-            }
-            tCtx.globalAlpha = 1;
-        }
-
-        loadTutorialStep(0);
-
-        /* C. 3 MINI-CANVAS ANIMATI PER LA GALLERIA SCHERMATE */
-        const prev1 = document.getElementById('previewCanvas1');
-        const prev2 = document.getElementById('previewCanvas2');
-        const prev3 = document.getElementById('previewCanvas3');
-        const c1 = prev1.getContext('2d');
-        const c2 = prev2.getContext('2d');
-        const c3 = prev3.getContext('2d');
-
-        function sizePreviewCanvases() {
-            [prev1, prev2, prev3].forEach(cv => {
-                const r = cv.parentElement.getBoundingClientRect();
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                cv.width = r.width * dpr;
-                cv.height = r.height * dpr;
-                cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
-            });
-        }
-        window.addEventListener('resize', sizePreviewCanvases);
-        sizePreviewCanvases();
-
-        function drawMiniGrid(ctx, w, h, offset, color) {
-            ctx.fillStyle = '#060612';
-            ctx.fillRect(0, 0, w, h);
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 1;
-            const step = 32;
-            for (let x = 0; x < w; x += step) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-            }
-            for (let y = (offset % step) - step; y < h; y += step) {
-                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-            }
-        }
-
-        function renderPreviews(tSec) {
-            const w1 = prev1.parentElement.clientWidth, h1 = prev1.parentElement.clientHeight;
-            drawMiniGrid(c1, w1, h1, tSec * 70, 'rgba(0,243,255,0.12)');
-            const railPad = Math.max(18, w1 * 0.14);
-            c1.strokeStyle = 'rgba(0,243,255,0.55)';
-            c1.lineWidth = 2;
-            c1.beginPath();
-            c1.moveTo(railPad, 0); c1.lineTo(railPad, h1);
-            c1.moveTo(w1 - railPad, 0); c1.lineTo(w1 - railPad, h1);
-            c1.stroke();
-
-            const barY1 = ((tSec * 85) % (h1 + 30)) - 15;
-            c1.fillStyle = '#ff007f';
-            c1.fillRect(railPad + 16, barY1, (w1 - railPad * 2) * 0.55, 11);
-            c1.fillStyle = '#ffd700';
-            c1.beginPath();
-            c1.arc(w1 * 0.65, ((tSec * 65 + 70) % (h1 + 20)) - 10, 7, 0, Math.PI * 2);
-            c1.fill();
-            const px1 = w1 * 0.48 + Math.sin(tSec * 2.2) * 34;
-            c1.strokeStyle = '#00f3ff'; c1.lineWidth = 2;
-            c1.beginPath(); c1.arc(px1, h1 * 0.72, 12, 0, Math.PI * 2); c1.stroke();
-            c1.fillStyle = '#fff';
-            c1.beginPath(); c1.arc(px1, h1 * 0.72, 4.5, 0, Math.PI * 2); c1.fill();
-
-            const w2 = prev2.parentElement.clientWidth, h2 = prev2.parentElement.clientHeight;
-            drawMiniGrid(c2, w2, h2, tSec * 120, 'rgba(255,0,127,0.12)');
-            const laserCycle = tSec % 2.2;
-            if (laserCycle < 1.3) {
-                c2.strokeStyle = 'rgba(255,0,127,0.55)'; c2.setLineDash([6, 6]); c2.lineWidth = 1.5;
-                c2.beginPath(); c2.moveTo(0, h2 * 0.38); c2.lineTo(w2, h2 * 0.38); c2.stroke();
-                c2.setLineDash([]);
-            } else {
-                c2.strokeStyle = '#ff007f'; c2.lineWidth = 8;
-                c2.beginPath(); c2.moveTo(0, h2 * 0.38); c2.lineTo(w2, h2 * 0.38); c2.stroke();
-                c2.strokeStyle = '#fff'; c2.lineWidth = 2.5; c2.stroke();
-            }
-            const dx = w2 * 0.5 + Math.cos(tSec * 2) * 45;
-            const dy = h2 * 0.52 + Math.sin(tSec * 3) * 20;
-            c2.fillStyle = '#a855f7';
-            c2.beginPath(); c2.moveTo(dx, dy - 10); c2.lineTo(dx + 10, dy); c2.lineTo(dx, dy + 10); c2.lineTo(dx - 10, dy); c2.closePath(); c2.fill();
-            c2.strokeStyle = '#ff007f'; c2.lineWidth = 2;
-            c2.beginPath(); c2.arc(w2 * 0.32, h2 * 0.74, 12, 0, Math.PI * 2); c2.stroke();
-
-            const w3 = prev3.parentElement.clientWidth, h3 = prev3.parentElement.clientHeight;
-            drawMiniGrid(c3, w3, h3, tSec * 140, 'rgba(255,215,0,0.14)');
-            const px3 = w3 * 0.5 + Math.sin(tSec * 2.5) * 38;
-            const py3 = h3 * 0.64;
-            c3.strokeStyle = '#00f3ff'; c3.lineWidth = 2;
-            c3.beginPath(); c3.arc(px3, py3, 21, 0, Math.PI * 2); c3.stroke();
-            c3.strokeStyle = '#ffd700'; c3.lineWidth = 2.5;
-            c3.setLineDash([6, 4]);
-            c3.beginPath(); c3.arc(px3, py3, 27, tSec * 2, tSec * 2 + Math.PI * 2); c3.stroke();
-            c3.setLineDash([]);
-            c3.strokeStyle = '#ffd700'; c3.lineWidth = 2;
-            c3.beginPath(); c3.arc(px3, py3, 13, 0, Math.PI * 2); c3.stroke();
-            c3.fillStyle = '#fff';
-            c3.beginPath(); c3.arc(px3, py3, 5, 0, Math.PI * 2); c3.fill();
-            const badges = [
-                { x: w3 * 0.24, y: h3 * 0.30, txt: 'S' },
-                { x: w3 * 0.50, y: h3 * 0.24, txt: 'U' },
-                { x: w3 * 0.76, y: h3 * 0.30, txt: 'P' }
-            ];
-            badges.forEach(bg => {
-                c3.fillStyle = 'rgba(10,18,40,0.92)';
-                c3.strokeStyle = '#ffd700'; c3.lineWidth = 2.2;
-                c3.beginPath(); c3.arc(bg.x, bg.y, 13, 0, Math.PI * 2); c3.fill(); c3.stroke();
-                c3.fillStyle = '#fff'; c3.font = 'bold 11px "Orbitron", sans-serif'; c3.textAlign = 'center'; c3.textBaseline = 'middle';
-                c3.fillText(bg.txt, bg.x, bg.y + 1);
-            });
-        }
-
         /* D. MODALE CAFFÈ & CONDIVISIONE RAPIDA */
         const coffeeModal = document.getElementById('coffee-modal');
         const btnCoffeeModal = document.getElementById('btn-coffee-modal');
@@ -1474,17 +856,256 @@
                 fallbackCopy();
             }
         });
-
-        let lastT = performance.now();
-        function mainAnimLoop(now) {
-            const dt = Math.min(0.05, (now - lastT) / 1000);
-            lastT = now;
-            updateAndDrawTutorial(dt);
-            renderPreviews(now / 1000);
-            requestAnimationFrame(mainAnimLoop);
-        }
-        requestAnimationFrame(mainAnimLoop);
     })();
     </script>
+    <script>
+    (() => {
+        'use strict';
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+        const fade = (t, t0, t1, ramp = 0.2) => clamp((t - t0) / ramp, 0, 1) * clamp((t1 - t) / ramp, 0, 1);
+
+        // Interpolazione a keyframe (smoothstep) su [[tempo, valore], ...]
+        function kf(t, keys) {
+            if (t <= keys[0][0]) return keys[0][1];
+            for (let i = 0; i < keys.length - 1; i++) {
+                const [t0, v0] = keys[i];
+                const [t1, v1] = keys[i + 1];
+                if (t >= t0 && t <= t1) {
+                    const u = (t - t0) / ((t1 - t0) || 1);
+                    return v0 + (v1 - v0) * (u * u * (3 - 2 * u));
+                }
+            }
+            return keys[keys.length - 1][1];
+        }
+
+        function drawBg(ctx, w, h, t) {
+            ctx.fillStyle = '#060612';
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = 'rgba(0,243,255,0.12)';
+            ctx.lineWidth = 1;
+            const s = 32, off = (t * 40) % s;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += s) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+            for (let y = off; y <= h; y += s) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+            ctx.stroke();
+        }
+
+        function glow(ctx, color, blur, fn) {
+            ctx.save();
+            ctx.shadowColor = color;
+            ctx.shadowBlur = blur;
+            fn();
+            ctx.restore();
+        }
+
+        function drawShip(ctx, x, y, color, alpha = 1) {
+            glow(ctx, color, 14, () => {
+                ctx.globalAlpha = alpha;
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.stroke();
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+            });
+        }
+
+        function drawText(ctx, str, x, y, color, size = 13, align = 'center', alpha = 1) {
+            glow(ctx, color, 8, () => {
+                ctx.globalAlpha = alpha;
+                ctx.font = '700 ' + size + 'px ui-monospace, Menlo, Consolas, monospace';
+                ctx.textAlign = align;
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = color;
+                ctx.fillText(str, x, y);
+            });
+        }
+
+        function drawNucleus(ctx, x, y) {
+            glow(ctx, '#ffd700', 10, () => {
+                ctx.fillStyle = '#ffd700';
+                ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+            });
+        }
+
+        function drawLetter(ctx, ch, x, y) {
+            glow(ctx, '#00f3ff', 10, () => {
+                ctx.strokeStyle = '#00f3ff';
+                ctx.lineWidth = 2;
+                ctx.fillStyle = 'rgba(0,243,255,0.12)';
+                ctx.beginPath(); ctx.arc(x, y, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            });
+            drawText(ctx, ch, x, y + 1, '#e0faff', 14);
+        }
+
+        /* ---------- DEMO 1: SCHIVA (barriere con varchi) ---------- */
+        function demoDodge(ctx, w, h, t) {
+            const D = 6;
+            const shipY = h * 0.8, speed = h * 0.25;
+            const T = [1.0, 2.5, 4.0, 5.5];
+            const G = [0.3, 0.7, 0.5, 0.25];
+            drawBg(ctx, w, h, t);
+            T.forEach((tj, j) => {
+                const y = shipY - (tj - t) * speed;
+                if (y < -12 || y > h + 12) return;
+                const gapW = w * 0.24, gx = G[j] * w;
+                glow(ctx, '#ff007f', 12, () => {
+                    ctx.fillStyle = '#ff007f';
+                    ctx.fillRect(0, y, Math.max(0, gx - gapW / 2), 6);
+                    ctx.fillRect(gx + gapW / 2, y, Math.max(0, w - (gx + gapW / 2)), 6);
+                });
+            });
+            const keys = [[0, w * 0.5]];
+            T.forEach((tj, j) => { keys.push([tj - 0.7, G[j] * w]); keys.push([tj + 0.6, G[j] * w]); });
+            drawShip(ctx, kf(t, keys), shipY, '#00f3ff');
+            drawText(ctx, 'SCHIVA LE BARRIERE', 12, 16, '#00f3ff', 11, 'left');
+        }
+
+        /* ---------- DEMO 2: GRAZE + DASH ---------- */
+        function demoGraze(ctx, w, h, t) {
+            const yB = h * 0.4, sx = w * 0.5;
+            const yKeys = [[0, h * 0.8], [0.5, h * 0.8], [0.9, yB + 24], [2.1, yB + 24], [2.6, h * 0.8],
+                           [3.1, h * 0.8], [3.35, h * 0.12], [3.8, h * 0.12], [4.3, h * 0.8], [5, h * 0.8]];
+            drawBg(ctx, w, h, t);
+            const beamA = fade(t, 0.6, 2.4);
+            if (beamA > 0) {
+                glow(ctx, '#ff007f', 14, () => {
+                    ctx.globalAlpha = beamA;
+                    ctx.fillStyle = '#ff007f';
+                    ctx.fillRect(0, yB - 3, w, 6);
+                });
+                ctx.globalAlpha = 1;
+            }
+            // scia durante lo scatto
+            for (let k = 1; k <= 5; k++) {
+                const y = kf(t - k * 0.04, yKeys);
+                if (t > 3.1 && t < 3.9) drawShip(ctx, sx, y, '#00f3ff', 0.18 * (1 - k / 6));
+            }
+            drawShip(ctx, sx, kf(t, yKeys), '#00f3ff');
+            const grazeA = fade(t, 0.9, 2.2, 0.15);
+            if (grazeA > 0) drawText(ctx, 'GRAZE +150', sx + 40, h * 0.8 - 40, '#38bdf8', 14, 'left', grazeA);
+            // tasto Spazio
+            const pressed = t > 2.9 && t < 3.9;
+            glow(ctx, '#00f3ff', pressed ? 14 : 0, () => {
+                ctx.strokeStyle = pressed ? '#00f3ff' : 'rgba(0,243,255,0.5)';
+                ctx.lineWidth = 1.5;
+                ctx.fillStyle = pressed ? 'rgba(0,243,255,0.25)' : 'rgba(0,243,255,0.06)';
+                ctx.beginPath(); ctx.roundRect(w - 96, h - 42, 84, 28, 8); ctx.fill(); ctx.stroke();
+            });
+            drawText(ctx, 'SPAZIO = DASH', w - 54, h - 28, '#00f3ff', 10);
+            drawText(ctx, 'Sfiora il laser', 12, 16, '#ff007f', 11, 'left');
+        }
+
+        /* ---------- DEMO 3: NUCLEI -> OVERDRIVE ---------- */
+        function demoOverdrive(ctx, w, h, t) {
+            const N = 22, D = 7.5;
+            const pts = [];
+            for (let k = 0; k < N; k++) {
+                pts.push({ T: 0.4 + k * 0.2, x: w * (0.18 + 0.64 * ((k * 0.618) % 1)), y: h * (0.3 + 0.35 * ((k * 0.382) % 1)) });
+            }
+            const kx = [[0, w * 0.5]], ky = [[0, h * 0.75]];
+            pts.forEach(p => { kx.push([p.T, p.x]); ky.push([p.T, p.y]); });
+            const sx = kf(t, kx), sy = kf(t, ky);
+            const got = pts.filter(p => t >= p.T).length;
+            const mult = Math.min(12, 1 + 0.5 * got);
+            const od = t >= 4.6;
+            drawBg(ctx, w, h, t);
+            pts.forEach(p => { if (t < p.T) drawNucleus(ctx, p.x, p.y); });
+            // laser che attraversa senza danni durante l'overdrive
+            if (od) {
+                const by = kf(t, [[5.2, -10], [6.6, h + 10]]);
+                glow(ctx, '#ff007f', 12, () => { ctx.fillStyle = '#ff007f'; ctx.fillRect(0, by, w, 5); });
+                drawText(ctx, 'NESSUN DANNO', w * 0.5, h * 0.12, '#ffd700', 13);
+            }
+            drawShip(ctx, sx, sy, od ? '#ffd700' : '#00f3ff');
+            drawText(ctx, 'x' + mult.toFixed(1), 12, 16, '#ffd700', 14, 'left');
+            // barra moltiplicatore
+            const bx = 12, by2 = 30, bw = w - 24;
+            ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            ctx.fillRect(bx, by2, bw, 8);
+            glow(ctx, '#ffd700', 8, () => { ctx.fillStyle = '#ffd700'; ctx.fillRect(bx, by2, bw * (mult / 12), 8); });
+            if (od) drawText(ctx, 'OVERDRIVE ATTIVO', w * 0.5, h * 0.9, '#ffd700', 13);
+        }
+
+        /* ---------- DEMO 4: PAROLA BONUS (PULSAR) ---------- */
+        function demoWord(ctx, w, h, t) {
+            const word = ['P', 'U', 'L', 'S', 'A', 'R'];
+            const pos = [[0.2, 0.3], [0.35, 0.55], [0.5, 0.25], [0.65, 0.55], [0.8, 0.3], [0.5, 0.7]];
+            const order = [2, 0, 4, 1, 5, 3];
+            const times = order.map((_, i) => 0.8 + i * 0.8);
+            const kx = [[0, w * 0.5]], ky = [[0, h * 0.85]];
+            order.forEach((li, i) => { kx.push([times[i], pos[li][0] * w]); ky.push([times[i], pos[li][1] * h]); });
+            const done = t >= times[times.length - 1];
+            const collected = order.filter((_, i) => t >= times[i]).length;
+            drawBg(ctx, w, h, t);
+            word.forEach((ch, li) => {
+                const idx = order.indexOf(li);
+                if (t < times[idx]) drawLetter(ctx, ch, pos[li][0] * w, pos[li][1] * h);
+            });
+            if (done) {
+                const r = clamp((t - times[times.length - 1]) / 0.8, 0, 1) * Math.hypot(w, h);
+                glow(ctx, '#ffd700', 12, () => {
+                    ctx.strokeStyle = 'rgba(255,215,0,0.7)';
+                    ctx.lineWidth = 5;
+                    ctx.beginPath(); ctx.arc(kf(t, kx), kf(t, ky), r, 0, Math.PI * 2); ctx.stroke();
+                });
+            }
+            drawShip(ctx, kf(t, kx), kf(t, ky), done ? '#ffd700' : '#00f3ff');
+            // slot in basso
+            const sw = 30, gap = 6, total = word.length * sw + (word.length - 1) * gap;
+            const x0 = (w - total) / 2, y0 = h - 44;
+            word.forEach((ch, i) => {
+                const on = order.indexOf(i) < collected;
+                ctx.fillStyle = on ? 'rgba(0,243,255,0.35)' : 'rgba(15,23,42,0.9)';
+                ctx.strokeStyle = on ? '#00f3ff' : 'rgba(148,163,184,0.5)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.roundRect(x0 + i * (sw + gap), y0, sw, 28, 6); ctx.fill(); ctx.stroke();
+                drawText(ctx, ch, x0 + i * (sw + gap) + sw / 2, y0 + 15, on ? '#e0faff' : '#64748b', 13);
+            });
+            drawText(ctx, done ? 'BONUS PULSAR · x12 · 8s' : 'PULSAR ' + collected + '/6', 12, 16, done ? '#ffd700' : '#00f3ff', 12, 'left');
+        }
+
+        /* ---------- ENGINE ---------- */
+        const demos = [];
+        function setup(cv, D, draw) {
+            const d = { cv, D, draw, visible: !reduceMotion, ctx: null, w: 0, h: 0 };
+            const resize = () => {
+                const r = cv.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                cv.width = Math.max(1, Math.round(r.width * dpr));
+                cv.height = Math.max(1, Math.round(r.height * dpr));
+                d.ctx = cv.getContext('2d');
+                d.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                d.w = r.width; d.h = r.height;
+                if (reduceMotion) render(d, D * 0.45);
+            };
+            resize();
+            window.addEventListener('resize', resize);
+            demos.push(d);
+            if (!reduceMotion && 'IntersectionObserver' in window) {
+                new IntersectionObserver(es => es.forEach(e => { d.visible = e.isIntersecting; })).observe(cv);
+            }
+        }
+        function render(d, t) {
+            if (!d.ctx || !d.w) return;
+            d.ctx.clearRect(0, 0, d.w, d.h);
+            d.draw(d.ctx, d.w, d.h, t);
+        }
+        function loop(now) {
+            const s = now / 1000;
+            demos.forEach(d => { if (d.visible) render(d, s % d.D); });
+            requestAnimationFrame(loop);
+        }
+
+        document.querySelectorAll('canvas[data-demo]').forEach(cv => {
+            const map = { dodge: [6, demoDodge], graze: [5, demoGraze], overdrive: [7.5, demoOverdrive], word: [8, demoWord] };
+            const m = map[cv.dataset.demo];
+            if (m) setup(cv, m[0], m[1]);
+        });
+        if (!reduceMotion) requestAnimationFrame(loop);
+    })();
+    </script>
+
 </body>
 </html>
