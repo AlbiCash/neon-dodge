@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.52</title>
+<title>NEON DODGE // OVERDRIVE v0.6 beta</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -745,7 +745,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">NEON DODGE v0.52 &bull; &copy; 2026 AlbiCash</div>
+      <div class="ver-hud">NEON DODGE v0.6 beta &bull; &copy; 2026 AlbiCash</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -767,7 +767,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.52</span>
+      Overdrive Edition <span class="ver-pill">v0.6 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per l'<strong>Overdrive x12</strong> (immunità ai laser) e completa la parola della tua progressione (<strong>PULSAR</strong>, <strong>SUPERNOVA</strong> o <strong>BLACK HOLE</strong>) per il bonus.</p>
@@ -791,9 +791,11 @@
         <button class="link-btn" id="btn-hand-mode">&#9995; Destrorso (Dash SX)</button>
         <button class="link-btn" id="btn-rules">&#127918; Come si Gioca</button>
         <button class="link-btn" id="btn-progress">&#128202; Statistiche</button>
+        <button class="link-btn" id="btn-lb">&#127942; Classifica</button>
+        <button class="link-btn" id="btn-nick-change">&#9999;&#65039; Cambia nome</button>
         <a href="index.html" class="link-btn">&#127760; Sito Ufficiale</a>
       </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v0.52</div>
+      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v0.6 beta</div>
     </div>
   </div>
 </div>
@@ -811,6 +813,9 @@
       <div class="stat-pill"><span>Nuclei +</span><strong id="go-cores" style="color:var(--gold);">0</strong></div>
     </div>
 
+    <div id="lb-box" style="margin:10px 0;">
+      <div id="lb-status" style="font-size:12px;opacity:.85;min-height:16px;text-align:center;"></div>
+    </div>
     <button class="btn-primary" id="btn-retry">RIGIOCA</button>
     <button class="btn-secondary" id="btn-go-hangar">&#128640; Hangar Navicelle</button>
     <button class="btn-secondary" id="btn-go-menu" style="border-color:rgba(255,255,255,0.2);">Menu Principale</button>
@@ -844,7 +849,7 @@
       <button type="button" class="tab-btn" data-tab="tab-legal">&#9878;&#65039; Legale &amp; Privacy</button>
     </div>
 
-    <!-- TAB 1: MECCANICHE DI GIOCO (ALLINEATE AL CODICE v0.52) -->
+    <!-- TAB 1: MECCANICHE DI GIOCO (ALLINEATE AL CODICE v0.6 beta) -->
     <div class="tab-pane active" id="tab-gameplay">
       <div class="rules-list">
         <div class="rules-item">
@@ -891,6 +896,30 @@
 </div>
 
 <!-- MODALE STATISTICHE GIOCATORE -->
+<div class="modal" id="modal-nick">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Scegli il tuo nome</h2>
+      <button class="close-modal" id="btn-nick-close" data-close="modal-nick">&times;</button>
+    </div>
+    <p class="subtitle" style="margin-bottom:10px;">Il nome compare in classifica. Ogni partita viene pubblicata in automatico.</p>
+    <input id="nick-input" maxlength="14" autocomplete="off" placeholder="Da 2 a 14 caratteri" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;">
+    <div id="nick-error" style="color:#ff77b7;font-size:12px;min-height:18px;margin:6px 0;"></div>
+    <button class="btn-primary" id="btn-nick-save">CONFERMA</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-lb">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Classifica Globale</h2>
+      <button class="close-modal" data-close="modal-lb">&times;</button>
+    </div>
+    <div id="lb-list" style="font-size:14px;line-height:1.9;min-height:200px;">Caricamento…</div>
+    <button class="btn-secondary" id="btn-lb-refresh" style="margin-top:10px;">Aggiorna</button>
+  </div>
+</div>
+
 <div class="modal" id="modal-progress">
   <div class="modal-card">
     <div class="modal-header">
@@ -1693,6 +1722,8 @@
     document.getElementById('go-score').textContent = finalScore.toLocaleString('it-IT');
     document.getElementById('go-best').textContent = stateData.bestScore.toLocaleString('it-IT');
     document.getElementById('go-cores').textContent = '+' + game.runCores;
+    lastRun = { score: finalScore, level: game.level, ship: getCurrentShip().name };
+    autoSubmitRun(lastRun);
     document.getElementById('gameover-overlay').style.display = 'flex';
     refreshMenuUI();
   }
@@ -2665,6 +2696,106 @@
   });
 
   // Statistiche Giocatore
+  /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
+  const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
+  const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
+  const GAME_VERSION = 'v0.6';
+  let lastRun = null;
+
+  const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  async function sbSubmitScore(nick, score, level, ship) {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/submit_score', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_nickname: nick, p_score: score, p_level: level, p_ship: ship, p_version: GAME_VERSION })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()));
+  }
+
+  // Filtro nomi (lato gioco; il controllo vero e' anche nel database)
+  const BAD_STEMS = ['cazz','minchia','vaffan','puttan','stronz','fottut','coglion','porcodio','fanculo','fuck','shit','bitch','cunt','asshole','faggot','nigg','whore','slut','porn','hitler'];
+  const BAD_WORDS = ['merda','troia','troie','figa','culo','negro','negra','frocio','froci','pompino','sborra','dick','pussy','rape','nazi','bastardo','bastarda','puttana','cazzo'];
+  function nickProblem(raw) {
+    const t = String(raw).trim();
+    if (t.length < 2 || t.length > 14) return 'Il nome deve avere tra 2 e 14 caratteri.';
+    if (!/^[\p{L}\p{N} _.\-]+$/u.test(t)) return 'Usa solo lettere, numeri, spazi, _ . -';
+    const n = t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[013457@$!]/g, c => ({ '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i' })[c]);
+    const compact = n.replace(/[^a-z]/g, '');
+    const tokens = n.split(/[^a-z]+/);
+    if (BAD_STEMS.some(x => compact.includes(x)) || tokens.some(w => BAD_WORDS.includes(w))) return 'Nome non consentito.';
+    return null;
+  }
+
+  async function sbFetchTop() {
+    const r = await fetch(SB_URL + '/rest/v1/classifica?select=nickname,score,level,ship&order=score.desc&limit=10', {
+      headers: { 'apikey': SB_KEY }
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }
+
+  async function loadLeaderboard() {
+    const el = document.getElementById('lb-list');
+    el.textContent = 'Caricamento…';
+    try {
+      const rows = await sbFetchTop();
+      if (!rows.length) { el.textContent = 'Nessun punteggio ancora. Sii il primo!'; return; }
+      el.innerHTML = rows.map((r, i) =>
+        '<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,0.06);">' +
+        '<span>' + (i + 1) + '. ' + esc(r.nickname) + '</span>' +
+        '<span>' + Number(r.score).toLocaleString('it-IT') + ' · LV ' + esc(r.level) + ' · ' + esc(r.ship) + '</span></div>'
+      ).join('');
+    } catch (e) {
+      const motivo = String(e && e.message ? e.message : e).replace(/\s+/g, ' ').slice(0, 200);
+      el.textContent = 'Classifica non disponibile. Dettaglio: ' + motivo;
+    }
+  }
+
+  document.getElementById('btn-lb').addEventListener('click', () => { loadLeaderboard(); openModal('modal-lb'); });
+  document.getElementById('btn-lb-refresh').addEventListener('click', loadLeaderboard);
+
+  const getNick = () => { try { return localStorage.getItem('nd_nick') || ''; } catch (e) { return ''; } };
+  const setNick = (v) => { try { localStorage.setItem('nd_nick', v); } catch (e) {} };
+
+  function motivoErrore(e) {
+    return String(e && e.message ? e.message : e).replace(/\s+/g, ' ').slice(0, 200);
+  }
+
+  async function autoSubmitRun(run) {
+    const st = document.getElementById('lb-status');
+    if (!run || run.score <= 0) { st.textContent = ''; return; }
+    const nick = getNick();
+    if (!nick) { st.textContent = 'Nome non impostato: la partita non è stata inviata.'; return; }
+    st.textContent = 'Invio in classifica…';
+    try {
+      await sbSubmitScore(nick, run.score, run.level, run.ship);
+      st.textContent = 'Punteggio inviato in classifica come ' + nick + '.';
+    } catch (e) {
+      st.textContent = 'Non inviato. Dettaglio: ' + motivoErrore(e);
+    }
+  }
+
+  function openNickModal(required) {
+    document.getElementById('btn-nick-close').style.display = required ? 'none' : '';
+    document.getElementById('nick-input').value = getNick();
+    document.getElementById('nick-error').textContent = '';
+    openModal('modal-nick');
+  }
+  document.getElementById('btn-nick-change').addEventListener('click', () => openNickModal(false));
+  document.getElementById('btn-nick-save').addEventListener('click', () => {
+    const v = document.getElementById('nick-input').value.trim();
+    const problema = nickProblem(v);
+    document.getElementById('nick-error').textContent = problema || '';
+    if (problema) return;
+    setNick(v);
+    closeModal('modal-nick');
+  });
+  document.getElementById('nick-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('btn-nick-save').click();
+  });
+
   function renderStats() {
     document.getElementById('stat-best').textContent = stateData.bestScore.toLocaleString('it-IT');
     document.getElementById('stat-maxlv').textContent = stateData.maxLevel;
@@ -2694,6 +2825,7 @@
 
   applyHandednessUI();
   refreshMenuUI();
+  if (!getNick()) openNickModal(true);
 })();
 </script>
 </body>
