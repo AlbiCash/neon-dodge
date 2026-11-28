@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v1.8.5</title>
+<title>NEON DODGE // OVERDRIVE v1.8.10</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -745,7 +745,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">NEON DODGE v1.8.5 &bull; &copy; 2026 AlbiCash</div>
+      <div class="ver-hud">NEON DODGE v1.8.10 &bull; &copy; 2026 AlbiCash</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -767,10 +767,10 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v1.8.5</span>
+      Overdrive Edition <span class="ver-pill">v1.8.10</span>
     </div>
     <h1>NEON DODGE</h1>
-    <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola <strong>SUPERNOVA</strong> per scatenare 12 secondi di <strong>x12 + immunità laser</strong> e sopravvivi oltre il Livello 25.</p>
+    <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola della tua progressione (<strong>PULSAR</strong>, <strong>SUPERNOVA</strong> o <strong>BLACK HOLE</strong>) per scatenare un <strong>Overdrive x12</strong> con immunità laser e sopravvivi oltre il Livello 25.</p>
 
     <div class="stats-row">
       <div class="stat-pill"><span>Record</span><strong id="menu-best">0</strong></div>
@@ -783,7 +783,7 @@
 
     <div class="controls-hint">
       <b>Mouse / Touch / WASD:</b> muovi la navicella &bull; <b>Spazio / Click:</b> Dash &bull; <b>P / Esc:</b> Pausa<br>
-      <strong>Bonus SUPERNOVA (12s):</strong> raccogli le 9 capsule lettera per x12, Immunità Laser, Magnete &amp; +15 Nuclei!
+      <strong>Bonus della tua progressione:</strong> raccogli le capsule lettera della parola (PULSAR, SUPERNOVA o BLACK HOLE) per x12, Immunità Laser, Magnete &amp; +15 Nuclei!
     </div>
 
     <div class="menu-footer">
@@ -793,7 +793,7 @@
         <button class="link-btn" id="btn-progress">&#128202; Statistiche</button>
         <a href="index.html" class="link-btn">&#127760; Sito Ufficiale</a>
       </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.5</div>
+      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.10</div>
     </div>
   </div>
 </div>
@@ -851,7 +851,7 @@
           <strong>Nucleo Centrale &amp; Schivata:</strong> Solo il puntino bianco al centro della navicella subisce danni. Sfiora barriere e laser per attivare il <strong>GRAZE (+150 pt)</strong> e ricaricare prima il Dash.
         </div>
         <div class="rules-item gold">
-          <strong>Bonus SUPERNOVA (12s):</strong> Raccogli in ordine sparso le 9 capsule circolari <code>S-U-P-E-R-N-O-V-A</code> per ottenere <strong>moltiplicatore x12</strong>, <strong>immunità ai laser</strong>, <strong>magnetismo attivo</strong>, <strong>+15 Nuclei</strong> e Scudo.
+          <strong>Bonus in progressione (PULSAR, SUPERNOVA, BLACK HOLE):</strong> Raccogli in ordine sparso le capsule circolari della parola della tua progressione per ottenere <strong>moltiplicatore x12</strong>, <strong>immunità ai laser</strong>, <strong>magnetismo attivo</strong>, <strong>+15 Nuclei</strong> e Scudo.
         </div>
         <div class="rules-item purple">
           <strong>Power-Up Esagonali:</strong> Gli esagoni rotanti attivano potenziamenti istantanei: <strong>Scudo</strong> (ciano), <strong>EMP Slow-Mo</strong> (viola) e <strong>Magnete Nuclei</strong> (verde).
@@ -897,7 +897,7 @@
     </div>
     <div class="stats-row" style="margin-bottom:14px;grid-template-columns:repeat(2,1fr);">
       <div class="stat-pill"><span>Sfioramenti Graze</span><strong id="stat-grazes" style="color:#38bdf8;">0</strong></div>
-      <div class="stat-pill"><span>SUPERNOVA Bonus</span><strong id="stat-supernova" style="color:var(--pink);">0</strong></div>
+      <div class="stat-pill"><span>Bonus completati</span><strong id="stat-supernova" style="color:var(--pink);">0</strong></div>
     </div>
 
     <p style="font-size:12px;color:#94a3b8;text-align:center;line-height:1.45;">
@@ -1002,7 +1002,21 @@
   ];
 
   /* ================= COSTANTI PAROLA SUPERNOVA ================= */
-  const SUPERNOVA_WORD = ['S', 'U', 'P', 'E', 'R', 'N', 'O', 'V', 'A'];
+  // Bonus per fascia di livello: parola da completare, durata Overdrive, raggio magnete
+  const BONUS_TIERS = [
+    { minLevel: 1,  name: 'PULSAR',    word: ['P', 'U', 'L', 'S', 'A', 'R'],             overdriveSec: 8,  magnetRange: 290 },
+    { minLevel: 10, name: 'SUPERNOVA', word: ['S', 'U', 'P', 'E', 'R', 'N', 'O', 'V', 'A'], overdriveSec: 12, magnetRange: 290 },
+    { minLevel: 20, name: 'BLACK HOLE', word: ['B', 'L', 'A', 'C', 'K', 'H', 'O', 'L', 'E'], overdriveSec: 12, magnetRange: 420 }
+  ];
+  // Velocità e difficoltà crescono con il livello
+  function difLevel() {
+    return game.level;
+  }
+  function tierForLevel(level) {
+    let tier = BONUS_TIERS[0];
+    for (const t of BONUS_TIERS) if (level >= t.minLevel) tier = t;
+    return tier;
+  }
 
   /* ================= STATO PERSISTENTE ================= */
   let stateData = {
@@ -1281,7 +1295,10 @@
     overdriveTimer: 0,
     slowMoTimer: 0,
     magnetTimer: 0,
-    supernovaSlots: new Array(9).fill(false),
+    supernovaSlots: [],
+    bonusWord: [],
+    runBonuses: 0,
+    bonusTier: BONUS_TIERS[0],
     supernovaBonusTimer: 0,
     shockwaves: [],
     shake: 0,
@@ -1400,17 +1417,23 @@
     if (keys['ArrowUp'] || keys['KeyW']) dy -= 1;
     if (keys['ArrowDown'] || keys['KeyS']) dy += 1;
 
+    // Senza tasti: scatta verso il puntatore solo se è davvero lontano, altrimenti avanti
     if (dx === 0 && dy === 0 && player.targetX !== null) {
-      dx = player.targetX - player.x;
-      dy = player.targetY - player.y;
+      const tdx = player.targetX - player.x;
+      const tdy = player.targetY - player.y;
+      if (Math.hypot(tdx, tdy) > 40 * uiScale) { dx = tdx; dy = tdy; }
     }
     const len = Math.hypot(dx, dy);
     if (len > 2) {
       player.vx = (dx / len) * 760;
       player.vy = (dy / len) * 760;
     } else {
+      player.vx = 0;
       player.vy = -720;
     }
+    // Dopo lo scatto la navicella non torna verso il puntatore
+    player.targetX = null;
+    player.targetY = null;
     audio.sfxDash();
     spawnBurst(player.x, player.y, ship.color, 14);
   }
@@ -1435,7 +1458,7 @@
   }
 
   /* ================= GESTIONE PAROLA SUPERNOVA ================= */
-  const cSlotEls = document.querySelectorAll('#supernova-bar .c-slot');
+  let cSlotEls = document.querySelectorAll('#supernova-bar .c-slot');
   const supernovaBarEl = document.getElementById('supernova-bar');
   const supernovaTimerTagEl = document.getElementById('supernova-timer-tag');
 
@@ -1447,25 +1470,50 @@
     supernovaBarEl.classList.toggle('bonus-active', isBonus);
     supernovaTimerTagEl.classList.toggle('visible', isBonus);
     if (isBonus) {
-      supernovaTimerTagEl.textContent = 'BONUS SUPERNOVA: ' + game.supernovaBonusTimer.toFixed(1) + 's';
+      supernovaTimerTagEl.textContent = 'BONUS ' + game.bonusTier.name + ': ' + game.supernovaBonusTimer.toFixed(1) + 's';
     }
   }
 
   function getMissingSupernovaLetters() {
     const missing = [];
-    for (let i = 0; i < SUPERNOVA_WORD.length; i++) {
-      if (!game.supernovaSlots[i]) missing.push(SUPERNOVA_WORD[i]);
+    for (let i = 0; i < game.bonusWord.length; i++) {
+      if (!game.supernovaSlots[i]) missing.push(game.bonusWord[i]);
     }
     return missing;
   }
 
   function getCompletedSupernovaLetters() {
     const completed = [];
-    for (let i = 0; i < SUPERNOVA_WORD.length; i++) {
-      if (game.supernovaSlots[i]) completed.push(SUPERNOVA_WORD[i]);
+    for (let i = 0; i < game.bonusWord.length; i++) {
+      if (game.supernovaSlots[i]) completed.push(game.bonusWord[i]);
     }
     return completed;
   }
+
+  // Ricostruisce la barra con la parola del bonus scelto
+  function setBonusWord(tier) {
+    game.bonusTier = tier;
+    game.bonusWord = tier.word;
+    game.supernovaSlots = new Array(tier.word.length).fill(false);
+    supernovaBarEl.innerHTML = '';
+    tier.word.forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.className = 'c-slot';
+      s.dataset.idx = String(i);
+      s.textContent = ch;
+      supernovaBarEl.appendChild(s);
+    });
+    cSlotEls = supernovaBarEl.querySelectorAll('.c-slot');
+    supernovaTimerTagEl.textContent = 'BONUS ' + tier.name + ': ' + tier.overdriveSec.toFixed(1) + 's';
+  }
+
+  // Un nuovo ciclo di lettere sceglie la parola in base al livello attuale
+  function resetBonusCycle() {
+    const byLevel = BONUS_TIERS.indexOf(tierForLevel(game.level));
+    const byRun = Math.min(game.runBonuses, BONUS_TIERS.length - 1);
+    setBonusWord(BONUS_TIERS[Math.max(byLevel, byRun)]);
+  }
+  resetBonusCycle();
 
   function spawnSupernovaLetter() {
     if (game.letters.length >= 2) return;
@@ -1479,7 +1527,7 @@
 
     let char;
     if (missing.length === 0) {
-      char = SUPERNOVA_WORD[Math.floor(Math.random() * SUPERNOVA_WORD.length)];
+      char = game.bonusWord[Math.floor(Math.random() * game.bonusWord.length)];
     } else if (Math.random() < duplicateChance) {
       char = completed[Math.floor(Math.random() * completed.length)];
     } else {
@@ -1511,9 +1559,10 @@
 
   function triggerSupernovaCompletion() {
     const ship = getCurrentShip();
-    game.supernovaBonusTimer = 12.0;
+    game.supernovaBonusTimer = game.bonusTier.overdriveSec;
     player.invulnTimer = Math.max(player.invulnTimer, 2.5);
     stateData.supernovaCompletions += 1;
+    game.runBonuses += 1;
     saveState();
 
     const bonusPts = Math.round(2500 * game.level * ship.scoreMult);
@@ -1537,10 +1586,10 @@
 
     audio.sfxSupernovaFanfare();
 
-    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.34, 'SUPERNOVA OVERDRIVE (12s)!', '#ffd700');
+    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.34, game.bonusTier.name + ' OVERDRIVE (' + game.bonusTier.overdriveSec + 's)!', '#ffd700');
     addFloatText(player.x, player.y - 36 * uiScale, '+' + bonusPts.toLocaleString('it-IT') + ' PT • +15 NUCLEI • SCUDO!', '#00f3ff');
 
-    game.supernovaSlots.fill(false);
+    resetBonusCycle();
     updateSupernovaHUD();
   }
 
@@ -1553,12 +1602,13 @@
     game.score = 0;
     game.runCores = 0;
     game.level = 1;
+    game.runBonuses = 0;
     game.mult = 1.0;
     game.odCharge = 0;
     game.overdriveTimer = 0;
     game.slowMoTimer = 0;
     game.magnetTimer = 0;
-    game.supernovaSlots.fill(false);
+    resetBonusCycle();
     game.supernovaBonusTimer = 0;
     game.shockwaves = [];
     game.shake = 0;
@@ -1655,7 +1705,7 @@
 
   /* ================= UPDATE LOOP ================= */
   function update(dt) {
-    game.gridOffset = (game.gridOffset + dt * (game.mode === 'playing' ? 140 + game.level * 12 : 55)) % (48 * uiScale);
+    game.gridOffset = (game.gridOffset + dt * (game.mode === 'playing' ? 140 + difLevel() * 12 : 55)) % (48 * uiScale);
 
     if (game.shake > 0) game.shake = Math.max(0, game.shake - dt * 35);
 
@@ -1692,7 +1742,7 @@
       if (game.supernovaBonusTimer <= 0) {
         if (game.overdriveTimer <= 0) game.mult = 4.0;
         updateSupernovaHUD();
-        addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.36, 'FINE BONUS SUPERNOVA', '#00f3ff');
+        addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.36, 'FINE BONUS ' + game.bonusTier.name, '#00f3ff');
       }
     }
 
@@ -1739,9 +1789,9 @@
     /* ---------- SPAWN ENTITÀ ---------- */
     game.spawnTimers.bar -= effDt;
     if (game.spawnTimers.bar <= 0) {
-      const interval = Math.max(0.36, 1.15 - game.level * 0.036);
+      const interval = Math.max(0.36, 1.15 - difLevel() * 0.036);
       game.spawnTimers.bar = interval;
-      const bw = Math.min(arenaWidth * 0.44, (75 + Math.random() * (85 + game.level * 3)) * Math.min(1.25, uiScale));
+      const bw = Math.min(arenaWidth * 0.44, (75 + Math.random() * (85 + difLevel() * 3)) * Math.min(1.25, uiScale));
       const bx = arenaLeft + Math.random() * Math.max(10, arenaWidth - bw);
       const oscillating = game.level >= 6 && Math.random() < Math.min(0.65, (game.level - 5) * 0.07);
       game.bars.push({
@@ -1749,8 +1799,8 @@
         y: -28 * uiScale,
         w: bw,
         h: 16 * uiScale,
-        vy: 195 + game.level * 16 + Math.random() * 45,
-        vx: oscillating ? (Math.random() < 0.5 ? -1 : 1) * (55 + game.level * 4) : 0,
+        vy: 195 + difLevel() * 16 + Math.random() * 45,
+        vx: oscillating ? (Math.random() < 0.5 ? -1 : 1) * (55 + difLevel() * 4) : 0,
         grazed: false
       });
     }
@@ -1772,7 +1822,7 @@
     if (game.time > 2.5) {
       game.spawnTimers.laser -= effDt;
       if (game.spawnTimers.laser <= 0) {
-        game.spawnTimers.laser = Math.max(1.8, 4.6 - game.level * 0.12);
+        game.spawnTimers.laser = Math.max(1.8, 4.6 - difLevel() * 0.12);
         const count = game.level >= 10 && Math.random() < 0.45 ? 2 : 1;
         for (let k = 0; k < count; k++) {
           const horiz = Math.random() < 0.65;
@@ -1785,7 +1835,7 @@
           if (!horiz && Math.abs(pos - player.x) < 75 * uiScale) {
             pos = arenaLeft + (((pos - arenaLeft) + arenaWidth * 0.5) % Math.max(60, arenaWidth - 88)) + 44;
           }
-          const warnTime = Math.max(0.85, 1.35 - game.level * 0.018);
+          const warnTime = Math.max(0.85, 1.35 - difLevel() * 0.018);
           game.lasers.push({
             horiz,
             pos,
@@ -1801,7 +1851,7 @@
     if (game.time > 2.8) {
       game.spawnTimers.drone -= effDt;
       if (game.spawnTimers.drone <= 0) {
-        game.spawnTimers.drone = Math.max(2.1, 5.4 - game.level * 0.14);
+        game.spawnTimers.drone = Math.max(2.1, 5.4 - difLevel() * 0.14);
         const elite = game.level >= 12 && Math.random() < 0.45;
         const side = Math.floor(Math.random() * 3);
         let dx = arenaLeft + arenaWidth * 0.5, dy = 24 * uiScale;
@@ -1821,7 +1871,7 @@
           y: dy,
           ghost: 0.95,
           life: elite ? 5.2 : 4.2,
-          speed: (elite ? 215 : 155) + game.level * 4,
+          speed: (elite ? 215 : 155) + difLevel() * 4,
           elite,
           r: 12.5 * uiScale
         });
@@ -1891,7 +1941,7 @@
 
     const magnetRange = Math.max(
       ship.passiveMagnet * uiScale,
-      (game.magnetTimer > 0 || game.supernovaBonusTimer > 0) ? 290 * uiScale : 0
+      (game.magnetTimer > 0 || game.supernovaBonusTimer > 0) ? (game.supernovaBonusTimer > 0 ? game.bonusTier.magnetRange : 290) * uiScale : 0
     );
     for (let i = game.cores.length - 1; i >= 0; i--) {
       const c = game.cores[i];
@@ -1925,8 +1975,8 @@
       const d = Math.hypot(player.x - lt.x, player.y - lt.y);
       if (d < player.visualRadius + lt.r) {
         let slotIdx = -1;
-        for (let s = 0; s < SUPERNOVA_WORD.length; s++) {
-          if (SUPERNOVA_WORD[s] === lt.char && !game.supernovaSlots[s]) {
+        for (let s = 0; s < game.bonusWord.length; s++) {
+          if (game.bonusWord[s] === lt.char && !game.supernovaSlots[s]) {
             slotIdx = s;
             break;
           }
@@ -1941,7 +1991,7 @@
           game.supernovaSlots[slotIdx] = true;
           updateSupernovaHUD();
           const collectedCount = game.supernovaSlots.filter(Boolean).length;
-          if (collectedCount >= SUPERNOVA_WORD.length) {
+          if (collectedCount >= game.bonusWord.length) {
             triggerSupernovaCompletion();
           } else {
             audio.sfxLetter(collectedCount);
@@ -2092,7 +2142,7 @@
     document.getElementById('od-txt').textContent = game.overdriveTimer > 0 ? 'ATTIVO!' : Math.round(odPct) + '%';
 
     if (game.supernovaBonusTimer > 0) {
-      supernovaTimerTagEl.textContent = 'BONUS SUPERNOVA: ' + game.supernovaBonusTimer.toFixed(1) + 's';
+      supernovaTimerTagEl.textContent = 'BONUS ' + game.bonusTier.name + ': ' + game.supernovaBonusTimer.toFixed(1) + 's';
     }
   }
 
@@ -2509,6 +2559,9 @@
   document.getElementById('btn-start').addEventListener('click', startNewGame);
   document.getElementById('btn-retry').addEventListener('click', startNewGame);
   document.getElementById('btn-resume').addEventListener('click', resumeGame);
+  // Pausa automatica: app in background, cambio scheda o perdita del focus
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+  window.addEventListener('blur', pauseGame);
   document.getElementById('btn-pause').addEventListener('click', pauseGame);
   document.getElementById('btn-hand-mode').addEventListener('click', toggleHandedness);
   document.getElementById('btn-pause-hand').addEventListener('click', toggleHandedness);

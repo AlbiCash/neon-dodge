@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neon-dodge-v1.8.4';
+const CACHE_NAME = 'neon-dodge-v1.8.10';
 const ASSETS = [
   './',
   './index.html',
@@ -24,9 +24,17 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Rete prima: ogni apertura prende la versione più recente se c'è connessione.
+// La cache serve solo come riserva offline.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request).then((response) => {
+      if (response && response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+      }
+      return response;
+    }).catch(() => caches.match(event.request))
   );
 });
