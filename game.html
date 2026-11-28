@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v1.8.10</title>
+<title>NEON DODGE // OVERDRIVE v0.5 beta</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -745,7 +745,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">NEON DODGE v1.8.10 &bull; &copy; 2026 AlbiCash</div>
+      <div class="ver-hud">NEON DODGE v0.5 beta &bull; &copy; 2026 AlbiCash</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -767,7 +767,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v1.8.10</span>
+      Overdrive Edition <span class="ver-pill">v0.5 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle">Schiva i laser, completa la parola della tua progressione (<strong>PULSAR</strong>, <strong>SUPERNOVA</strong> o <strong>BLACK HOLE</strong>) per scatenare un <strong>Overdrive x12</strong> con immunità laser e sopravvivi oltre il Livello 25.</p>
@@ -793,7 +793,7 @@
         <button class="link-btn" id="btn-progress">&#128202; Statistiche</button>
         <a href="index.html" class="link-btn">&#127760; Sito Ufficiale</a>
       </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v1.8.10</div>
+      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v0.5 beta</div>
     </div>
   </div>
 </div>
@@ -972,7 +972,7 @@
       name: 'MK-III VALKYRIE',
       cost: 350,
       color: '#10b981',
-      desc: 'Magnetismo passivo costante sui Nuclei, durata Power-Up +40% e Overdrive esteso a 7 secondi.',
+      desc: 'Magnetismo passivo costante sui Nuclei, durata Power-Up +40%, Overdrive esteso a 7 secondi e bonus a parola più lunghi.',
       dashCdMult: 0.90,
       dashDurMult: 1.1,
       grazeRadiusMult: 1.15,
@@ -1559,7 +1559,9 @@
 
   function triggerSupernovaCompletion() {
     const ship = getCurrentShip();
-    game.supernovaBonusTimer = game.bonusTier.overdriveSec;
+    // La navicella allunga il bonus: base MK-I = 5s di Overdrive
+    const bonusSec = game.bonusTier.overdriveSec * (ship.odDur / 5.0);
+    game.supernovaBonusTimer = bonusSec;
     player.invulnTimer = Math.max(player.invulnTimer, 2.5);
     stateData.supernovaCompletions += 1;
     game.runBonuses += 1;
@@ -1586,7 +1588,7 @@
 
     audio.sfxSupernovaFanfare();
 
-    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.34, game.bonusTier.name + ' OVERDRIVE (' + game.bonusTier.overdriveSec + 's)!', '#ffd700');
+    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.34, game.bonusTier.name + ' OVERDRIVE (' + bonusSec.toFixed(1) + 's)!', '#ffd700');
     addFloatText(player.x, player.y - 36 * uiScale, '+' + bonusPts.toLocaleString('it-IT') + ' PT • +15 NUCLEI • SCUDO!', '#00f3ff');
 
     resetBonusCycle();
@@ -1724,7 +1726,14 @@
     const effDt = dt * timeScale;
 
     if (player.invulnTimer > 0) player.invulnTimer -= dt;
-    if (player.dashCooldown > 0) player.dashCooldown -= dt;
+    if (player.dashCooldown > 0) {
+      player.dashCooldown -= dt;
+      if (player.dashCooldown <= 0) {
+        player.dashCooldown = 0;
+        spawnBurst(player.x, player.y, ship.color, 10);
+        addFloatText(player.x, player.y - 30 * uiScale, 'DASH PRONTO', ship.color);
+      }
+    }
     if (game.slowMoTimer > 0) game.slowMoTimer -= dt;
     if (game.magnetTimer > 0) game.magnetTimer -= dt;
 
@@ -1872,6 +1881,8 @@
           ghost: 0.95,
           life: elite ? 5.2 : 4.2,
           speed: (elite ? 215 : 155) + difLevel() * 4,
+          // Inseguimento: 2s nei livelli 1-4, 3s nei livelli 5-8, poi illimitato
+          chaseLeft: game.level <= 4 ? 2.0 : (game.level <= 8 ? 3.0 : 999),
           elite,
           r: 12.5 * uiScale
         });
@@ -2041,9 +2052,14 @@
       const dx = player.x - dr.x;
       const dy = player.y - dr.y;
       const dist = Math.hypot(dx, dy);
-      if (dist > 1) {
-        dr.x += (dx / dist) * dr.speed * effDt;
-        dr.y += (dy / dist) * dr.speed * effDt;
+      // Il drone insegue per un tempo limitato, poi prosegue dritto nella direzione presa
+      if (dr.chaseLeft > 0) {
+        dr.chaseLeft -= effDt;
+        if (dist > 1) { dr.hx = dx / dist; dr.hy = dy / dist; }
+      }
+      if (dr.hx !== undefined) {
+        dr.x += dr.hx * dr.speed * effDt;
+        dr.y += dr.hy * dr.speed * effDt;
       }
       if (dist < player.coreRadius + dr.r * 0.85) {
         if (game.overdriveTimer > 0) {
