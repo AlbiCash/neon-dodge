@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.6 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.61 beta</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -693,6 +693,27 @@
       font-size: 12px;
     }
   }
+
+    /* ---- Classifica NEON ---- */
+    .lb-sub { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; margin: -4px 0 14px; }
+    .lb-head-row { display:grid; grid-template-columns: 34px 1fr auto 38px 64px; gap:8px; padding:6px 10px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#00f3ff; border-bottom:1px solid rgba(0,243,255,.35); margin-bottom:8px; }
+    .lb-row { display:grid; grid-template-columns: 34px 1fr auto 38px 64px; gap:8px; align-items:center; padding:9px 10px; border-radius:10px; margin-bottom:6px; background:rgba(10,12,30,.75); border:1px solid rgba(0,243,255,.14); font-size:14px; transition: transform .15s, box-shadow .15s; }
+    .lb-row:hover { transform: translateX(3px); box-shadow: 0 0 14px rgba(0,243,255,.25); }
+    .lb-row .r, .lb-head-row .r { text-align:right; }
+    .lb-rank { font-weight:900; color:#64748b; text-align:center; font-family: ui-monospace, Menlo, monospace; }
+    .lb-name { color:#fff; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .lb-score { color:#00f3ff; font-family: ui-monospace, Menlo, monospace; font-weight:700; text-shadow: 0 0 8px rgba(0,243,255,.6); }
+    .lb-num { color:#94a3b8; font-family: ui-monospace, Menlo, monospace; font-size:12px; }
+    .lb-top1 { border-color: rgba(255,215,0,.65); box-shadow: 0 0 16px rgba(255,215,0,.22); }
+    .lb-top1 .lb-rank { color:#ffd700; text-shadow: 0 0 10px #ffd700; }
+    .lb-top1 .lb-score { color:#ffd700; text-shadow: 0 0 8px rgba(255,215,0,.7); }
+    .lb-top2 { border-color: rgba(203,213,225,.6); box-shadow: 0 0 14px rgba(203,213,225,.15); }
+    .lb-top2 .lb-rank { color:#e2e8f0; text-shadow: 0 0 8px #cbd5e1; }
+    .lb-top3 { border-color: rgba(245,158,11,.6); box-shadow: 0 0 14px rgba(245,158,11,.18); }
+    .lb-top3 .lb-rank { color:#f59e0b; text-shadow: 0 0 8px #f59e0b; }
+    @media (max-width: 420px) {
+      .lb-row, .lb-head-row { grid-template-columns: 26px 1fr auto 30px 54px; gap:6px; padding:8px; font-size:13px; }
+    }
 </style>
 </head>
 <body>
@@ -745,7 +766,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">NEON DODGE v0.6 beta &bull; &copy; 2026 AlbiCash</div>
+      <div class="ver-hud">NEON DODGE v0.61 beta &bull; &copy; 2026 AlbiCash</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -767,7 +788,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.6 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.61 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per l'<strong>Overdrive x12</strong> (immunità ai laser) e completa la parola della tua progressione (<strong>PULSAR</strong>, <strong>SUPERNOVA</strong> o <strong>BLACK HOLE</strong>) per il bonus.</p>
@@ -795,7 +816,7 @@
         <button class="link-btn" id="btn-nick-change">&#9999;&#65039; Cambia nome</button>
         <a href="index.html" class="link-btn">&#127760; Sito Ufficiale</a>
       </div>
-      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v0.6 beta</div>
+      <div class="copyright-text">&copy; 2026 AlbiCash &bull; Build v0.61 beta</div>
     </div>
   </div>
 </div>
@@ -849,7 +870,7 @@
       <button type="button" class="tab-btn" data-tab="tab-legal">&#9878;&#65039; Legale &amp; Privacy</button>
     </div>
 
-    <!-- TAB 1: MECCANICHE DI GIOCO (ALLINEATE AL CODICE v0.6 beta) -->
+    <!-- TAB 1: MECCANICHE DI GIOCO (ALLINEATE AL CODICE v0.61 beta) -->
     <div class="tab-pane active" id="tab-gameplay">
       <div class="rules-list">
         <div class="rules-item">
@@ -915,7 +936,8 @@
       <h2>Classifica Globale</h2>
       <button class="close-modal" data-close="modal-lb">&times;</button>
     </div>
-    <div id="lb-list" style="font-size:14px;line-height:1.9;min-height:200px;">Caricamento…</div>
+    <div class="lb-sub">Miglior punteggio per pilota</div>
+    <div id="lb-list" style="min-height:200px;">Caricamento…</div>
     <button class="btn-secondary" id="btn-lb-refresh" style="margin-top:10px;">Aggiorna</button>
   </div>
 </div>
@@ -1724,7 +1746,7 @@
     document.getElementById('go-score').textContent = finalScore.toLocaleString('it-IT');
     document.getElementById('go-best').textContent = stateData.bestScore.toLocaleString('it-IT');
     document.getElementById('go-cores').textContent = '+' + game.runCores;
-    lastRun = { score: finalScore, level: game.level, ship: getCurrentShip().name };
+    lastRun = { score: finalScore, level: game.level, ship: getCurrentShip().name, duration: Math.floor(game.time) };
     autoSubmitRun(lastRun);
     document.getElementById('gameover-overlay').style.display = 'flex';
     refreshMenuUI();
@@ -2701,16 +2723,16 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.6';
+  const GAME_VERSION = 'v0.61';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  async function sbSubmitScore(nick, score, level, ship) {
+  async function sbSubmitScore(nick, score, level, ship, duration) {
     const r = await fetch(SB_URL + '/rest/v1/rpc/submit_score', {
       method: 'POST',
       headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_nickname: nick, p_score: score, p_level: level, p_ship: ship, p_version: GAME_VERSION })
+      body: JSON.stringify({ p_nickname: nick, p_score: score, p_level: level, p_ship: ship, p_version: GAME_VERSION, p_duration: duration })
     });
     if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()));
   }
@@ -2731,7 +2753,7 @@
   }
 
   async function sbFetchTop() {
-    const r = await fetch(SB_URL + '/rest/v1/classifica?select=nickname,score,level,ship&order=score.desc&limit=10', {
+    const r = await fetch(SB_URL + '/rest/v1/classifica?select=nickname,score,level,duration_s&order=score.desc,duration_s.asc.nullslast&limit=10', {
       headers: { 'apikey': SB_KEY }
     });
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -2744,10 +2766,14 @@
     try {
       const rows = await sbFetchTop();
       if (!rows.length) { el.textContent = 'Nessun punteggio ancora. Sii il primo!'; return; }
-      el.innerHTML = rows.map((r, i) =>
-        '<div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,0.06);">' +
-        '<span>' + (i + 1) + '. ' + esc(r.nickname) + '</span>' +
-        '<span>' + Number(r.score).toLocaleString('it-IT') + ' · LV ' + esc(r.level) + ' · ' + esc(r.ship) + '</span></div>'
+      const head = '<div class="lb-head-row"><span>#</span><span>Pilota</span><span class="r">Punti</span><span class="r">LV</span><span class="r">Tempo</span></div>';
+      el.innerHTML = head + rows.map((r, i) =>
+        '<div class="lb-row' + (i < 3 ? ' lb-top' + (i + 1) : '') + '">' +
+        '<span class="lb-rank">' + (i + 1) + '</span>' +
+        '<span class="lb-name">' + esc(r.nickname) + '</span>' +
+        '<span class="lb-score r">' + Number(r.score).toLocaleString('it-IT') + '</span>' +
+        '<span class="lb-num r">' + esc(r.level) + '</span>' +
+        '<span class="lb-num r">' + fmtDurata(r.duration_s) + '</span></div>'
       ).join('');
     } catch (e) {
       const motivo = String(e && e.message ? e.message : e).replace(/\s+/g, ' ').slice(0, 200);
@@ -2761,6 +2787,12 @@
   const getNick = () => { try { return localStorage.getItem('nd_nick') || ''; } catch (e) { return ''; } };
   const setNick = (v) => { try { localStorage.setItem('nd_nick', v); } catch (e) {} };
 
+  function fmtDurata(sec) {
+    if (sec === null || sec === undefined) return '—';
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
   function motivoErrore(e) {
     return String(e && e.message ? e.message : e).replace(/\s+/g, ' ').slice(0, 200);
   }
@@ -2772,7 +2804,7 @@
     if (!nick) { st.textContent = 'Nome non impostato: la partita non è stata inviata.'; return; }
     st.textContent = 'Invio in classifica…';
     try {
-      await sbSubmitScore(nick, run.score, run.level, run.ship);
+      await sbSubmitScore(nick, run.score, run.level, run.ship, run.duration);
       st.textContent = 'Punteggio inviato in classifica come ' + nick + '.';
     } catch (e) {
       st.textContent = 'Non inviato. Dettaglio: ' + motivoErrore(e);
