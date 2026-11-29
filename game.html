@@ -1379,6 +1379,8 @@
 
   const keys = {};
   window.addEventListener('keydown', (e) => {
+    // Mentre si scrive in un campo di testo (es. nickname) i tasti non sono comandi di gioco
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
     keys[e.code] = true;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code)) {
       player.targetX = null;
@@ -1851,7 +1853,7 @@
         y: -28 * uiScale,
         w: bw,
         h: 16 * uiScale,
-        vy: 195 + difLevel() * 16 + Math.random() * 45,
+        vy: 195 + difLevel() * 10 + Math.random() * 45,
         vx: oscillating ? (Math.random() < 0.5 ? -1 : 1) * (55 + difLevel() * 4) : 0,
         grazed: false
       });
@@ -1925,7 +1927,7 @@
           life: elite ? 5.2 : 4.2,
           speed: (elite ? 215 : 155) + difLevel() * 4,
           // Inseguimento: 2s nei livelli 1-4, 3s nei livelli 5-8, poi illimitato
-          chaseLeft: game.level <= 4 ? 2.0 : (game.level <= 8 ? 3.0 : 999),
+          chaseLeft: game.level <= 4 ? 2.0 : (game.level <= 8 ? 3.0 : (game.level <= 14 ? 4.0 : 999)),
           elite,
           r: 12.5 * uiScale
         });
