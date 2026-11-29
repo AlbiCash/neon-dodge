@@ -728,6 +728,7 @@
     @media (max-width: 420px) {
       .lb-row, .lb-head-row { grid-template-columns: 26px 1fr auto 30px 54px; gap:6px; padding:8px; font-size:13px; }
     }
+  .btn-secondary.active-tab { border-color: var(--cyan); color: var(--cyan); }
 </style>
 </head>
 <body>
@@ -947,6 +948,38 @@
   </div>
 </div>
 
+<!-- MODALE ACCOUNT -->
+<div class="modal" id="modal-auth">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="auth-title">Accedi</h2>
+      <button class="close-modal" data-close="modal-auth">&times;</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button class="btn-secondary active-tab" id="auth-tab-login" style="flex:1;">Accedi</button>
+      <button class="btn-secondary" id="auth-tab-signup" style="flex:1;">Registrati</button>
+    </div>
+    <input id="auth-nick" maxlength="14" autocomplete="off" placeholder="Nome in classifica (2-14 caratteri)" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:8px;">
+    <input id="auth-email" type="email" autocomplete="email" placeholder="Email" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:8px;">
+    <input id="auth-pass" type="password" autocomplete="current-password" placeholder="Password (min. 6 caratteri)" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:6px;">
+    <div id="auth-error" style="color:#ff77b7;font-size:12px;min-height:18px;margin:6px 0;"></div>
+    <button class="btn-primary" id="auth-submit" data-mode="login">ACCEDI</button>
+    <button class="btn-secondary" id="auth-forgot" style="margin-top:10px;width:100%;">Password dimenticata?</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-reset">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Nuova password</h2>
+      <button class="close-modal" data-close="modal-reset">&times;</button>
+    </div>
+    <input id="reset-pass" type="password" autocomplete="new-password" placeholder="Nuova password (min. 6 caratteri)" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:6px;">
+    <div id="reset-msg" style="color:#ff77b7;font-size:12px;min-height:18px;margin:6px 0;"></div>
+    <button class="btn-primary" id="reset-submit">SALVA PASSWORD</button>
+  </div>
+</div>
+
 <div class="modal" id="modal-settings">
   <div class="modal-card">
     <div class="modal-header">
@@ -957,6 +990,14 @@
       <button class="btn-secondary" id="btn-hand-mode">&#9995; Destrorso (Dash SX)</button>
       <button class="btn-secondary" id="btn-nick-change">&#9999;&#65039; Cambia nome</button>
     </div>
+    <div class="lb-sub" style="margin-top:18px;">Account &amp; Sincronizzazione</div>
+    <p id="acc-status" class="subtitle" style="margin:6px 0 10px;"></p>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn-secondary" id="btn-auth-open">&#128272; Accedi / Registrati</button>
+      <button class="btn-secondary" id="btn-sync-now">&#8635; Sincronizza ora</button>
+      <button class="btn-secondary" id="btn-logout">Esci dall'account</button>
+    </div>
+    <p id="acc-status-sync" class="subtitle" style="margin:8px 0 0;min-height:16px;"></p>
     <div class="lb-sub" style="margin-top:18px;">Legale &amp; Privacy</div>
     <div class="rules-list">
         <div class="rules-item">
@@ -1128,6 +1169,7 @@
     bestScore: store.get('nd_best', 0),
     cores: store.get('nd_cores', 0),
     totalCores: store.get('nd_total_cores', store.get('nd_cores', 0)),
+    coresSpent: store.get('nd_cores_spent', Math.max(0, store.get('nd_total_cores', store.get('nd_cores', 0)) - store.get('nd_cores', 0))),
     gamesPlayed: store.get('nd_games_played', 0),
     totalGrazes: store.get('nd_total_grazes', 0),
     supernovaCompletions: store.get('nd_supernova_completions', store.get('nd_casalotti_completions', 0)),
@@ -1141,6 +1183,7 @@
     store.set('nd_best', stateData.bestScore);
     store.set('nd_cores', stateData.cores);
     store.set('nd_total_cores', stateData.totalCores);
+    store.set('nd_cores_spent', stateData.coresSpent);
     store.set('nd_games_played', stateData.gamesPlayed);
     store.set('nd_total_grazes', stateData.totalGrazes);
     store.set('nd_supernova_completions', stateData.supernovaCompletions);
@@ -1781,6 +1824,7 @@
     stateData.totalCores += game.runCores;
     stateData.gamesPlayed += 1;
     saveState();
+    if (session) syncPush();
 
     document.getElementById('hud').style.display = 'none';
     document.getElementById('pause-overlay').style.display = 'none';
@@ -2740,9 +2784,11 @@
           renderHangar();
         } else if (stateData.cores >= s.cost) {
           stateData.cores -= s.cost;
+          stateData.coresSpent += s.cost;
           stateData.unlocked.push(s.id);
           stateData.equipped = s.id;
           saveState();
+          if (session) syncPush();
           audio.sfxPowerup();
           refreshMenuUI();
           renderHangar();
@@ -2901,8 +2947,276 @@
     btnSfx.classList.toggle('muted', !audio.sfxOn);
   });
 
+  /* ================= ACCOUNT & SINCRONIZZAZIONE ONLINE ================= */
+  const AUTH_KEY = 'nd_session';
+  let session = null;
+  let pendingRecovery = null;
+  try { session = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { session = null; }
+
+  const authHeaders = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
+  const nowSec = () => Math.floor(Date.now() / 1000);
+
+  function saveSession(s) {
+    session = s;
+    try { if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_KEY); } catch (e) {}
+  }
+  function sessionFromToken(t) {
+    const u = t.user || {};
+    return {
+      access_token: t.access_token,
+      refresh_token: t.refresh_token,
+      expires_at: nowSec() + (t.expires_in || 3600),
+      user: { id: u.id, email: u.email, nickname: (u.user_metadata && u.user_metadata.nickname) || '' }
+    };
+  }
+  function traduci(j, fallback) {
+    const m = (j && (j.msg || j.error_description || j.message || j.error)) || fallback;
+    const map = {
+      'Invalid login credentials': 'Email o password non corrette.',
+      'Email not confirmed': "Conferma l'email dal link che ti abbiamo inviato, poi accedi.",
+      'User already registered': 'Questa email è già registrata.',
+      'Password should be at least 6 characters.': 'La password deve avere almeno 6 caratteri.'
+    };
+    return map[m] || m;
+  }
+  async function parseResp(r, fallback) {
+    let j = null;
+    try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(traduci(j, fallback) + ' (HTTP ' + r.status + ')');
+    return j;
+  }
+  function setAuthMsg(id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+  function setSyncMsg(txt) { setAuthMsg('acc-status-sync', txt); }
+
+  async function refreshIfNeeded() {
+    if (!session) return null;
+    if (session.expires_at - nowSec() > 60) return session.access_token;
+    try {
+      const r = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST', headers: authHeaders, body: JSON.stringify({ refresh_token: session.refresh_token })
+      });
+      const t = await parseResp(r, 'Sessione scaduta');
+      saveSession(sessionFromToken(t));
+      return session.access_token;
+    } catch (e) {
+      saveSession(null);
+      updateAccountUI();
+      return null;
+    }
+  }
+
+  async function cloudFetch(path, opts) {
+    const tok = await refreshIfNeeded();
+    if (!tok) throw new Error('non connesso');
+    const o = opts || {};
+    return fetch(SB_URL + path, Object.assign({}, o, {
+      headers: Object.assign({ 'apikey': SB_KEY, 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json' }, o.headers || {})
+    }));
+  }
+
+  // Dati da sincronizzare
+  function payloadCloud() {
+    return {
+      bestScore: stateData.bestScore, maxLevel: stateData.maxLevel,
+      totalCores: stateData.totalCores, coresSpent: stateData.coresSpent,
+      gamesPlayed: stateData.gamesPlayed, totalGrazes: stateData.totalGrazes,
+      supernovaCompletions: stateData.supernovaCompletions,
+      unlocked: stateData.unlocked, equipped: stateData.equipped
+    };
+  }
+  // Unione: i contatori crescono sempre (vince il massimo), le navicelle si sommano
+  function mergeCloud(r) {
+    if (!r) return;
+    stateData.bestScore = Math.max(stateData.bestScore, r.bestScore || 0);
+    stateData.maxLevel = Math.max(stateData.maxLevel, r.maxLevel || 1);
+    stateData.totalCores = Math.max(stateData.totalCores, r.totalCores || 0);
+    stateData.coresSpent = Math.max(stateData.coresSpent, r.coresSpent || 0);
+    stateData.gamesPlayed = Math.max(stateData.gamesPlayed, r.gamesPlayed || 0);
+    stateData.totalGrazes = Math.max(stateData.totalGrazes, r.totalGrazes || 0);
+    stateData.supernovaCompletions = Math.max(stateData.supernovaCompletions, r.supernovaCompletions || 0);
+    stateData.unlocked = Array.from(new Set([].concat(stateData.unlocked, r.unlocked || [])));
+    if (r.equipped && stateData.unlocked.includes(r.equipped)) stateData.equipped = r.equipped;
+    stateData.cores = Math.max(0, stateData.totalCores - stateData.coresSpent);
+    saveState();
+    refreshMenuUI();
+  }
+
+  async function cloudPull() {
+    const r = await cloudFetch('/rest/v1/player_data?select=data&user_id=eq.' + session.user.id);
+    const rows = await parseResp(r, 'Lettura dati non riuscita');
+    return rows.length ? rows[0].data : null;
+  }
+  async function cloudPush() {
+    const r = await cloudFetch('/rest/v1/player_data?on_conflict=user_id', {
+      method: 'POST',
+      headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ user_id: session.user.id, data: payloadCloud() })
+    });
+    if (!r.ok) throw new Error('salvataggio online non riuscito (HTTP ' + r.status + ')');
+  }
+
+  async function syncPush() {
+    if (!session) return;
+    setSyncMsg('Sincronizzazione…');
+    try { await cloudPush(); setSyncMsg('Dati sincronizzati.'); }
+    catch (e) { setSyncMsg('Sincronizzazione non riuscita: ' + String(e.message || e).slice(0, 160)); }
+  }
+  async function syncAfterLogin() {
+    setSyncMsg('Recupero i tuoi dati…');
+    try {
+      const remoto = await cloudPull();
+      mergeCloud(remoto);
+      await cloudPush();
+      setSyncMsg('Dati sincronizzati.');
+    } catch (e) {
+      setSyncMsg('Sincronizzazione non riuscita: ' + String(e.message || e).slice(0, 160));
+    }
+  }
+
+  async function authSignIn(email, password) {
+    const r = await fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST', headers: authHeaders, body: JSON.stringify({ email, password })
+    });
+    const t = await parseResp(r, 'Accesso non riuscito');
+    saveSession(sessionFromToken(t));
+  }
+  async function nickDisponibile(nick) {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/nick_available', {
+      method: 'POST', headers: authHeaders, body: JSON.stringify({ p_nick: nick })
+    });
+    return (await parseResp(r, 'Controllo nome non riuscito')) === true;
+  }
+  async function authSignUp(email, password, nick) {
+    const r = await fetch(SB_URL + '/auth/v1/signup', {
+      method: 'POST', headers: authHeaders, body: JSON.stringify({ email, password, data: { nickname: nick } })
+    });
+    return parseResp(r, 'Registrazione non riuscita');
+  }
+  async function authRecover(email) {
+    const url = SB_URL + '/auth/v1/recover?redirect_to=' + encodeURIComponent(location.origin + location.pathname);
+    const r = await fetch(url, { method: 'POST', headers: authHeaders, body: JSON.stringify({ email }) });
+    await parseResp(r, 'Invio email non riuscito');
+  }
+
+  function updateAccountUI() {
+    const on = !!session;
+    const st = document.getElementById('acc-status');
+    if (st) st.textContent = on
+      ? 'Connesso come ' + session.user.email + '. I dati si sincronizzano a fine partita.'
+      : 'Non connesso: i dati restano solo su questo dispositivo.';
+    const show = (id, v) => { const el = document.getElementById(id); if (el) el.style.display = v ? '' : 'none'; };
+    show('btn-auth-open', !on);
+    show('btn-logout', on);
+    show('btn-sync-now', on);
+    show('btn-nick-change', !on);
+  }
+
+  function openAuth(mode) {
+    const signup = mode === 'signup';
+    document.getElementById('auth-title').textContent = signup ? 'Registrati' : 'Accedi';
+    document.getElementById('auth-nick').style.display = signup ? '' : 'none';
+    document.getElementById('auth-submit').textContent = signup ? 'CREA ACCOUNT' : 'ACCEDI';
+    document.getElementById('auth-submit').dataset.mode = mode;
+    document.getElementById('auth-tab-login').classList.toggle('active-tab', !signup);
+    document.getElementById('auth-tab-signup').classList.toggle('active-tab', signup);
+    document.getElementById('auth-nick').value = getNick();
+    setAuthMsg('auth-error', '');
+    openModal('modal-auth');
+  }
+  document.getElementById('btn-auth-open').addEventListener('click', () => { closeModal('modal-settings'); openAuth('login'); });
+  document.getElementById('auth-tab-login').addEventListener('click', () => openAuth('login'));
+  document.getElementById('auth-tab-signup').addEventListener('click', () => openAuth('signup'));
+
+  document.getElementById('auth-submit').addEventListener('click', async () => {
+    const mode = document.getElementById('auth-submit').dataset.mode || 'login';
+    const email = document.getElementById('auth-email').value.trim();
+    const pass = document.getElementById('auth-pass').value;
+    const nick = document.getElementById('auth-nick').value.trim();
+    const btn = document.getElementById('auth-submit');
+    if (!email || !pass) { setAuthMsg('auth-error', 'Inserisci email e password.'); return; }
+    btn.disabled = true;
+    try {
+      if (mode === 'signup') {
+        const problema = nickProblem(nick);
+        if (problema) throw new Error(problema);
+        if (!(await nickDisponibile(nick))) throw new Error('Nome già usato o non consentito.');
+        const j = await authSignUp(email, pass, nick);
+        if (j && j.access_token) {
+          saveSession(sessionFromToken(j));
+          setNick(nick);
+          closeModal('modal-auth');
+          updateAccountUI();
+          await syncAfterLogin();
+        } else {
+          setAuthMsg('auth-error', 'Ti abbiamo inviato una mail: conferma l\'indirizzo dal link, poi accedi.');
+        }
+      } else {
+        await authSignIn(email, pass);
+        if (session.user.nickname) setNick(session.user.nickname);
+        closeModal('modal-auth');
+        updateAccountUI();
+        await syncAfterLogin();
+      }
+    } catch (e) {
+      setAuthMsg('auth-error', String(e.message || e));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('auth-forgot').addEventListener('click', async () => {
+    const email = document.getElementById('auth-email').value.trim();
+    if (!email) { setAuthMsg('auth-error', 'Scrivi prima la tua email, poi premi di nuovo.'); return; }
+    try {
+      await authRecover(email);
+      setAuthMsg('auth-error', 'Se l\'email è registrata, ti abbiamo inviato il link per cambiare password.');
+    } catch (e) { setAuthMsg('auth-error', String(e.message || e)); }
+  });
+
+  // Ritorno dal link "password dimenticata"
+  function checkRecoveryHash() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get('type') === 'recovery' && h.get('access_token')) {
+      pendingRecovery = { access_token: h.get('access_token'), refresh_token: h.get('refresh_token') || '' };
+      history.replaceState(null, '', location.pathname + location.search);
+      openModal('modal-reset');
+    }
+  }
+  document.getElementById('reset-submit').addEventListener('click', async () => {
+    const pw = document.getElementById('reset-pass').value;
+    if (pw.length < 6) { setAuthMsg('reset-msg', 'La password deve avere almeno 6 caratteri.'); return; }
+    if (!pendingRecovery) { setAuthMsg('reset-msg', 'Link scaduto: richiedi un nuovo link.'); return; }
+    try {
+      const r = await fetch(SB_URL + '/auth/v1/user', {
+        method: 'PUT',
+        headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + pendingRecovery.access_token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pw })
+      });
+      const u = await parseResp(r, 'Cambio password non riuscito');
+      saveSession({
+        access_token: pendingRecovery.access_token, refresh_token: pendingRecovery.refresh_token,
+        expires_at: nowSec() + 3600,
+        user: { id: u.id, email: u.email, nickname: (u.user_metadata && u.user_metadata.nickname) || '' }
+      });
+      pendingRecovery = null;
+      if (session.user.nickname) setNick(session.user.nickname);
+      closeModal('modal-reset');
+      updateAccountUI();
+      await syncAfterLogin();
+    } catch (e) { setAuthMsg('reset-msg', String(e.message || e)); }
+  });
+
+  document.getElementById('btn-logout').addEventListener('click', () => {
+    saveSession(null);
+    updateAccountUI();
+    setSyncMsg('Disconnesso. I dati restano su questo dispositivo.');
+  });
+  document.getElementById('btn-sync-now').addEventListener('click', syncAfterLogin);
+
   applyHandednessUI();
   refreshMenuUI();
+  updateAccountUI();
+  checkRecoveryHash();
   if (!getNick()) openNickModal(true);
 })();
 </script>
