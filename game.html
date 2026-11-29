@@ -3032,7 +3032,47 @@
   const authHeaders = { 'apikey': SB_KEY, 'Content-Type': 'application/json' };
   const nowSec = () => Math.floor(Date.now() / 1000);
 
+  // Progressi ospite: salvati da parte al login, ripristinati al logout
+  const GUEST_KEY = 'nd_guest';
+  function progressSnapshot() {
+    return {
+      bestScore: stateData.bestScore, maxLevel: stateData.maxLevel,
+      totalCores: stateData.totalCores, coresSpent: stateData.coresSpent,
+      gamesPlayed: stateData.gamesPlayed, totalGrazes: stateData.totalGrazes,
+      supernovaCompletions: stateData.supernovaCompletions,
+      unlocked: stateData.unlocked, equipped: stateData.equipped, resetAt: stateData.resetAt
+    };
+  }
+  function applyProgress(r) {
+    const x = r || {};
+    stateData.bestScore = x.bestScore || 0;
+    stateData.maxLevel = x.maxLevel || 1;
+    stateData.totalCores = x.totalCores || 0;
+    stateData.coresSpent = x.coresSpent || 0;
+    stateData.gamesPlayed = x.gamesPlayed || 0;
+    stateData.totalGrazes = x.totalGrazes || 0;
+    stateData.supernovaCompletions = x.supernovaCompletions || 0;
+    stateData.unlocked = Array.from(new Set(['mk1'].concat(x.unlocked || [])));
+    stateData.equipped = (x.equipped && stateData.unlocked.includes(x.equipped)) ? x.equipped : 'mk1';
+    stateData.resetAt = x.resetAt || 0;
+    stateData.cores = Math.max(0, stateData.totalCores - stateData.coresSpent);
+    saveState();
+    refreshMenuUI();
+    if (typeof renderHangar === 'function') renderHangar();
+  }
+  function snapshotGuest() {
+    try { localStorage.setItem(GUEST_KEY, JSON.stringify(progressSnapshot())); } catch (e) {}
+  }
+  function restoreGuest() {
+    let g = null;
+    try { g = JSON.parse(localStorage.getItem(GUEST_KEY) || 'null'); } catch (e) { g = null; }
+    try { localStorage.removeItem(GUEST_KEY); } catch (e) {}
+    applyProgress(g);
+  }
+
   function saveSession(s) {
+    if (s && !session) snapshotGuest();
+    if (!s && session) { session = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) {} restoreGuest(); return; }
     session = s;
     try { if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_KEY); } catch (e) {}
   }
@@ -3211,8 +3251,24 @@
     try { await cloudPush(); setSyncMsg('Dati sincronizzati.'); }
     catch (e) { setSyncMsg('Sincronizzazione non riuscita: ' + String(e.message || e).slice(0, 160)); }
   }
+  // Al login: i dati del dispositivo sono dell'ospite (già salvati), quelli dell'account vengono adottati
   async function syncAfterLogin() {
     setSyncMsg('Recupero i tuoi dati…');
+    let remoto;
+    try { remoto = await cloudPull(); }
+    catch (e) {
+      saveSession(null);
+      updateAccountUI();
+      setSyncMsg('Accesso annullato: dati online non raggiungibili. Riprova più tardi.');
+      return;
+    }
+    applyProgress(remoto || {});
+    try { await cloudPush(); setSyncMsg('Dati sincronizzati.'); }
+    catch (e) { setSyncMsg('Dati caricati, ma il salvataggio online non è riuscito: ' + String(e.message || e).slice(0, 120)); }
+  }
+  // Sincronizza ora: unisce i dati locali con quelli online dello stesso account
+  async function syncNow() {
+    setSyncMsg('Sincronizzazione…');
     try {
       const remoto = await cloudPull();
       mergeCloud(remoto);
@@ -3365,12 +3421,20 @@
     } catch (e) { setAuthMsg('reset-msg', String(e.message || e)); }
   });
 
-  document.getElementById('btn-logout').addEventListener('click', () => {
+  document.getElementById('btn-logout').addEventListener('click', async () => {
+    if (session) {
+      let salvato = true;
+      try { await cloudPush(); } catch (e) { salvato = false; }
+      if (!salvato && !confirm('I progressi di questo account non sono stati salvati online. Se esci ora, quelli non ancora salvati andranno persi. Vuoi uscire comunque?')) {
+        setSyncMsg('Uscita annullata: i progressi non sono ancora salvati online. Riprova più tardi.');
+        return;
+      }
+    }
     saveSession(null);
     updateAccountUI();
-    setSyncMsg('Disconnesso. I dati restano su questo dispositivo.');
+    setSyncMsg('Disconnesso. Sul dispositivo tornano i progressi dell\'ospite.');
   });
-  document.getElementById('btn-sync-now').addEventListener('click', syncAfterLogin);
+  document.getElementById('btn-sync-now').addEventListener('click', syncNow);
 
   applyHandednessUI();
   refreshMenuUI();
