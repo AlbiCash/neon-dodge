@@ -454,6 +454,8 @@
     padding: 16px;
   }
   .modal.open { display: flex; }
+  .modal-card, .modal-card * { touch-action: pan-y; }
+  .modal-card { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .modal-card {
     background: var(--panel);
     border: 1px solid rgba(0, 243, 255, 0.4);
