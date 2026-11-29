@@ -822,6 +822,9 @@
       <button class="btn-secondary" id="btn-progress">&#128202; Statistiche</button>
       <button class="icon-btn" id="btn-settings" aria-label="Impostazioni" title="Impostazioni">&#9881;&#65039;</button>
     </div>
+    <div style="margin-top:8px;">
+      <button class="btn-secondary" id="btn-account-menu" style="width:100%;margin:0;">&#128272; Accedi / Registrati</button>
+    </div>
 
     <div class="menu-footer">
       <div class="footer-links">
@@ -945,6 +948,7 @@
     <input id="nick-input" maxlength="14" autocomplete="off" placeholder="Da 2 a 14 caratteri" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;">
     <div id="nick-error" style="color:#ff77b7;font-size:12px;min-height:18px;margin:6px 0;"></div>
     <button class="btn-primary" id="btn-nick-save">CONFERMA</button>
+    <button class="btn-secondary" id="btn-nick-login" style="width:100%;margin-top:10px;display:none;">Ho già un account: accedi</button>
   </div>
 </div>
 
@@ -2908,13 +2912,26 @@
     openModal('modal-nick');
   }
   document.getElementById('btn-nick-change').addEventListener('click', () => openNickModal(false));
-  document.getElementById('btn-nick-save').addEventListener('click', () => {
+  document.getElementById('btn-nick-save').addEventListener('click', async () => {
     const v = document.getElementById('nick-input').value.trim();
     const problema = nickProblem(v);
     document.getElementById('nick-error').textContent = problema || '';
     if (problema) return;
+    if (!session) {
+      let libero = true;
+      try { libero = await nickDisponibile(v); } catch (e) { libero = true; }
+      if (!libero) {
+        document.getElementById('nick-error').textContent = 'Questo nome è già registrato. Se è tuo, accedi con email e password per riprendere i tuoi dati.';
+        document.getElementById('btn-nick-login').style.display = '';
+        return;
+      }
+    }
     setNick(v);
     closeModal('modal-nick');
+  });
+  document.getElementById('btn-nick-login').addEventListener('click', () => {
+    closeModal('modal-nick');
+    openAuth('login');
   });
   document.getElementById('nick-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') document.getElementById('btn-nick-save').click();
@@ -3109,6 +3126,8 @@
     show('btn-logout', on);
     show('btn-sync-now', on);
     show('btn-nick-change', !on);
+    const am = document.getElementById('btn-account-menu');
+    if (am) am.textContent = on ? '\u{1F510} Account: ' + (session.user.nickname || session.user.email) : '\u{1F510} Accedi / Registrati';
   }
 
   function openAuth(mode) {
@@ -3124,6 +3143,9 @@
     openModal('modal-auth');
   }
   document.getElementById('btn-auth-open').addEventListener('click', () => { closeModal('modal-settings'); openAuth('login'); });
+  document.getElementById('btn-account-menu').addEventListener('click', () => {
+    if (session) openModal('modal-settings'); else openAuth('login');
+  });
   document.getElementById('auth-tab-login').addEventListener('click', () => openAuth('login'));
   document.getElementById('auth-tab-signup').addEventListener('click', () => openAuth('signup'));
 
