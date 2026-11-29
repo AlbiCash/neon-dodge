@@ -2821,8 +2821,23 @@
   function openModal(id) {
     document.getElementById(id).classList.add('open');
   }
-  function closeModal(id) {
+  // Sottomenu aperti dalle Impostazioni: alla chiusura si torna alle Impostazioni
+  const SUB_FROM_SETTINGS = ['modal-legal', 'modal-feedback', 'modal-wipe', 'modal-auth', 'modal-nick'];
+  let subFromSettings = false;
+  function hideModal(id) {
     document.getElementById(id).classList.remove('open');
+  }
+  function closeModal(id) {
+    hideModal(id);
+    if (subFromSettings && SUB_FROM_SETTINGS.includes(id)) {
+      subFromSettings = false;
+      openModal('modal-settings');
+    }
+  }
+  function openFromSettings(id) {
+    subFromSettings = true;
+    hideModal('modal-settings');
+    openModal(id);
   }
 
   document.querySelectorAll('[data-close]').forEach(btn => {
@@ -2986,7 +3001,7 @@
 
   document.getElementById('btn-lb').addEventListener('click', () => { loadLeaderboard(); openModal('modal-lb'); });
   document.getElementById('btn-settings').addEventListener('click', () => openModal('modal-settings'));
-  document.getElementById('btn-nick-change').addEventListener('click', () => closeModal('modal-settings'));
+  document.getElementById('btn-nick-change').addEventListener('click', () => hideModal('modal-settings'));
   document.getElementById('btn-lb-refresh').addEventListener('click', loadLeaderboard);
 
   const getNick = () => { try { return localStorage.getItem('nd_nick') || ''; } catch (e) { return ''; } };
@@ -3022,7 +3037,7 @@
     document.getElementById('nick-error').textContent = '';
     openModal('modal-nick');
   }
-  document.getElementById('btn-nick-change').addEventListener('click', () => openNickModal(false));
+  document.getElementById('btn-nick-change').addEventListener('click', () => { subFromSettings = true; openNickModal(false); });
   document.getElementById('btn-nick-save').addEventListener('click', async () => {
     const v = document.getElementById('nick-input').value.trim();
     const problema = nickProblem(v);
@@ -3041,7 +3056,8 @@
     closeModal('modal-nick');
   });
   document.getElementById('btn-nick-login').addEventListener('click', () => {
-    closeModal('modal-nick');
+    hideModal('modal-nick');
+    subFromSettings = false;
     openAuth('login');
   });
   document.getElementById('nick-input').addEventListener('keydown', (e) => {
@@ -3267,8 +3283,7 @@
     wipePass.style.display = session ? '' : 'none';
     setAuthMsg('wipe-msg', '');
     refreshWipeBtn();
-    closeModal('modal-settings');
-    openModal('modal-wipe');
+    openFromSettings('modal-wipe');
   });
   document.getElementById('wipe-cancel').addEventListener('click', () => closeModal('modal-wipe'));
   wipeConfirm.addEventListener('click', async () => {
@@ -3391,10 +3406,9 @@
     setAuthMsg('auth-error', '');
     openModal('modal-auth');
   }
-  document.getElementById('btn-auth-open').addEventListener('click', () => { closeModal('modal-settings'); openAuth('login'); });
+  document.getElementById('btn-auth-open').addEventListener('click', () => { subFromSettings = true; hideModal('modal-settings'); openAuth('login'); });
   document.getElementById('btn-legal-open').addEventListener('click', () => {
-    closeModal('modal-settings');
-    openModal('modal-legal');
+    openFromSettings('modal-legal');
   });
   document.getElementById('btn-account-menu').addEventListener('click', () => {
     if (session) openModal('modal-settings'); else openAuth('login');
@@ -3564,8 +3578,8 @@
     fbDraftStars = Number(b.dataset.v); fbRenderStars(fbDraftStars);
   }));
   document.getElementById('fb-type').addEventListener('change', fbUpdateForm);
-  document.getElementById('btn-feedback-open').addEventListener('click', () => { closeModal('modal-settings'); openFeedback(); });
-  document.getElementById('fb-guest-login').addEventListener('click', () => { closeModal('modal-feedback'); openAuth('signup'); });
+  document.getElementById('btn-feedback-open').addEventListener('click', () => { subFromSettings = true; hideModal('modal-settings'); openFeedback(); });
+  document.getElementById('fb-guest-login').addEventListener('click', () => { hideModal('modal-feedback'); subFromSettings = false; openAuth('signup'); });
   document.getElementById('fb-guest-later').addEventListener('click', () => { const f = fbState(); f.next = stateData.gamesPlayed + 10; fbSave(f); closeModal('modal-feedback'); });
   document.getElementById('fb-later').addEventListener('click', () => { const f = fbState(); f.next = stateData.gamesPlayed + 10; fbSave(f); closeModal('modal-feedback'); });
   document.getElementById('fb-never').addEventListener('click', () => { const f = fbState(); f.never = true; fbSave(f); closeModal('modal-feedback'); });
