@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neon-dodge-v0.61-beta';
+const CACHE_NAME = 'neon-dodge-v0.7-beta';
 const ASSETS = [
   './',
   './index.html',
