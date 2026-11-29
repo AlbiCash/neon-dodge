@@ -1017,6 +1017,51 @@
   </div>
 </div>
 
+<div class="modal" id="modal-feedback">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Il tuo feedback</h2>
+      <button class="close-modal" data-close="modal-feedback">&times;</button>
+    </div>
+    <div id="fb-guest" style="display:none;">
+      <p class="subtitle" style="margin-bottom:12px;">Per lasciare un feedback serve un account. La registrazione richiede pochi secondi e il tuo voto resta lo stesso su tutti i dispositivi.</p>
+      <button class="btn-primary" id="fb-guest-login">ACCEDI / REGISTRATI</button>
+      <button class="btn-secondary" id="fb-guest-later" style="width:100%;margin-top:8px;">Non ora</button>
+    </div>
+    <div id="fb-form">
+      <p class="subtitle" id="fb-current" style="margin-bottom:4px;"></p>
+      <div id="fb-stars" style="display:flex;justify-content:center;gap:6px;margin:8px 0 12px;">
+        <button class="fb-star" data-v="1" style="background:none;border:none;font-size:34px;color:#ffd700;cursor:pointer;">&#9734;</button>
+        <button class="fb-star" data-v="2" style="background:none;border:none;font-size:34px;color:#ffd700;cursor:pointer;">&#9734;</button>
+        <button class="fb-star" data-v="3" style="background:none;border:none;font-size:34px;color:#ffd700;cursor:pointer;">&#9734;</button>
+        <button class="fb-star" data-v="4" style="background:none;border:none;font-size:34px;color:#ffd700;cursor:pointer;">&#9734;</button>
+        <button class="fb-star" data-v="5" style="background:none;border:none;font-size:34px;color:#ffd700;cursor:pointer;">&#9734;</button>
+      </div>
+      <select id="fb-type" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:8px;">
+        <option value="feedback">Feedback sul gioco</option>
+        <option value="bug">Segnala un bug</option>
+      </select>
+      <div id="fb-bug-fields" style="display:none;">
+        <select id="fb-device" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #ff77b7;background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:8px;">
+          <option value="">Dispositivo usato…</option>
+          <option value="PC">PC</option>
+          <option value="Tablet">Tablet</option>
+          <option value="Telefono">Telefono</option>
+        </select>
+        <input id="fb-os" maxlength="40" autocomplete="off" placeholder="Sistema operativo e versione (es. Android 15, Windows 11, iOS 18)" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #ff77b7;background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:8px;">
+      </div>
+      <textarea id="fb-text" maxlength="300" rows="4" placeholder="Cosa ti piace o cosa cambieresti? (facoltativo)" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;resize:vertical;"></textarea>
+      <p class="subtitle" style="font-size:11px;margin:6px 0;">I commenti si aggiungono in fondo e non si modificano. Il voto puoi cambiarlo quando vuoi.</p>
+      <div id="fb-msg" style="color:#ff77b7;font-size:12px;min-height:18px;margin:6px 0;"></div>
+      <button class="btn-primary" id="fb-send">INVIA</button>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn-secondary" id="fb-later" style="flex:1;">Non ora</button>
+        <button class="btn-secondary" id="fb-never" style="flex:1;">Non chiedere più</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modal-settings">
   <div class="modal-card">
     <div class="modal-header">
@@ -1036,6 +1081,7 @@
     </div>
     <p id="acc-status-sync" class="subtitle" style="margin:8px 0 0;min-height:16px;"></p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;">
+      <button class="btn-secondary" id="btn-feedback-open">&#11088; Lascia un feedback</button>
       <button class="btn-secondary" id="btn-legal-open">&#128737;&#65039; Legale &amp; Privacy</button>
       <button class="btn-secondary" id="btn-wipe-open" style="border-color:#ff77b7;color:#ff77b7;">&#9888;&#65039; Ricomincia da zero</button>
     </div>
@@ -1060,6 +1106,9 @@
         </div>
         <div class="rules-item purple">
           <strong>Classifica pubblica:</strong> nome in classifica, punteggio, livello, durata della partita e navicella vengono mostrati a tutti i giocatori. Non vengono mostrati email né altri dati personali.
+        </div>
+        <div class="rules-item purple">
+          <strong>Feedback e segnalazioni:</strong> il voto (1-5 stelle), i commenti e le segnalazioni di bug sono collegati al tuo account, con dispositivo e sistema operativo se li indichi. Sul sito viene mostrata solo la media dei voti. Commenti e segnalazioni restano visibili solo a chi gestisce il gioco.
         </div>
         <div class="rules-item purple">
           <strong>Servizi terzi:</strong> account, classifica e sincronizzazione sono ospitati su Supabase, che tratta i dati per conto del gioco. Le email di conferma e di recupero password sono inviate dal servizio di autenticazione.
@@ -1899,6 +1948,7 @@
     autoSubmitRun(lastRun);
     document.getElementById('gameover-overlay').style.display = 'flex';
     refreshMenuUI();
+    setTimeout(maybeFeedbackPrompt, 1200);
   }
 
   function absorbHit(reason) {
@@ -3444,6 +3494,127 @@
     openNickModal(true);
   });
   document.getElementById('btn-sync-now').addEventListener('click', syncNow);
+
+  /* ================= FEEDBACK ================= */
+  const FB_KEY = 'nd_fb';
+  const fbState = () => {
+    const base = { next: 3, never: false, voted: false, stars: 0 };
+    try { return Object.assign(base, JSON.parse(localStorage.getItem(FB_KEY) || '{}')); } catch (e) { return base; }
+  };
+  const fbSave = (f) => { try { localStorage.setItem(FB_KEY, JSON.stringify(f)); } catch (e) {} };
+  let fbDraftStars = 0;
+
+  function fbRenderStars(n) {
+    document.querySelectorAll('#fb-stars .fb-star').forEach((b, i) => { b.innerHTML = i < n ? '&#9733;' : '&#9734;'; });
+  }
+  function fbUpdateForm() {
+    const isBug = document.getElementById('fb-type').value === 'bug';
+    document.getElementById('fb-bug-fields').style.display = isBug ? '' : 'none';
+    document.getElementById('fb-text').placeholder = isBug
+      ? 'Cosa è successo? Come si riproduce il problema?'
+      : 'Cosa ti piace o cosa cambieresti? (facoltativo)';
+  }
+  function fbCurrentText(n) {
+    return n ? 'Il tuo voto: ' + '\u2605'.repeat(n) + '\u2606'.repeat(5 - n) : 'Non hai ancora votato.';
+  }
+  async function fbLoadMine() {
+    try {
+      const r = await cloudFetch('/rest/v1/feedback?select=stars&user_id=eq.' + session.user.id);
+      if (!r.ok) return;
+      const rows = await r.json();
+      const st = (rows.length && rows[0].stars) ? rows[0].stars : 0;
+      const f = fbState(); f.stars = st; f.voted = st > 0; fbSave(f);
+      fbDraftStars = st; fbRenderStars(st);
+      document.getElementById('fb-current').textContent = fbCurrentText(st);
+    } catch (e) {}
+  }
+  function openFeedback() {
+    const guest = !session;
+    document.getElementById('fb-guest').style.display = guest ? '' : 'none';
+    document.getElementById('fb-form').style.display = guest ? 'none' : '';
+    document.getElementById('fb-msg').textContent = '';
+    document.getElementById('fb-text').value = '';
+    document.getElementById('fb-os').value = '';
+    document.getElementById('fb-device').value = '';
+    document.getElementById('fb-type').value = 'feedback';
+    fbUpdateForm();
+    if (!guest) {
+      const f = fbState();
+      fbDraftStars = f.stars || 0;
+      fbRenderStars(fbDraftStars);
+      document.getElementById('fb-current').textContent = fbCurrentText(fbDraftStars);
+      fbLoadMine();
+    }
+    openModal('modal-feedback');
+  }
+  function testoProblem(raw) {
+    const n = String(raw).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[013457@$!]/g, c => ({ '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '@': 'a', '$': 's', '!': 'i' })[c]);
+    const compact = n.replace(/[^a-z]/g, '');
+    const tokens = n.split(/[^a-z]+/);
+    if (BAD_STEMS.some(x => compact.includes(x)) || tokens.some(w => BAD_WORDS.includes(w))) return 'Il testo contiene parole non consentite.';
+    return null;
+  }
+  async function fbError(r) {
+    try { const j = await r.json(); return j.message || ('Errore ' + r.status); } catch (e) { return 'Errore ' + r.status; }
+  }
+  document.querySelectorAll('#fb-stars .fb-star').forEach(b => b.addEventListener('click', () => {
+    fbDraftStars = Number(b.dataset.v); fbRenderStars(fbDraftStars);
+  }));
+  document.getElementById('fb-type').addEventListener('change', fbUpdateForm);
+  document.getElementById('btn-feedback-open').addEventListener('click', () => { closeModal('modal-settings'); openFeedback(); });
+  document.getElementById('fb-guest-login').addEventListener('click', () => { closeModal('modal-feedback'); openAuth('signup'); });
+  document.getElementById('fb-guest-later').addEventListener('click', () => { const f = fbState(); f.next = stateData.gamesPlayed + 10; fbSave(f); closeModal('modal-feedback'); });
+  document.getElementById('fb-later').addEventListener('click', () => { const f = fbState(); f.next = stateData.gamesPlayed + 10; fbSave(f); closeModal('modal-feedback'); });
+  document.getElementById('fb-never').addEventListener('click', () => { const f = fbState(); f.never = true; fbSave(f); closeModal('modal-feedback'); });
+
+  document.getElementById('fb-send').addEventListener('click', async () => {
+    if (!session) return;
+    const msg = (t) => { document.getElementById('fb-msg').textContent = t; };
+    const type = document.getElementById('fb-type').value;
+    const text = document.getElementById('fb-text').value.trim();
+    const device = document.getElementById('fb-device').value;
+    const os = document.getElementById('fb-os').value.trim();
+    const f = fbState();
+    if (!fbDraftStars && !text) { msg('Scegli un voto o scrivi un commento.'); return; }
+    if (type === 'bug') {
+      if (!device) { msg('Indica il dispositivo usato.'); return; }
+      if (os.length < 2) { msg('Indica il sistema operativo e la versione.'); return; }
+      if (!text) { msg('Descrivi il bug.'); return; }
+    }
+    if (text) { const p = testoProblem(text); if (p) { msg(p); return; } }
+    const btn = document.getElementById('fb-send');
+    btn.disabled = true;
+    try {
+      if (fbDraftStars && fbDraftStars !== f.stars) {
+        const r = await cloudFetch('/rest/v1/rpc/feedback_set_stars', { method: 'POST', body: JSON.stringify({ p_stars: fbDraftStars }) });
+        if (!r.ok) throw new Error(await fbError(r));
+      }
+      if (text) {
+        const r = await cloudFetch('/rest/v1/rpc/feedback_add_note', {
+          method: 'POST',
+          body: JSON.stringify({ p_kind: type, p_text: text, p_device: type === 'bug' ? device : null, p_os: type === 'bug' ? os : null, p_game: GAME_VERSION })
+        });
+        if (!r.ok) throw new Error(await fbError(r));
+      }
+      f.stars = fbDraftStars || f.stars; f.voted = f.stars > 0; fbSave(f);
+      closeModal('modal-feedback');
+      alert('Grazie! Il tuo feedback è stato inviato.');
+    } catch (e) {
+      msg(String(e.message || e));
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Dopo alcune partite compare la richiesta di feedback (sempre dopo il game over)
+  function maybeFeedbackPrompt() {
+    const f = fbState();
+    if (f.never) return;
+    if (session && f.voted) return;
+    if (stateData.gamesPlayed < f.next) return;
+    openFeedback();
+  }
 
   applyHandednessUI();
   refreshMenuUI();
