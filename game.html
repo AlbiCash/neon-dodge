@@ -987,6 +987,36 @@
   </div>
 </div>
 
+<div class="modal" id="modal-wipe">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 style="color:#ff77b7;">Ricomincia da zero</h2>
+      <button class="close-modal" data-close="modal-wipe">&times;</button>
+    </div>
+    <div class="rules-list">
+      <div class="rules-item pink">
+        <strong>Cosa succede:</strong>
+        <ul class="list-disc pl-5 space-y-1 mt-2">
+          <li>torni alla navicella MK-I, senza altre navicelle sbloccate;</li>
+          <li>Nuclei (in tasca e totali), Record, Livello Max, partite, graze e Supernova tornano a zero;</li>
+          <li><strong>i punteggi già pubblicati in Classifica restano</strong>: il tuo nome in classifica resta quello con il miglior punteggio ottenuto finora;</li>
+          <li>il nome del pilota e l'account restano;</li>
+          <li>se hai un account, il reset viene applicato anche online e su tutti i dispositivi dove accedi;</li>
+          <li><strong>l'operazione non si può annullare.</strong></li>
+        </ul>
+      </div>
+    </div>
+    <p class="subtitle" style="margin:12px 0 6px;">Per confermare scrivi <strong>RESET</strong>.</p>
+    <input id="wipe-word" autocomplete="off" placeholder="RESET" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #ff77b7;background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:8px;">
+    <input id="wipe-pass" type="password" autocomplete="current-password" placeholder="Password del tuo account" style="display:none;width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #ff77b7;background:#06061a;color:#fff;font-family:inherit;font-size:15px;margin-bottom:8px;">
+    <div id="wipe-msg" style="color:#ff77b7;font-size:12px;min-height:18px;margin:6px 0;"></div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn-secondary" id="wipe-cancel" style="flex:1;">Annulla</button>
+      <button class="btn-primary" id="wipe-confirm" disabled style="flex:1;opacity:.4;">AZZERA</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modal-settings">
   <div class="modal-card">
     <div class="modal-header">
@@ -1007,6 +1037,7 @@
     <p id="acc-status-sync" class="subtitle" style="margin:8px 0 0;min-height:16px;"></p>
     <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;">
       <button class="btn-secondary" id="btn-legal-open">&#128737;&#65039; Legale &amp; Privacy</button>
+      <button class="btn-secondary" id="btn-wipe-open" style="border-color:#ff77b7;color:#ff77b7;">&#9888;&#65039; Ricomincia da zero</button>
     </div>
   </div>
 </div>
@@ -1206,7 +1237,8 @@
     maxLevel: store.get('nd_maxlv', 1),
     unlocked: store.get('nd_unlocked', ['mk1']),
     equipped: store.get('nd_equipped', 'mk1'),
-    handedness: store.get('nd_handedness', 'right')
+    handedness: store.get('nd_handedness', 'right'),
+    resetAt: store.get('nd_reset_at', 0)
   };
 
   function saveState() {
@@ -1221,6 +1253,7 @@
     store.set('nd_unlocked', stateData.unlocked);
     store.set('nd_equipped', stateData.equipped);
     store.set('nd_handedness', stateData.handedness);
+    store.set('nd_reset_at', stateData.resetAt);
   }
 
   function applyHandednessUI() {
@@ -3060,6 +3093,7 @@
   // Dati da sincronizzare
   function payloadCloud() {
     return {
+      resetAt: stateData.resetAt,
       bestScore: stateData.bestScore, maxLevel: stateData.maxLevel,
       totalCores: stateData.totalCores, coresSpent: stateData.coresSpent,
       gamesPlayed: stateData.gamesPlayed, totalGrazes: stateData.totalGrazes,
@@ -3067,22 +3101,95 @@
       unlocked: stateData.unlocked, equipped: stateData.equipped
     };
   }
-  // Unione: i contatori crescono sempre (vince il massimo), le navicelle si sommano
+  // Unione: se il reset è più recente del cloud, vince il reset; altrimenti i contatori crescono (vince il massimo)
   function mergeCloud(r) {
     if (!r) return;
-    stateData.bestScore = Math.max(stateData.bestScore, r.bestScore || 0);
-    stateData.maxLevel = Math.max(stateData.maxLevel, r.maxLevel || 1);
-    stateData.totalCores = Math.max(stateData.totalCores, r.totalCores || 0);
-    stateData.coresSpent = Math.max(stateData.coresSpent, r.coresSpent || 0);
-    stateData.gamesPlayed = Math.max(stateData.gamesPlayed, r.gamesPlayed || 0);
-    stateData.totalGrazes = Math.max(stateData.totalGrazes, r.totalGrazes || 0);
-    stateData.supernovaCompletions = Math.max(stateData.supernovaCompletions, r.supernovaCompletions || 0);
-    stateData.unlocked = Array.from(new Set([].concat(stateData.unlocked, r.unlocked || [])));
-    if (r.equipped && stateData.unlocked.includes(r.equipped)) stateData.equipped = r.equipped;
+    const rReset = r.resetAt || 0, lReset = stateData.resetAt || 0;
+    if (lReset > rReset) return; // il reset locale è più recente: il cloud verrà sovrascritto dal push
+    if (rReset > lReset) {
+      stateData.resetAt = rReset;
+      stateData.bestScore = r.bestScore || 0;
+      stateData.maxLevel = r.maxLevel || 1;
+      stateData.totalCores = r.totalCores || 0;
+      stateData.coresSpent = r.coresSpent || 0;
+      stateData.gamesPlayed = r.gamesPlayed || 0;
+      stateData.totalGrazes = r.totalGrazes || 0;
+      stateData.supernovaCompletions = r.supernovaCompletions || 0;
+      stateData.unlocked = Array.from(new Set(['mk1'].concat(r.unlocked || [])));
+      stateData.equipped = (r.equipped && stateData.unlocked.includes(r.equipped)) ? r.equipped : 'mk1';
+    } else {
+      stateData.bestScore = Math.max(stateData.bestScore, r.bestScore || 0);
+      stateData.maxLevel = Math.max(stateData.maxLevel, r.maxLevel || 1);
+      stateData.totalCores = Math.max(stateData.totalCores, r.totalCores || 0);
+      stateData.coresSpent = Math.max(stateData.coresSpent, r.coresSpent || 0);
+      stateData.gamesPlayed = Math.max(stateData.gamesPlayed, r.gamesPlayed || 0);
+      stateData.totalGrazes = Math.max(stateData.totalGrazes, r.totalGrazes || 0);
+      stateData.supernovaCompletions = Math.max(stateData.supernovaCompletions, r.supernovaCompletions || 0);
+      stateData.unlocked = Array.from(new Set([].concat(stateData.unlocked, r.unlocked || [])));
+      if (r.equipped && stateData.unlocked.includes(r.equipped)) stateData.equipped = r.equipped;
+    }
     stateData.cores = Math.max(0, stateData.totalCores - stateData.coresSpent);
     saveState();
     refreshMenuUI();
   }
+
+  // Azzeramento progressi: il marcatore resetAt serve a non far risalire i vecchi valori dal cloud
+  function resetProgress() {
+    stateData.bestScore = 0;
+    stateData.maxLevel = 1;
+    stateData.cores = 0;
+    stateData.totalCores = 0;
+    stateData.coresSpent = 0;
+    stateData.gamesPlayed = 0;
+    stateData.totalGrazes = 0;
+    stateData.supernovaCompletions = 0;
+    stateData.unlocked = ['mk1'];
+    stateData.equipped = 'mk1';
+    stateData.resetAt = Date.now();
+    saveState();
+    refreshMenuUI();
+    if (typeof renderHangar === 'function') renderHangar();
+  }
+
+  const wipeWord = document.getElementById('wipe-word');
+  const wipePass = document.getElementById('wipe-pass');
+  const wipeConfirm = document.getElementById('wipe-confirm');
+  function refreshWipeBtn() {
+    const ok = wipeWord.value.trim() === 'RESET' && (!session || wipePass.value.length > 0);
+    wipeConfirm.disabled = !ok;
+    wipeConfirm.style.opacity = ok ? '1' : '.4';
+  }
+  wipeWord.addEventListener('input', refreshWipeBtn);
+  wipePass.addEventListener('input', refreshWipeBtn);
+  document.getElementById('btn-wipe-open').addEventListener('click', () => {
+    wipeWord.value = '';
+    wipePass.value = '';
+    wipePass.style.display = session ? '' : 'none';
+    setAuthMsg('wipe-msg', '');
+    refreshWipeBtn();
+    closeModal('modal-settings');
+    openModal('modal-wipe');
+  });
+  document.getElementById('wipe-cancel').addEventListener('click', () => closeModal('modal-wipe'));
+  wipeConfirm.addEventListener('click', async () => {
+    if (wipeWord.value.trim() !== 'RESET') return;
+    wipeConfirm.disabled = true;
+    try {
+      if (session) {
+        try { await authSignIn(session.user.email, wipePass.value); }
+        catch (e) { setAuthMsg('wipe-msg', 'Password non corretta. Nessun dato è stato azzerato.'); wipeConfirm.disabled = false; return; }
+      }
+      resetProgress();
+      if (session) {
+        try { await cloudPush(); }
+        catch (e) { setAuthMsg('wipe-msg', 'Azzerato sul dispositivo, ma il cloud non è stato aggiornato: ' + String(e.message || e).slice(0, 120)); return; }
+      }
+      closeModal('modal-wipe');
+      alert('Progressi azzerati. Il nome e la classifica restano.');
+    } finally {
+      wipeConfirm.disabled = false;
+    }
+  });
 
   async function cloudPull() {
     const r = await cloudFetch('/rest/v1/player_data?select=data&user_id=eq.' + session.user.id);
