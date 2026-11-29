@@ -1002,13 +1002,36 @@
       <button class="btn-secondary" id="btn-logout">Esci dall'account</button>
     </div>
     <p id="acc-status-sync" class="subtitle" style="margin:8px 0 0;min-height:16px;"></p>
-    <div class="lb-sub" style="margin-top:18px;">Legale &amp; Privacy</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;">
+      <button class="btn-secondary" id="btn-legal-open">&#128737;&#65039; Legale &amp; Privacy</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-legal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Legale &amp; Privacy</h2>
+      <button class="close-modal" data-close="modal-legal">&times;</button>
+    </div>
     <div class="rules-list">
         <div class="rules-item">
           <strong>Copyright &amp; Licenza:</strong> NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash) è un'opera originale protetta da diritto d'autore. È vietata la redistribuzione commerciale non autorizzata.
         </div>
         <div class="rules-item purple">
-          <strong>Salvataggio Locale &amp; Privacy:</strong> Record, livelli, Nuclei e statistiche restano salvati esclusivamente nella memoria del tuo browser (<code>localStorage</code>). Nessun dato personale viene inviato all'esterno.
+          <strong>Dati salvati sul dispositivo:</strong> record, livelli, Nuclei, statistiche e sessione di accesso restano nella memoria del tuo browser (<code>localStorage</code>). Se non accedi a un account, nessun dato lascia il dispositivo.
+        </div>
+        <div class="rules-item purple">
+          <strong>Account e sincronizzazione:</strong> se ti registri, conserviamo email, nome in classifica e password (la password è memorizzata in forma cifrata dal servizio di autenticazione e non è leggibile da nessuno). Nel cloud salviamo i tuoi progressi (record, livelli, partite, Nuclei, navicelle sbloccate). I dati vengono sincronizzati a fine partita e al momento dell'accesso.
+        </div>
+        <div class="rules-item purple">
+          <strong>Classifica pubblica:</strong> nome in classifica, punteggio, livello, durata della partita e navicella vengono mostrati a tutti i giocatori. Non vengono mostrati email né altri dati personali.
+        </div>
+        <div class="rules-item purple">
+          <strong>Servizi terzi:</strong> account, classifica e sincronizzazione sono ospitati su Supabase, che tratta i dati per conto del gioco. Le email di conferma e di recupero password sono inviate dal servizio di autenticazione.
+        </div>
+        <div class="rules-item purple">
+          <strong>I tuoi diritti:</strong> puoi chiedere l'accesso, la correzione o la cancellazione dei tuoi dati e del tuo account. Per la cancellazione contattaci tramite il sito ufficiale; i punteggi già pubblicati vengono rimossi dalla classifica.
         </div>
         <div class="rules-item pink">
           <strong>Avviso Fotosensibilità:</strong> Il gioco contiene bagliori al neon ed effetti visivi ad alto contrasto. Si consiglia di fare brevi pause durante sessioni prolungate.
@@ -3143,6 +3166,10 @@
     openModal('modal-auth');
   }
   document.getElementById('btn-auth-open').addEventListener('click', () => { closeModal('modal-settings'); openAuth('login'); });
+  document.getElementById('btn-legal-open').addEventListener('click', () => {
+    closeModal('modal-settings');
+    openModal('modal-legal');
+  });
   document.getElementById('btn-account-menu').addEventListener('click', () => {
     if (session) openModal('modal-settings'); else openAuth('login');
   });
