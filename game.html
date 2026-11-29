@@ -3070,9 +3070,14 @@
     applyProgress(g);
   }
 
+  // Logout: il dispositivo torna vuoto (progressi e nome cancellati)
+  function wipeLocalPlayer() {
+    try { localStorage.removeItem(GUEST_KEY); localStorage.removeItem('nd_nick'); } catch (e) {}
+    applyProgress(null);
+  }
+
   function saveSession(s) {
-    if (s && !session) snapshotGuest();
-    if (!s && session) { session = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) {} restoreGuest(); return; }
+    if (!s && session) { session = null; try { localStorage.removeItem(AUTH_KEY); } catch (e) {} wipeLocalPlayer(); return; }
     session = s;
     try { if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s)); else localStorage.removeItem(AUTH_KEY); } catch (e) {}
   }
@@ -3107,18 +3112,21 @@
   async function refreshIfNeeded() {
     if (!session) return null;
     if (session.expires_at - nowSec() > 60) return session.access_token;
+    let r;
     try {
-      const r = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
+      r = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
         method: 'POST', headers: authHeaders, body: JSON.stringify({ refresh_token: session.refresh_token })
       });
-      const t = await parseResp(r, 'Sessione scaduta');
-      saveSession(sessionFromToken(t));
-      return session.access_token;
-    } catch (e) {
+    } catch (e) { return null; } // rete assente: resto connesso, riproverò dopo
+    if (r.status === 400 || r.status === 401) { // sessione davvero scaduta
       saveSession(null);
       updateAccountUI();
       return null;
     }
+    if (!r.ok) return null;
+    const t = await parseResp(r, 'Sessione scaduta');
+    saveSession(sessionFromToken(t));
+    return session.access_token;
   }
 
   async function cloudFetch(path, opts) {
@@ -3432,7 +3440,8 @@
     }
     saveSession(null);
     updateAccountUI();
-    setSyncMsg('Disconnesso. Sul dispositivo tornano i progressi dell\'ospite.');
+    setSyncMsg('Disconnesso. Il dispositivo è tornato vuoto.');
+    openNickModal(true);
   });
   document.getElementById('btn-sync-now').addEventListener('click', syncNow);
 
