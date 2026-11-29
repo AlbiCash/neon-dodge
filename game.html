@@ -1858,6 +1858,8 @@
   }
 
   function startNewGame() {
+    clearTimeout(fbTimer);
+    closeModal('modal-feedback');
     audio.init();
     const ship = getCurrentShip();
 
@@ -1948,7 +1950,7 @@
     autoSubmitRun(lastRun);
     document.getElementById('gameover-overlay').style.display = 'flex';
     refreshMenuUI();
-    setTimeout(maybeFeedbackPrompt, 1200);
+    fbTimer = setTimeout(maybeFeedbackPrompt, 1200);
   }
 
   function absorbHit(reason) {
@@ -3608,7 +3610,9 @@
   });
 
   // Dopo alcune partite compare la richiesta di feedback (sempre dopo il game over)
+  let fbTimer = null;
   function maybeFeedbackPrompt() {
+    if (game.mode !== 'gameover') return; // mai sopra una partita in corso
     const f = fbState();
     if (f.never) return;
     if (session && f.voted) return;
