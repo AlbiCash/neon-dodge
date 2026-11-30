@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.72 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.73 beta</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -784,7 +784,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.72 beta</div>
+      <div class="ver-hud">v0.73 beta</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -806,7 +806,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.72 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.73 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per alzare il moltiplicatore del punteggio fino a x12 e arrivare all'Overdrive che ti rende immune ai laser. Raccogli le lettere bonus per formare le parole PULSAR, SUPERNOVA o BLACK HOLE in base al livello in cui ti trovi. Buona fortuna pilota!</p>
@@ -1017,6 +1017,9 @@
   </div>
 </div>
 
+<div id="joy" style="position:fixed;display:none;pointer-events:none;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;border:2px solid rgba(0,240,255,.55);background:rgba(0,240,255,.08);z-index:20;">
+  <div id="joy-knob" style="position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(0,240,255,.45);left:40px;top:40px;"></div>
+</div>
 <div class="modal" id="modal-feedback">
   <div class="modal-card">
     <div class="modal-header">
@@ -1335,20 +1338,22 @@
   }
 
   // Controllo tocco: 'direct' (navicella sotto il dito) oppure 'relative' (si muove in base allo spostamento del dito)
-  let touchMode = (() => { try { return localStorage.getItem('nd_touch_mode') === 'relative' ? 'relative' : 'direct'; } catch (e) { return 'direct'; } })();
+  const TOUCH_LABEL = { direct: 'Diretto', relative: 'Relativo', joystick: 'Joystick' };
+  let touchMode = (() => { try { const v = localStorage.getItem('nd_touch_mode'); return (v === 'relative' || v === 'joystick') ? v : 'direct'; } catch (e) { return 'direct'; } })();
   let touchSens = (() => { try { const v = parseFloat(localStorage.getItem('nd_touch_sens')); return isFinite(v) ? Math.min(3, Math.max(0.8, v)) : 1.6; } catch (e) { return 1.6; } })();
   function applyTouchUI() {
     const b = document.getElementById('btn-touch-mode');
-    if (b) b.innerHTML = '&#127918; Controllo tocco: ' + (touchMode === 'relative' ? 'Relativo' : 'Diretto');
+    if (b) b.innerHTML = '&#127918; Controllo tocco: ' + TOUCH_LABEL[touchMode];
     const row = document.getElementById('touch-sens-row');
-    if (row) row.style.display = touchMode === 'relative' ? '' : 'none';
+    if (row) row.style.display = touchMode !== 'direct' ? '' : 'none';
     const r = document.getElementById('touch-sens');
     if (r) r.value = touchSens;
     const v = document.getElementById('touch-sens-val');
     if (v) v.textContent = touchSens.toFixed(1);
   }
   document.getElementById('btn-touch-mode').addEventListener('click', () => {
-    touchMode = touchMode === 'relative' ? 'direct' : 'relative';
+    touchMode = touchMode === 'direct' ? 'relative' : (touchMode === 'relative' ? 'joystick' : 'direct');
+    joyVec.x = 0; joyVec.y = 0; hideJoy();
     try { localStorage.setItem('nd_touch_mode', touchMode); } catch (e) {}
     player.targetX = null; player.targetY = null;
     applyTouchUI();
@@ -1682,20 +1687,46 @@
     triggerDash();
   });
   let relTouchX = null, relTouchY = null;
+  const joyVec = { x: 0, y: 0 };
+  const JOY_R = 70;
+  const joyEl = document.getElementById('joy');
+  const joyKnob = document.getElementById('joy-knob');
+  let joyAnchor = null;
+  function hideJoy() { joyEl.style.display = 'none'; joyAnchor = null; }
+  function showJoy(x, y) { joyEl.style.left = x + 'px'; joyEl.style.top = y + 'px'; joyEl.style.display = 'block'; joyKnob.style.left = '40px'; joyKnob.style.top = '40px'; }
   canvas.addEventListener('touchstart', (e) => {
     lastTouchEvent = performance.now();
     if (game.mode !== 'playing') return;
     const t = e.touches[0];
+    if (touchMode === 'joystick') {
+      joyAnchor = { x: t.clientX, y: t.clientY };
+      showJoy(t.clientX, t.clientY);
+      joyVec.x = 0; joyVec.y = 0;
+      return; // niente doppio tocco per lo scatto
+    }
     if (touchMode === 'relative') { relTouchX = t.clientX; relTouchY = t.clientY; }
     else updatePointerTarget(t.clientX, t.clientY);
     const now = performance.now();
-    if (now - lastTapTime < 280) triggerDash();
+    if (touchMode === 'direct' && now - lastTapTime < 280) triggerDash();
     lastTapTime = now;
   }, { passive: true });
   canvas.addEventListener('touchmove', (e) => {
     lastTouchEvent = performance.now();
     if (game.mode !== 'playing') return;
     const t = e.touches[0];
+    if (touchMode === 'joystick') {
+      if (!joyAnchor) return;
+      const dx = t.clientX - joyAnchor.x, dy = t.clientY - joyAnchor.y;
+      const len = Math.hypot(dx, dy);
+      const k = Math.min(len, JOY_R);
+      const nx = len > 0 ? dx / len : 0, ny = len > 0 ? dy / len : 0;
+      const kk = k / JOY_R;
+      joyVec.x = kk < 0.12 ? 0 : nx * kk;
+      joyVec.y = kk < 0.12 ? 0 : ny * kk;
+      joyKnob.style.left = (40 + nx * k) + 'px';
+      joyKnob.style.top = (40 + ny * k) + 'px';
+      return;
+    }
     if (touchMode === 'relative') {
       if (relTouchX === null) { relTouchX = t.clientX; relTouchY = t.clientY; return; }
       player.x += (t.clientX - relTouchX) * touchSens;
@@ -1705,8 +1736,13 @@
     }
     updatePointerTarget(t.clientX, t.clientY);
   }, { passive: true });
-  canvas.addEventListener('touchend', () => { lastTouchEvent = performance.now(); relTouchX = null; relTouchY = null; }, { passive: true });
-  canvas.addEventListener('touchcancel', () => { relTouchX = null; relTouchY = null; }, { passive: true });
+  function endTouch(e) {
+    lastTouchEvent = performance.now();
+    relTouchX = null; relTouchY = null;
+    if (!e.touches || e.touches.length === 0) { joyVec.x = 0; joyVec.y = 0; hideJoy(); }
+  }
+  canvas.addEventListener('touchend', endTouch, { passive: true });
+  canvas.addEventListener('touchcancel', endTouch, { passive: true });
 
   document.getElementById('mobile-dash-btn').addEventListener('touchstart', (e) => {
     e.stopPropagation();
@@ -2092,6 +2128,10 @@
         const speed = 430;
         player.x += (kx / len) * speed * dt;
         player.y += (ky / len) * speed * dt;
+      } else if (touchMode === 'joystick' && (joyVec.x !== 0 || joyVec.y !== 0)) {
+        const v = 420 * touchSens;
+        player.x += joyVec.x * v * dt;
+        player.y += joyVec.y * v * dt;
       } else if (player.targetX !== null && player.targetY !== null) {
         const dx = player.targetX - player.x;
         const dy = player.targetY - player.y;
@@ -2992,7 +3032,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.72';
+  const GAME_VERSION = 'v0.73';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
