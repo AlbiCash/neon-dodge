@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.71 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.72 beta</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -784,7 +784,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.71 beta</div>
+      <div class="ver-hud">v0.72 beta</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -806,7 +806,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.71 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.72 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per alzare il moltiplicatore del punteggio fino a x12 e arrivare all'Overdrive che ti rende immune ai laser. Raccogli le lettere bonus per formare le parole PULSAR, SUPERNOVA o BLACK HOLE in base al livello in cui ti trovi. Buona fortuna pilota!</p>
@@ -1665,18 +1665,25 @@
     player.targetY = clientY;
   }
 
+  // Dopo un tocco il browser invia anche eventi del mouse simulati: li ignoriamo per evitare
+  // che la navicella torni sul dito e che lo scatto parta due volte
+  let lastTouchEvent = -10000;
+  const isGhostMouse = () => performance.now() - lastTouchEvent < 700;
   canvas.addEventListener('mousemove', (e) => {
+    if (isGhostMouse()) return;
     if (e.movementX !== 0 || e.movementY !== 0) {
       updatePointerTarget(e.clientX, e.clientY);
     }
   });
   canvas.addEventListener('mousedown', (e) => {
+    if (isGhostMouse()) return;
     if (game.mode !== 'playing') return;
     updatePointerTarget(e.clientX, e.clientY);
     triggerDash();
   });
   let relTouchX = null, relTouchY = null;
   canvas.addEventListener('touchstart', (e) => {
+    lastTouchEvent = performance.now();
     if (game.mode !== 'playing') return;
     const t = e.touches[0];
     if (touchMode === 'relative') { relTouchX = t.clientX; relTouchY = t.clientY; }
@@ -1686,6 +1693,7 @@
     lastTapTime = now;
   }, { passive: true });
   canvas.addEventListener('touchmove', (e) => {
+    lastTouchEvent = performance.now();
     if (game.mode !== 'playing') return;
     const t = e.touches[0];
     if (touchMode === 'relative') {
@@ -1697,7 +1705,7 @@
     }
     updatePointerTarget(t.clientX, t.clientY);
   }, { passive: true });
-  canvas.addEventListener('touchend', () => { relTouchX = null; relTouchY = null; }, { passive: true });
+  canvas.addEventListener('touchend', () => { lastTouchEvent = performance.now(); relTouchX = null; relTouchY = null; }, { passive: true });
   canvas.addEventListener('touchcancel', () => { relTouchX = null; relTouchY = null; }, { passive: true });
 
   document.getElementById('mobile-dash-btn').addEventListener('touchstart', (e) => {
@@ -2984,7 +2992,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.71';
+  const GAME_VERSION = 'v0.72';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
