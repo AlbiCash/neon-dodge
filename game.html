@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.73 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.74 beta</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -784,7 +784,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.73 beta</div>
+      <div class="ver-hud">v0.74 beta</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -806,7 +806,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.73 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.74 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per alzare il moltiplicatore del punteggio fino a x12 e arrivare all'Overdrive che ti rende immune ai laser. Raccogli le lettere bonus per formare le parole PULSAR, SUPERNOVA o BLACK HOLE in base al livello in cui ti trovi. Buona fortuna pilota!</p>
@@ -905,6 +905,7 @@
           <div class="dev-title">&#128241; Telefono</div>
           <div class="dev-row"><span class="dev-ico">&#9757;&#65039;</span><span><b>Muovi:</b> trascina il dito</span></div>
           <div class="dev-row"><span class="dev-ico">&#9757;&#65039;</span><span><b>Dash:</b> pulsante DASH in basso o doppio tocco</span></div>
+          <div class="dev-row"><span class="dev-ico">&#9888;&#65039;</span><span><b>Con Joystick o Relativo</b> lo scatto si fa solo con il pulsante DASH</span></div>
           <div class="dev-row"><span class="dev-ico">&#9881;&#65039;</span><span><b>Mancini:</b> in Impostazioni sposta il pulsante DASH a sinistra</span></div>
           <div class="dev-row"><span class="dev-ico">&#9208;&#65039;</span><span><b>Pausa:</b> il gioco si ferma anche se cambi app</span></div>
         </div>
@@ -1074,6 +1075,7 @@
     <div style="display:flex;flex-direction:column;gap:10px;">
       <button class="btn-secondary" id="btn-hand-mode">&#9995; Destrorso (Dash SX)</button>
       <button class="btn-secondary" id="btn-touch-mode">&#127918; Controllo tocco: Diretto</button>
+      <p id="touch-note" style="display:none;font-size:12px;opacity:.85;margin:0 4px;">Con Joystick o Relativo lo scatto si fa solo con il pulsante DASH.</p>
       <div id="touch-sens-row" style="display:none;padding:4px 6px 0;">
         <div style="display:flex;justify-content:space-between;font-size:13px;opacity:.85;margin-bottom:6px;">
           <span>Sensibilità movimento relativo</span><span id="touch-sens-val">1.6</span>
@@ -1346,6 +1348,8 @@
     if (b) b.innerHTML = '&#127918; Controllo tocco: ' + TOUCH_LABEL[touchMode];
     const row = document.getElementById('touch-sens-row');
     if (row) row.style.display = touchMode !== 'direct' ? '' : 'none';
+    const note = document.getElementById('touch-note');
+    if (note) note.style.display = touchMode !== 'direct' ? '' : 'none';
     const r = document.getElementById('touch-sens');
     if (r) r.value = touchSens;
     const v = document.getElementById('touch-sens-val');
@@ -3032,7 +3036,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.73';
+  const GAME_VERSION = 'v0.74';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
