@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070711">
+    <meta name="description" content="Storico delle versioni di NEON DODGE // OVERDRIVE: novità, correzioni e cambiamenti di ogni release beta.">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>Storico versioni — NEON DODGE // OVERDRIVE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --cyan: #00f3ff; --pink: #ff007f; --bg: #070711; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: #f8fafc; overflow-x: hidden; }
+        .font-arcade { font-family: 'Orbitron', sans-serif; }
+        .neon-pink { text-shadow: 0 0 12px rgba(255, 0, 127, 0.8), 0 0 28px rgba(255, 0, 127, 0.45); }
+        .glass-panel {
+            background: rgba(12, 14, 30, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 243, 255, 0.25);
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55), inset 0 0 20px rgba(0, 243, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+    <nav class="fixed top-0 inset-x-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-cyan-500/25">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2.5 group">
+                <span class="w-3.5 h-3.5 rotate-45 bg-gradient-to-tr from-cyan-400 to-pink-500 shadow-[0_0_12px_#00f3ff]"></span>
+                <span class="font-arcade font-black text-base sm:text-lg tracking-wider text-white">NEON <span class="text-cyan-400">DODGE</span></span>
+            </a>
+            <div class="flex items-center gap-2">
+                <a href="index.html" class="px-4 py-2 rounded-xl font-arcade font-bold text-xs tracking-wider text-slate-300 border border-slate-700 hover:text-cyan-300 hover:border-cyan-400/50 uppercase transition">&larr; Torna al sito</a>
+                <a href="game.html" class="px-4 py-2 rounded-xl font-arcade font-black text-xs tracking-wider text-slate-950 uppercase bg-gradient-to-r from-cyan-400 to-pink-500">&#9654; Gioca</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="relative min-h-screen pt-28 pb-20 px-4 sm:px-6">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="font-arcade text-xs font-bold tracking-widest uppercase text-pink-400">Cronologia</span>
+                <h1 class="font-arcade text-3xl sm:text-4xl font-black text-white mt-1 neon-pink">STORICO VERSIONI</h1>
+                <p class="text-slate-400 text-sm mt-3">Tutte le release beta di NEON DODGE // OVERDRIVE. La versione attuale è descritta nella sezione Novità del sito.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-emerald-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 font-arcade text-xs font-black text-emerald-300">v0.7 beta</span>
+                            <h2 class="font-arcade text-sm sm:text-base font-bold text-white">Account, Feedback &amp; Progressi</h2>
+                        </div>
+                        <span class="text-[11px] font-arcade text-slate-400 uppercase font-bold">29 novembre 2026</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        <li><strong>Account:</strong> registrazione e accesso con email e password, recupero della password via email. Il nome in classifica è unico.</li>
+                        <li><strong>Progressi nel cloud:</strong> i dati dell'account vengono salvati a fine partita e dopo ogni acquisto, e ritrovati su ogni dispositivo.</li>
+                        <li><strong>Ospiti e logout:</strong> chi gioca senza account parte da zero; al logout il dispositivo torna vuoto e il nome va reinserito.</li>
+                        <li><strong>Ricomincia da zero:</strong> azzera statistiche e Nuclei. I punteggi già pubblicati in classifica restano.</li>
+                        <li><strong>Feedback:</strong> dopo alcune partite puoi votare il gioco da 1 a 5 stelle e lasciare commenti. Le segnalazioni bug indicano dispositivo e sistema operativo. Sul sito compare la media dei voti.</li>
+                        <li><strong>Menu e impostazioni:</strong> menu riordinato, Legale &amp; Privacy aggiornato e scorrimento corretto nelle finestre su telefono.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-pink-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/50 font-arcade text-xs font-black text-pink-300">v0.6 beta</span>
+                            <h2 class="font-arcade text-sm sm:text-base font-bold text-white">Classifica Online &amp; Bonus Rivisti</h2>
+                        </div>
+                        <span class="text-[11px] font-arcade text-slate-400 uppercase font-bold">28 novembre 2026</span>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        <li><strong>Classifica globale:</strong> scegli un nome una volta sola, ogni partita viene pubblicata in automatico e la top 10 mostra il miglior punteggio di ogni pilota. Nomi offensivi bloccati.</li>
+                        <li><strong>Bonus parola:</strong> PULSAR dura 8 secondi, SUPERNOVA e BLACK HOLE 12 secondi (più a lungo con le navicelle potenziate). Il contatore delle lettere segue la parola attiva.</li>
+                        <li><strong>Ritmo di gioco:</strong> la velocità cresce a ogni livello. I droni inseguono per poco tempo all'inizio e senza limiti dal livello 9.</li>
+                        <li><strong>Dash e GRAZE:</strong> lo scatto segue la direzione giusta, un segnale avvisa quando è di nuovo pronto e i graze lo ricaricano più in fretta.</li>
+                        <li><strong>Sito:</strong> nuova sezione "Come si gioca" con demo animate, "Progressione" con i cambiamenti livello per livello e top 3 in tempo reale nella home.</li>
+                        <li><strong>Hangar e statistiche:</strong> bonus adattati alla navicella, cronologia e statistiche delle partite rivisti.</li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border-l-4 border-l-cyan-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 font-arcade text-xs font-black text-cyan-300">v0.5 beta</span>
+                            <h2 class="font-arcade text-sm sm:text-base font-bold text-white">Prima Release Beta</h2>
+                        </div>
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1 text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        <li>Gioco completo: arena, Dash, Overdrive e Graze, quattro navicelle con hangar e statistiche.</li>
+                        <li>Bonus a parola che avanza con i livelli e con i bonus completati: PULSAR, SUPERNOVA, BLACK HOLE.</li>
+                        <li>Droni inseguitori più leggibili nei primi livelli, pausa automatica quando cambi app, controlli touch destrorsi e mancini.</li>
+                        <li>Gratis, nel browser e su smartphone. Le segnalazioni di bug e le idee sono benvenute.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="index.html#novita" class="text-sm text-cyan-300 hover:underline">&larr; Torna alle Novità</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-500">
+        &copy; 2026 AlbiCash &bull; NEON DODGE // OVERDRIVE &bull; Tutti i diritti riservati.
+    </footer>
+</body>
+</html>
