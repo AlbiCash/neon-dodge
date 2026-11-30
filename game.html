@@ -3798,7 +3798,17 @@
   refreshMenuUI();
   updateAccountUI();
   checkRecoveryHash();
-  if (!getNick()) openNickModal(true);
+  // Arrivo dal sito con ?auth=1: apri direttamente Accedi / Registrati
+  const wantAuth = new URLSearchParams(location.search).get('auth') === '1';
+  if (wantAuth) {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
+  if (wantAuth && !session) {
+    subFromSettings = false;
+    openAuth('login');
+  } else if (!getNick()) {
+    openNickModal(true);
+  }
 })();
 </script>
 </body>
