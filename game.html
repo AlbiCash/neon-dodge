@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.8 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.81 beta</title>
 <style>
   :root {
     --cyan: #00f3ff;
@@ -784,7 +784,7 @@
         <div class="bar-head"><span>Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.8 beta</div>
+      <div class="ver-hud">v0.81 beta</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -806,7 +806,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.8 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.81 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per alzare il moltiplicatore del punteggio fino a x12 e arrivare all'Overdrive che ti rende immune ai laser. Raccogli le lettere bonus per formare le parole PULSAR, SUPERNOVA o BLACK HOLE in base al livello in cui ti trovi. Buona fortuna pilota!</p>
@@ -1074,6 +1074,7 @@
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <button class="btn-secondary" id="btn-hand-mode">&#9995; Destrorso (Dash SX)</button>
+      <button class="btn-secondary" id="btn-music-choice">&#127925; Musica: Generata</button>
       <button class="btn-secondary" id="btn-touch-mode">&#127918; Controllo tocco: Diretto</button>
       <p id="touch-note" style="display:none;font-size:12px;opacity:.85;margin:0 4px;">Con Joystick o Relativo lo scatto si fa solo con il pulsante DASH.</p>
       <div id="touch-sens-row" style="display:none;padding:4px 6px 0;">
@@ -1368,6 +1369,18 @@
     applyTouchUI();
   });
 
+  function applyMusicUI() {
+    const b = document.getElementById('btn-music-choice');
+    if (b) b.innerHTML = '&#127925; Musica: ' + MUSIC_LABEL[musicChoice];
+  }
+  document.getElementById('btn-music-choice').addEventListener('click', () => {
+    musicChoice = MUSIC_CHOICES[(MUSIC_CHOICES.indexOf(musicChoice) + 1) % MUSIC_CHOICES.length];
+    try { localStorage.setItem('nd_music', musicChoice); } catch (e) {}
+    trackPlayer.stop();
+    applyMusicUI();
+    if (game.mode === 'playing') audio.startMusic();
+  });
+
   function toggleHandedness() {
     stateData.handedness = stateData.handedness === 'left' ? 'right' : 'left';
     saveState();
@@ -1377,6 +1390,50 @@
   function getCurrentShip() {
     return SHIPS.find(s => s.id === stateData.equipped) || SHIPS[0];
   }
+
+  /* ================= TRACCE MUSICALI (file in audio/) ================= */
+  const TRACK_FILES = { arcade: 'audio/arcade.mp3', notturna: 'audio/notturna.mp3', turbo: 'audio/turbo.mp3' };
+  const MUSIC_CHOICES = ['gen', 'arcade', 'notturna', 'turbo', 'auto'];
+  const MUSIC_LABEL = { gen: 'Generata', arcade: 'Arcade Low-End', notturna: 'Notturna', turbo: 'Turbo', auto: 'Automatica' };
+  let musicChoice = (() => { try { const v = localStorage.getItem('nd_music'); return MUSIC_CHOICES.includes(v) ? v : 'gen'; } catch (e) { return 'gen'; } })();
+  const trackEls = {};
+  let trackNow = null;
+  const trackPlayer = {
+    trackFor(level) { return level >= 20 ? 'turbo' : (level >= 10 ? 'arcade' : 'notturna'); },
+    get(name) {
+      if (!trackEls[name]) {
+        const a = new Audio(TRACK_FILES[name]);
+        a.loop = true; a.preload = 'auto'; a.volume = 0.6;
+        trackEls[name] = a;
+      }
+      return trackEls[name];
+    },
+    stopAll() {
+      Object.values(trackEls).forEach(a => { try { a.pause(); a.currentTime = 0; } catch (e) {} });
+      trackNow = null;
+    },
+    // Sceglie e avvia la traccia giusta per la modalità e il livello attuali
+    sync() {
+      if (musicChoice === 'gen' || !audio.musicOn || game.mode !== 'playing') {
+        if (trackNow) { try { this.get(trackNow).pause(); } catch (e) {} }
+        return;
+      }
+      const want = musicChoice === 'auto' ? this.trackFor(game.level) : musicChoice;
+      if (want !== trackNow) {
+        this.stopAll();
+        trackNow = want;
+        const a = this.get(want);
+        a.currentTime = 0;
+        const pr = a.play();
+        if (pr && pr.catch) pr.catch(() => {});
+      } else {
+        const a = this.get(want);
+        if (a.paused) { const pr = a.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      }
+    },
+    pause() { if (trackNow) { try { this.get(trackNow).pause(); } catch (e) {} } },
+    stop() { this.stopAll(); }
+  };
 
   /* ================= AUDIO PROCEDURALE SYNTHWAVE + VARIANTE SUPERNOVA ================= */
   const audio = {
@@ -1448,6 +1505,7 @@
     startMusic() {
       this.init();
       if (this.timer) clearInterval(this.timer);
+      if (musicChoice !== 'gen') { trackPlayer.sync(); return; }
 
       const mainBass = [55, 55, 65.41, 65.41, 49, 49, 73.42, 65.41];
       const mainLead = [220, 0, 261.63, 329.63, 293.66, 0, 246.94, 196];
@@ -2005,6 +2063,7 @@
   function pauseGame() {
     if (game.mode !== 'playing') return;
     game.mode = 'paused';
+    trackPlayer.pause();
     document.getElementById('pause-overlay').style.display = 'flex';
   }
 
@@ -2013,10 +2072,12 @@
     game.mode = 'playing';
     lastFrame = performance.now();
     document.getElementById('pause-overlay').style.display = 'none';
+    trackPlayer.sync();
   }
 
   function endGame(reason) {
     game.mode = 'gameover';
+    trackPlayer.stop();
     game.supernovaBonusTimer = 0;
     audio.sfxCrash();
     game.shake = 14;
@@ -2078,6 +2139,7 @@
     const newLevel = Math.floor(game.time / 15) + 1;
     if (newLevel > game.level) {
       game.level = newLevel;
+      if (musicChoice === 'auto') trackPlayer.sync();
       addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.25, 'LIVELLO ' + game.level, '#00f3ff');
     }
 
@@ -3036,7 +3098,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.8';
+  const GAME_VERSION = 'v0.81';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3180,6 +3242,7 @@
   btnMusic.addEventListener('click', () => {
     audio.musicOn = !audio.musicOn;
     btnMusic.classList.toggle('muted', !audio.musicOn);
+    if (!audio.musicOn) trackPlayer.pause(); else trackPlayer.sync();
   });
   btnSfx.addEventListener('click', () => {
     audio.sfxOn = !audio.sfxOn;
@@ -3731,6 +3794,7 @@
 
   applyHandednessUI();
   applyTouchUI();
+  applyMusicUI();
   refreshMenuUI();
   updateAccountUI();
   checkRecoveryHash();
