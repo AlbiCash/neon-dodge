@@ -179,7 +179,7 @@
         <div id="mnav-panel" class="md:hidden border-t border-cyan-500/25 bg-slate-950/95 backdrop-blur-md" style="display:none">
             <div class="px-4 py-4 flex flex-col gap-3 font-arcade font-bold tracking-wider uppercase text-sm">
                 <a href="#classifica" class="mnav-link px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-200 hover:text-cyan-300">Classifica</a>
-                <a href="#account" class="mnav-link px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-200 hover:text-cyan-300">Login / Registrati</a>
+                <a href="game.html?auth=1" class="mnav-link px-4 py-3 rounded-xl bg-slate-900/70 border border-slate-700 text-slate-200 hover:text-cyan-300">Login / Registrati</a>
                 <a href="game.html" class="mnav-link px-4 py-3 rounded-xl bg-cyan-500/15 border border-cyan-400/50 text-cyan-300 hover:bg-cyan-400 hover:text-slate-950">&#9654; Gioca ora</a>
             </div>
         </div>
@@ -362,7 +362,7 @@
             </div>
 
             <div class="text-center mt-10">
-                <a href="game.html" class="btn-play-glow inline-block px-8 py-3.5 rounded-2xl font-arcade font-black text-sm tracking-wider text-slate-950 uppercase">&#128272; Accedi o registrati dal gioco</a>
+                <a href="game.html?auth=1" class="btn-play-glow inline-block px-8 py-3.5 rounded-2xl font-arcade font-black text-sm tracking-wider text-slate-950 uppercase">&#128272; Accedi o registrati</a>
             </div>
         </div>
     </section>
@@ -708,7 +708,7 @@
                     INSTALLA <span class="text-emerald-300">NEON DODGE</span>
                 </h2>
                 <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
-                    Installa NEON DODGE nella schermata Home del tuo telefono e consulta le informazioni su copyright e privacy.
+                    Installa NEON DODGE nella schermata Home del tuo telefono.
                 </p>
             </div>
 
@@ -740,29 +740,6 @@
                 </div>
             </div>
 
-            <!-- 3 Schede Note Legali & Privacy (coerenti tra loro) -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-cyan-400">
-                    <h3 class="font-arcade text-sm font-bold text-cyan-300 uppercase mb-2">Copyright &amp; Licenza</h3>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        <strong>NEON DODGE // OVERDRIVE (&copy; 2026 AlbiCash)</strong> è un software originale protetto da diritto d'autore. Il gioco è gratuito per uso personale; è vietata la redistribuzione commerciale non autorizzata.
-                    </p>
-                </div>
-
-                <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-purple-400">
-                    <h3 class="font-arcade text-sm font-bold text-purple-300 uppercase mb-2">Privacy &amp; Dati Locali</h3>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Tutti i progressi (record, Nuclei, navicelle sbloccate e statistiche) vengono salvati esclusivamente in locale nel tuo browser tramite <code class="text-cyan-300">localStorage</code>. Nessun dato personale viene inviato a server esterni.
-                    </p>
-                </div>
-
-                <div class="glass-panel rounded-2xl p-5 border-t-2 border-t-pink-500">
-                    <h3 class="font-arcade text-sm font-bold text-pink-400 uppercase mb-2">Avviso Fotosensibilità</h3>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                        Il gioco presenta effetti luminosi al neon e bagliori ad alto contrasto durante le fasi di Overdrive e Bonus. Si consigliano brevi pause regolari durante sessioni prolungate.
-                    </p>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -804,14 +781,11 @@
             <div class="text-4xl mb-2">&#9749;</div>
             <h3 class="font-arcade text-xl font-black text-amber-300 mb-2">GRAZIE DI CUORE!</h3>
             <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-5">
-                Il tuo supporto aiuta a finanziare nuovi livelli, brani synthwave e funzionalità extra per <strong>NEON DODGE // OVERDRIVE</strong>. Scegli il canale che preferisci:
+                Il tuo supporto aiuta a finanziare nuovi livelli, brani synthwave e funzionalità extra per <strong>NEON DODGE // OVERDRIVE</strong>. Puoi farlo con PayPal:
             </p>
             <div class="space-y-2.5 mb-4">
-                <a href="https://ko-fi.com" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-arcade font-black text-xs uppercase tracking-wider transition">
-                    Supporta su Ko-fi &#8599;
-                </a>
-                <a href="https://www.paypal.me" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/50 text-cyan-300 font-arcade font-bold text-xs uppercase tracking-wider transition">
-                    Contributo libero via PayPal.me &#8599;
+                <a href="https://paypal.me/albertodenaro/1.99EUR" target="_blank" rel="noopener noreferrer" class="block w-full py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-arcade font-black text-xs uppercase tracking-wider transition">
+                    Offrimi un caffè con PayPal (1,99 &euro;) &#8599;
                 </a>
             </div>
             <p class="text-[11px] text-slate-400">
@@ -941,7 +915,8 @@
         });
 
         btnShareSite.addEventListener('click', () => {
-            const shareUrl = window.location.href;
+            // Sempre il sito principale: senza #sezione né parametri
+            const shareUrl = window.location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
             const fallbackCopy = () => {
                 try {
                     const tempArea = document.createElement('textarea');
