@@ -1,5 +1,8 @@
-const CACHE_NAME = 'neon-dodge-v0.81-beta';
+const CACHE_NAME = 'neon-dodge-v0.81-beta-css';
 const ASSETS = [
+  './styles.css',
+  './game.css',
+  './storico.html',
   './',
   './index.html',
   './game.html',
