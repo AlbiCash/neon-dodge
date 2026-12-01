@@ -25,6 +25,7 @@
       <div class="hud-label" data-i18n="hud.score">Punteggio</div>
       <div class="hud-val" id="hud-score">0</div>
       <div class="hud-sub" id="hud-mult">x1.0 &bull; LV. 1</div>
+      <div class="hud-sub" id="hud-streak" style="display:none; font-weight:800;"></div>
     </div>
     <div class="hud-box" style="text-align:center;">
       <div class="hud-label" data-i18n="hud.cores">Nuclei</div>
@@ -763,6 +764,7 @@
       });
     },
     sfxGraze() { this.playTone(920, 'triangle', 0.12, 0.12, 1480); },
+    sfxStreak(n) { const f = 520 + Math.min(n, 12) * 55; this.playTone(f, 'square', 0.08, 0.06, f * 1.5); },
     sfxDash() { this.playTone(260, 'sawtooth', 0.22, 0.15, 720); },
     sfxPowerup() {
       this.playTone(523.25, 'sine', 0.12, 0.15);
@@ -934,6 +936,8 @@
     odCharge: 0,
     overdriveTimer: 0,
     slowMoTimer: 0,
+    grazeStreak: 0,
+    grazeStreakTimer: 0,
     magnetTimer: 0,
     supernovaSlots: [],
     bonusWord: [],
@@ -1306,6 +1310,8 @@
     game.overdriveTimer = 0;
     game.slowMoTimer = 0;
     game.magnetTimer = 0;
+    game.grazeStreak = 0;
+    game.grazeStreakTimer = 0;
     resetBonusCycle();
     game.supernovaBonusTimer = 0;
     game.shockwaves = [];
@@ -1362,6 +1368,8 @@
     game.mode = 'gameover';
     trackPlayer.stop();
     game.supernovaBonusTimer = 0;
+    game.grazeStreak = 0;
+    game.grazeStreakTimer = 0;
     audio.sfxCrash();
     game.shake = 14;
     spawnBurst(player.x, player.y, '#ff007f', 32);
@@ -1440,6 +1448,10 @@
     }
     if (game.slowMoTimer > 0) game.slowMoTimer -= dt;
     if (game.magnetTimer > 0) game.magnetTimer -= dt;
+    if (game.grazeStreakTimer > 0) {
+      game.grazeStreakTimer -= dt;
+      if (game.grazeStreakTimer <= 0) { game.grazeStreakTimer = 0; game.grazeStreak = 0; }
+    }
 
     if (game.overdriveTimer > 0) {
       game.overdriveTimer -= dt;
@@ -1838,14 +1850,29 @@
     updateHUD();
   }
 
+  const STREAK_WINDOW = 2.5; // secondi entro cui il graze successivo allunga la serie
+  function streakColor(n) { return n >= 10 ? '#facc15' : (n >= 6 ? '#e879f9' : '#38bdf8'); }
   function triggerGraze(x, y) {
     const ship = getCurrentShip();
-    const pts = Math.round(150 * ship.grazeBonusMult * ship.scoreMult);
+    game.grazeStreak = game.grazeStreakTimer > 0 ? game.grazeStreak + 1 : 1;
+    game.grazeStreakTimer = STREAK_WINDOW;
+    const n = game.grazeStreak;
+    const bonus = 1 + Math.min(n - 1, 9) * 0.1; // +10% per ogni graze della serie, fino a +90%
+    const pts = Math.round(150 * ship.grazeBonusMult * ship.scoreMult * bonus);
     game.score += pts;
     stateData.totalGrazes += 1;
     player.dashCooldown = Math.max(0, player.dashCooldown - 0.55);
     audio.sfxGraze();
     addFloatText(x, y - 26 * uiScale, NDI18n.t('fx.graze', {p: pts}), '#38bdf8');
+    if (n >= 3) {
+      const col = streakColor(n);
+      audio.sfxStreak(n);
+      spawnBurst(x, y, col, 6 + Math.min(n, 10));
+      if (n === 3 || n === 6 || n === 10) {
+        game.shake = Math.max(game.shake, 6);
+        addFloatText(x, y - 46 * uiScale, NDI18n.t('fx.streak', {n: n}), col);
+      }
+    }
   }
 
   function updateHUD() {
@@ -1863,6 +1890,12 @@
       ? (game.overdriveTimer / ship.odDur) * 100
       : Math.min(100, ((game.mult - 1) / 11) * 100);
     document.getElementById('od-bar').style.width = odPct + '%';
+    const sEl = document.getElementById('hud-streak');
+    if (game.grazeStreakTimer > 0 && game.grazeStreak >= 2) {
+      sEl.style.display = '';
+      sEl.textContent = 'SERIE x' + game.grazeStreak;
+      sEl.style.color = streakColor(game.grazeStreak);
+    } else { sEl.style.display = 'none'; }
     document.getElementById('od-txt').textContent = game.overdriveTimer > 0 ? NDI18n.t('hud.active') : Math.round(odPct) + '%';
 
     if (game.supernovaBonusTimer > 0) {
