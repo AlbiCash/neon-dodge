@@ -1,4 +1,4 @@
-const CACHE_NAME = 'neon-dodge-v0.81-beta-i18n3';
+const CACHE_NAME = 'neon-dodge-v0.9-beta';
 const ASSETS = [
   './styles.css',
   './i18n.js',

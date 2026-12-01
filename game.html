@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.81 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.9 beta</title>
     <link rel="stylesheet" href="game.css">
     <script src="i18n.js"></script>
 </head>
@@ -64,7 +64,7 @@
         <div class="bar-head"><span data-i18n="hud.od_label">Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.81 beta</div>
+      <div class="ver-hud">v0.9 beta</div>
     </div>
     <button id="mobile-dash-btn">DASH</button>
   </div>
@@ -86,7 +86,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.81 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.9 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per alzare il moltiplicatore del punteggio fino a x12 e arrivare all'Overdrive che ti rende immune ai laser. Raccogli le lettere bonus per formare le parole PULSAR, SUPERNOVA o BLACK HOLE in base al livello in cui ti trovi. Buona fortuna pilota!</p>
@@ -228,7 +228,7 @@
       <h2><span data-i18n="nick.title" data-i18n-html>Scegli il tuo nome</span></h2>
       <button class="close-modal" id="btn-nick-close" data-close="modal-nick">&times;</button>
     </div>
-    <p class="subtitle" style="margin-bottom:10px;"><span data-i18n="nick.text" data-i18n-html>Il nome compare in classifica. Ogni partita viene pubblicata in automatico.</span></p>
+    <p class="subtitle" style="margin-bottom:10px;"><span data-i18n="nick.text" data-i18n-html>Il nome compare in classifica. Ogni partita viene pubblicata in automatico. Attenzione: il nome diventa tuo solo quando ti registri. Fino ad allora chiunque può registrarsi con lo stesso nome e prendere i punteggi associati.</span></p>
     <input id="nick-input" maxlength="14" autocomplete="off" placeholder="Da 2 a 14 caratteri" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--cyan);background:#06061a;color:#fff;font-family:inherit;font-size:15px;" data-i18n-attr="placeholder:nick.placeholder">
     <div id="nick-error" style="color:#ff77b7;font-size:12px;min-height:18px;margin:6px 0;"></div>
     <button class="btn-primary" id="btn-nick-save"><span data-i18n="nick.confirm" data-i18n-html>CONFERMA</span></button>
@@ -399,7 +399,7 @@
           <strong>Account e sincronizzazione:</strong> se ti registri, conserviamo email, nome in classifica e password (la password è memorizzata in forma cifrata dal servizio di autenticazione e non è leggibile da nessuno). Nel cloud salviamo i tuoi progressi (record, livelli, partite, Nuclei, navicelle sbloccate). I dati vengono sincronizzati a fine partita e al momento dell'accesso.
         </div>
         <div class="rules-item purple" data-i18n="legal.item.public" data-i18n-html>
-          <strong>Classifica pubblica:</strong> nome in classifica, punteggio, livello, durata della partita e navicella vengono mostrati a tutti i giocatori. Non vengono mostrati email né altri dati personali.
+          <strong>Classifica pubblica:</strong> nome in classifica, punteggio, livello, durata della partita e navicella vengono mostrati a tutti i giocatori. Non vengono mostrati email né altri dati personali. Il nome in classifica diventa tuo solo con la registrazione: fino ad allora chiunque può registrarsi con lo stesso nome e ottenerne i punteggi già pubblicati.
         </div>
         <div class="rules-item purple" data-i18n="legal.item.feedback" data-i18n-html>
           <strong>Feedback e segnalazioni:</strong> il voto (1-5 stelle), i commenti e le segnalazioni di bug sono collegati al tuo account, con dispositivo e sistema operativo se li indichi. Sul sito viene mostrata solo la media dei voti. Commenti e segnalazioni restano visibili solo a chi gestisce il gioco.
@@ -1288,6 +1288,8 @@
   }
 
   function startNewGame() {
+    // Il nome è obbligatorio: senza nome la partita non si può avviare
+    if (!getNick()) { openNickModal(true); return; }
     clearTimeout(fbTimer);
     closeModal('modal-feedback');
     audio.init();
@@ -2271,6 +2273,8 @@
       subFromSettings = false;
       openModal('modal-settings');
     }
+    // Senza nome non si gioca: chiudendo Accedi/Registrati torna alla scelta del nome
+    if (id === 'modal-auth' && !getNick()) openNickModal(true);
   }
   function openFromSettings(id) {
     subFromSettings = true;
@@ -2379,7 +2383,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.81';
+  const GAME_VERSION = 'v0.9';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
