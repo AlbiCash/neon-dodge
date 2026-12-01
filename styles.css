@@ -116,3 +116,22 @@
             border-color: rgba(0, 243, 255, 0.6);
             box-shadow: 0 14px 36px rgba(0, 243, 255, 0.16);
         }
+
+
+/* ---------- HERO ANIMATA ---------- */
+@keyframes heroIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes heroPhoneIn { from { opacity: 0; transform: translateY(28px) rotate(6deg); } to { opacity: 1; transform: rotate(2deg); } }
+@keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes heroWord { 0% { opacity: 0; filter: blur(8px); } 100% { opacity: 1; filter: blur(0); } }
+@keyframes heroGlow { 0%, 100% { box-shadow: 0 0 45px rgba(0,240,255,.30); } 50% { box-shadow: 0 0 80px rgba(0,240,255,.55), 0 0 140px rgba(255,0,127,.22); } }
+@keyframes heroCta { 0%, 100% { box-shadow: 0 0 18px rgba(0,240,255,.40); } 50% { box-shadow: 0 0 34px rgba(0,240,255,.85); } }
+.hx-in { opacity: 0; animation: heroIn .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s) forwards; }
+.hx-phone { opacity: 0; animation: heroPhoneIn 1s cubic-bezier(.2,.7,.2,1) var(--d, 0s) forwards, heroGlow 4s ease-in-out 1.3s infinite; }
+.hx-float { animation: heroFloat 6s ease-in-out 1.3s infinite; }
+.hw { display: inline-block; opacity: 0; animation: heroWord .9s ease var(--d, 0s) forwards; }
+.hx-cta { animation: heroCta 2.8s ease-in-out 1.6s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hx-in, .hw { opacity: 1 !important; animation: none !important; }
+  .hx-phone { opacity: 1 !important; transform: rotate(2deg) !important; animation: none !important; }
+  .hx-float, .hx-cta { animation: none !important; }
+}
