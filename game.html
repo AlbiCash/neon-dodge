@@ -1637,6 +1637,7 @@
 
     for (let i = game.bars.length - 1; i >= 0; i--) {
       const b = game.bars[i];
+      if (!b) continue; // lo scudo MK-IV può svuotare l'array durante il ciclo
       b.y += b.vy * effDt;
       if (b.vx !== 0) {
         b.x += b.vx * effDt;
@@ -1745,6 +1746,7 @@
     const laserHalfHit = 5.5 * (1 + (uiScale - 1) * 0.4);
     for (let i = game.lasers.length - 1; i >= 0; i--) {
       const l = game.lasers[i];
+      if (!l) continue;
       if (l.warn > 0) {
         l.warn -= effDt;
       } else {
@@ -1764,6 +1766,7 @@
 
     for (let i = game.drones.length - 1; i >= 0; i--) {
       const dr = game.drones[i];
+      if (!dr) continue; // lo scudo MK-IV può svuotare l'array durante il ciclo
       if (dr.ghost > 0) {
         dr.ghost -= effDt;
         continue;
@@ -1799,6 +1802,7 @@
 
     for (let i = game.powerups.length - 1; i >= 0; i--) {
       const p = game.powerups[i];
+      if (!p) continue;
       p.y += p.vy * dt;
       p.rot += 1.6 * dt;
       const d = Math.hypot(player.x - p.x, player.y - p.y);
