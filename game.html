@@ -583,6 +583,9 @@
 
   /* ================= STATO PERSISTENTE ================= */
   const MODE_IDS = ['classic', 'timed', 'zen'];
+  const TIMED_START_LEVEL = 10;                       // 60 secondi partendo dal livello 10 (uguale per tutti)
+  const TIMED_START_TIME = (TIMED_START_LEVEL - 1) * 15;
+  const TIMED_END = TIMED_START_TIME + 60;
   function emptyModeStats() { return { best: 0, games: 0, cores: 0, grazes: 0, time: 0, maxLevel: 1 }; }
   function normalizeModes(x) {
     const out = {};
@@ -1340,6 +1343,7 @@
     game.grazeStreakTimer = 0;
     game.runMode = selectedMode;
     game.runGrazes = 0;
+    if (game.runMode === 'timed') { game.time = TIMED_START_TIME; game.level = TIMED_START_LEVEL; }
     resetBonusCycle();
     game.supernovaBonusTimer = 0;
     game.shockwaves = [];
@@ -1364,7 +1368,7 @@
     player.invulnTimer = 1.6;
     player.dashTimer = 0;
     player.dashCooldown = 0;
-    player.shield = ship.startShield;
+    player.shield = ship.startShield && game.runMode !== 'timed'; // nei 60 secondi niente scudo iniziale
     player.trail = [];
 
     updateSupernovaHUD();
@@ -1410,7 +1414,8 @@
     ms.games += 1;
     ms.cores += game.runCores;
     ms.grazes += game.runGrazes;
-    ms.time += Math.floor(game.time);
+    const runSecs = Math.floor(game.time) - (rm === 'timed' ? TIMED_START_TIME : 0);
+    ms.time += runSecs;
     if (finalScore > ms.best) ms.best = finalScore;
     if (game.level > ms.maxLevel) ms.maxLevel = game.level;
     stateData.cores += game.runCores;
@@ -1425,7 +1430,7 @@
     document.getElementById('go-score').textContent = finalScore.toLocaleString(NDI18n.locale);
     document.getElementById('go-best').textContent = stateData.modes[rm].best.toLocaleString(NDI18n.locale);
     document.getElementById('go-cores').textContent = '+' + game.runCores;
-    lastRun = { score: finalScore, level: game.level, ship: getCurrentShip().name, duration: Math.floor(game.time), mode: rm };
+    lastRun = { score: finalScore, level: game.level, ship: getCurrentShip().name, duration: runSecs, mode: rm };
     autoSubmitRun(lastRun);
     document.getElementById('gameover-overlay').style.display = 'flex';
     refreshMenuUI();
@@ -1463,7 +1468,7 @@
 
     const ship = getCurrentShip();
     game.time += dt;
-    if (game.runMode === 'timed' && game.time >= 60) { endGame(NDI18n.t('go.r.time')); return; }
+    if (game.runMode === 'timed' && game.time >= TIMED_END) { endGame(NDI18n.t('go.r.time')); return; }
 
     const newLevel = Math.floor(game.time / 15) + 1;
     if (newLevel > game.level) {
@@ -1951,7 +1956,7 @@
       : Math.min(100, ((game.mult - 1) / 11) * 100);
     document.getElementById('od-bar').style.width = odPct + '%';
     const mEl = document.getElementById('hud-mode');
-    if (game.runMode === 'timed') { mEl.style.display = ''; mEl.textContent = '60 SEC • ' + Math.max(0, Math.ceil(60 - game.time)) + 's'; }
+    if (game.runMode === 'timed') { mEl.style.display = ''; mEl.textContent = '60 SEC • ' + Math.max(0, Math.ceil(TIMED_END - game.time)) + 's'; }
     else if (game.runMode === 'zen') { mEl.style.display = ''; mEl.textContent = 'ZEN'; }
     else { mEl.style.display = 'none'; }
     const sEl = document.getElementById('hud-streak');
