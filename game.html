@@ -2260,19 +2260,19 @@
       game.drones.forEach(dr => {
         ctx.save();
         ctx.translate(dr.x, dr.y);
+        const droneCol = dr.elite ? '#a855f7' : '#ff3b30';
         if (dr.ghost > 0) {
           ctx.globalAlpha = 0.45;
-          ctx.strokeStyle = '#00f3ff';
+          ctx.strokeStyle = droneCol;
           ctx.lineWidth = 2 * uiScale;
           ctx.setLineDash([4 * uiScale, 4 * uiScale]);
           ctx.beginPath();
           ctx.arc(0, 0, dr.r + 5 * uiScale, 0, Math.PI * 2);
           ctx.stroke();
         } else {
-          const col = dr.elite ? '#a855f7' : '#ff3b30';
           ctx.shadowBlur = 14 * uiScale;
-          ctx.shadowColor = col;
-          ctx.fillStyle = col;
+          ctx.shadowColor = droneCol;
+          ctx.fillStyle = droneCol;
           ctx.beginPath();
           ctx.moveTo(0, -dr.r);
           ctx.lineTo(dr.r, 0);
