@@ -1879,6 +1879,12 @@
     }
   }
 
+  // Pulsante DASH su telefono: anello di ricarica, stato pronto e lampo al ritorno
+  let dashWasReady = true;
+  const dashBtnEl = document.getElementById('mobile-dash-btn');
+  dashBtnEl.addEventListener('animationend', (e) => {
+    if (e.animationName === 'dashFlash') dashBtnEl.classList.remove('dash-flash');
+  });
   function updateHUD() {
     document.getElementById('hud-score').textContent = Math.floor(game.score).toLocaleString(NDI18n.locale);
     document.getElementById('hud-mult').textContent = 'x' + game.mult.toFixed(1) + ' • ' + NDI18n.t('hud.lv') + ' ' + game.level;
@@ -1889,6 +1895,17 @@
     const dashPct = player.dashCooldown <= 0 ? 100 : Math.max(0, (1 - player.dashCooldown / maxCd) * 100);
     document.getElementById('dash-bar').style.width = dashPct + '%';
     document.getElementById('dash-txt').textContent = dashPct >= 100 ? NDI18n.t('hud.ready') : Math.ceil(player.dashCooldown * 10) / 10 + 's';
+
+    const dashReady = dashPct >= 100;
+    dashBtnEl.style.setProperty('--dash', dashPct.toFixed(1));
+    dashBtnEl.classList.toggle('ready', dashReady);
+    dashBtnEl.textContent = dashReady ? 'DASH' : (Math.ceil(player.dashCooldown * 10) / 10).toFixed(1) + 's';
+    if (dashReady && !dashWasReady) {
+      dashBtnEl.classList.remove('dash-flash');
+      void dashBtnEl.offsetWidth; // riavvia l'animazione
+      dashBtnEl.classList.add('dash-flash');
+    }
+    dashWasReady = dashReady;
 
     const odPct = game.overdriveTimer > 0
       ? (game.overdriveTimer / ship.odDur) * 100
