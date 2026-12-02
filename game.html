@@ -26,6 +26,7 @@
       <div class="hud-val" id="hud-score">0</div>
       <div class="hud-sub" id="hud-mult">x1.0 &bull; LV. 1</div>
       <div class="hud-sub" id="hud-streak" style="display:none; font-weight:800;"></div>
+      <div class="hud-sub" id="hud-mode" style="display:none; font-weight:800;"></div>
     </div>
     <div class="hud-box" style="text-align:center;">
       <div class="hud-label" data-i18n="hud.cores">Nuclei</div>
@@ -79,6 +80,7 @@
     <p class="subtitle" data-i18n="pause.text" data-i18n-html>Premi <strong>P</strong>, <strong>Esc</strong> o il pulsante qui sotto per tornare nell'arena.</p>
     <button class="btn-primary" id="btn-resume" data-i18n="pause.resume">RIPRENDI PARTITA</button>
     <button class="btn-secondary" id="btn-pause-hand">&#9995; Comandi Touch: Destrorso (Dash a SX)</button>
+    <button class="btn-secondary" id="btn-pause-end" style="border-color:rgba(255,255,255,0.2);" data-i18n="pause.end">TERMINA PARTITA</button>
     <button class="btn-secondary" id="btn-pause-menu" style="border-color:rgba(255,255,255,0.2);" data-i18n="pause.menu">Torna al Menu Principale</button>
   </div>
 </div>
@@ -98,6 +100,12 @@
       <div class="stat-pill"><span data-i18n="menu.maxlv">Livello Max</span><strong id="menu-maxlv" style="color:var(--cyan);">1</strong></div>
     </div>
 
+    <div class="mode-row" id="mode-row">
+      <button class="mode-btn" data-mode="classic">CLASSICA</button>
+      <button class="mode-btn" data-mode="timed">60 SEC</button>
+      <button class="mode-btn" data-mode="zen">ZEN</button>
+    </div>
+    <div class="mode-desc" id="mode-desc"></div>
     <button class="btn-primary" id="btn-start" data-i18n="menu.play">GIOCA</button>
     <button class="btn-secondary" id="btn-hangar">&#128640; <span data-i18n="menu.hangar">Hangar</span></button>
 
@@ -425,6 +433,10 @@
       <button class="close-modal" data-close="modal-lb">&times;</button>
     </div>
     <div class="lb-sub"><span data-i18n="lb.sub" data-i18n-html>Miglior punteggio per pilota</span></div>
+    <div class="mode-row" id="lb-mode-row">
+      <button class="mode-btn" data-lbmode="classic">CLASSICA</button>
+      <button class="mode-btn" data-lbmode="timed">60 SEC</button>
+    </div>
     <div id="lb-list" style="min-height:200px;"><span data-i18n="lb.loading_html" data-i18n-html>Caricamento…</span></div>
     <button class="btn-secondary" id="btn-lb-refresh" style="margin-top:10px;"><span data-i18n="lb.refresh" data-i18n-html>Aggiorna</span></button>
   </div>
@@ -570,6 +582,16 @@
   }
 
   /* ================= STATO PERSISTENTE ================= */
+  const MODE_IDS = ['classic', 'timed', 'zen'];
+  function emptyModeStats() { return { best: 0, games: 0, cores: 0, grazes: 0, time: 0, maxLevel: 1 }; }
+  function normalizeModes(x) {
+    const out = {};
+    MODE_IDS.forEach(id => { out[id] = Object.assign(emptyModeStats(), (x && x[id]) || {}); });
+    return out;
+  }
+  let selectedMode = (() => { try { const v = JSON.parse(localStorage.getItem('nd_mode') || '"classic"'); return MODE_IDS.includes(v) ? v : 'classic'; } catch (e) { return 'classic'; } })();
+  let lbMode = 'classic';
+
   let stateData = {
     bestScore: store.get('nd_best', 0),
     cores: store.get('nd_cores', 0),
@@ -582,7 +604,8 @@
     unlocked: store.get('nd_unlocked', ['mk1']),
     equipped: store.get('nd_equipped', 'mk1'),
     handedness: store.get('nd_handedness', 'right'),
-    resetAt: store.get('nd_reset_at', 0)
+    resetAt: store.get('nd_reset_at', 0),
+    modes: normalizeModes(store.get('nd_modes', null))
   };
 
   function saveState() {
@@ -598,6 +621,7 @@
     store.set('nd_equipped', stateData.equipped);
     store.set('nd_handedness', stateData.handedness);
     store.set('nd_reset_at', stateData.resetAt);
+    store.set('nd_modes', stateData.modes);
   }
 
   function applyHandednessUI() {
@@ -938,6 +962,8 @@
     slowMoTimer: 0,
     grazeStreak: 0,
     grazeStreakTimer: 0,
+    runMode: 'classic',
+    runGrazes: 0,
     magnetTimer: 0,
     supernovaSlots: [],
     bonusWord: [],
@@ -1312,6 +1338,8 @@
     game.magnetTimer = 0;
     game.grazeStreak = 0;
     game.grazeStreakTimer = 0;
+    game.runMode = selectedMode;
+    game.runGrazes = 0;
     resetBonusCycle();
     game.supernovaBonusTimer = 0;
     game.shockwaves = [];
@@ -1366,6 +1394,7 @@
 
   function endGame(reason) {
     game.mode = 'gameover';
+    const rm = game.runMode || 'classic';
     trackPlayer.stop();
     game.supernovaBonusTimer = 0;
     game.grazeStreak = 0;
@@ -1375,8 +1404,15 @@
     spawnBurst(player.x, player.y, '#ff007f', 32);
 
     const finalScore = Math.floor(game.score);
-    if (finalScore > stateData.bestScore) stateData.bestScore = finalScore;
+    if (rm === 'classic' && finalScore > stateData.bestScore) stateData.bestScore = finalScore;
     if (game.level > stateData.maxLevel) stateData.maxLevel = game.level;
+    const ms = stateData.modes[rm];
+    ms.games += 1;
+    ms.cores += game.runCores;
+    ms.grazes += game.runGrazes;
+    ms.time += Math.floor(game.time);
+    if (finalScore > ms.best) ms.best = finalScore;
+    if (game.level > ms.maxLevel) ms.maxLevel = game.level;
     stateData.cores += game.runCores;
     stateData.totalCores += game.runCores;
     stateData.gamesPlayed += 1;
@@ -1387,9 +1423,9 @@
     document.getElementById('pause-overlay').style.display = 'none';
     document.getElementById('go-reason').textContent = reason;
     document.getElementById('go-score').textContent = finalScore.toLocaleString(NDI18n.locale);
-    document.getElementById('go-best').textContent = stateData.bestScore.toLocaleString(NDI18n.locale);
+    document.getElementById('go-best').textContent = stateData.modes[rm].best.toLocaleString(NDI18n.locale);
     document.getElementById('go-cores').textContent = '+' + game.runCores;
-    lastRun = { score: finalScore, level: game.level, ship: getCurrentShip().name, duration: Math.floor(game.time) };
+    lastRun = { score: finalScore, level: game.level, ship: getCurrentShip().name, duration: Math.floor(game.time), mode: rm };
     autoSubmitRun(lastRun);
     document.getElementById('gameover-overlay').style.display = 'flex';
     refreshMenuUI();
@@ -1397,6 +1433,7 @@
   }
 
   function absorbHit(reason) {
+    if (game.runMode === 'zen') return false; // Zen: non si muore
     if (player.invulnTimer > 0 || game.overdriveTimer > 0) return false;
     if (player.shield) {
       player.shield = false;
@@ -1426,6 +1463,7 @@
 
     const ship = getCurrentShip();
     game.time += dt;
+    if (game.runMode === 'timed' && game.time >= 60) { endGame(NDI18n.t('go.r.time')); return; }
 
     const newLevel = Math.floor(game.time / 15) + 1;
     if (newLevel > game.level) {
@@ -1865,6 +1903,7 @@
     const pts = Math.round(150 * ship.grazeBonusMult * ship.scoreMult * bonus);
     game.score += pts;
     stateData.totalGrazes += 1;
+    game.runGrazes += 1;
     player.dashCooldown = Math.max(0, player.dashCooldown - 0.55);
     audio.sfxGraze();
     addFloatText(x, y - 26 * uiScale, NDI18n.t('fx.graze', {p: pts}), '#38bdf8');
@@ -1911,6 +1950,10 @@
       ? (game.overdriveTimer / ship.odDur) * 100
       : Math.min(100, ((game.mult - 1) / 11) * 100);
     document.getElementById('od-bar').style.width = odPct + '%';
+    const mEl = document.getElementById('hud-mode');
+    if (game.runMode === 'timed') { mEl.style.display = ''; mEl.textContent = '60 SEC • ' + Math.max(0, Math.ceil(60 - game.time)) + 's'; }
+    else if (game.runMode === 'zen') { mEl.style.display = ''; mEl.textContent = 'ZEN'; }
+    else { mEl.style.display = 'none'; }
     const sEl = document.getElementById('hud-streak');
     if (game.grazeStreakTimer > 0 && game.grazeStreak >= 2) {
       sEl.style.display = '';
@@ -2306,8 +2349,21 @@
   requestAnimationFrame(loop);
 
   /* ================= UI, GUIDA, HANGAR & MODALI ================= */
+  function renderModeUI() {
+    document.querySelectorAll('#mode-row .mode-btn').forEach(b => {
+      b.textContent = NDI18n.t('mode.' + b.dataset.mode);
+      b.classList.toggle('active', b.dataset.mode === selectedMode);
+    });
+    document.querySelectorAll('#lb-mode-row .mode-btn').forEach(b => {
+      b.textContent = NDI18n.t('mode.' + b.dataset.lbmode);
+      b.classList.toggle('active', b.dataset.lbmode === lbMode);
+    });
+    document.getElementById('mode-desc').textContent = NDI18n.t('mode.desc.' + selectedMode);
+  }
+  function setMode(m) { selectedMode = m; try { localStorage.setItem('nd_mode', JSON.stringify(m)); } catch (e) {} refreshMenuUI(); }
   function refreshMenuUI() {
-    document.getElementById('menu-best').textContent = stateData.bestScore.toLocaleString(NDI18n.locale);
+    document.getElementById('menu-best').textContent = stateData.modes[selectedMode].best.toLocaleString(NDI18n.locale);
+    renderModeUI();
     document.getElementById('menu-cores').textContent = stateData.cores.toLocaleString(NDI18n.locale);
     document.getElementById('menu-maxlv').textContent = stateData.maxLevel;
   }
@@ -2352,6 +2408,9 @@
   });
 
   document.getElementById('btn-start').addEventListener('click', startNewGame);
+  document.querySelectorAll('#mode-row .mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.querySelectorAll('#lb-mode-row .mode-btn').forEach(b => b.addEventListener('click', () => { lbMode = b.dataset.lbmode; renderModeUI(); loadLeaderboard(); }));
+  document.getElementById('btn-pause-end').addEventListener('click', () => endGame(NDI18n.t('go.r.quit')));
   document.getElementById('btn-retry').addEventListener('click', startNewGame);
   document.getElementById('btn-resume').addEventListener('click', resumeGame);
   // Pausa automatica: app in background, cambio scheda o perdita del focus
@@ -2442,11 +2501,11 @@
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  async function sbSubmitScore(nick, score, level, ship, duration) {
+  async function sbSubmitScore(nick, score, level, ship, duration, mode) {
     const r = await fetch(SB_URL + '/rest/v1/rpc/submit_score', {
       method: 'POST',
       headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_nickname: nick, p_score: score, p_level: level, p_ship: ship, p_version: GAME_VERSION, p_duration: duration })
+      body: JSON.stringify({ p_nickname: nick, p_score: score, p_level: level, p_ship: ship, p_version: GAME_VERSION, p_duration: duration, p_mode: mode })
     });
     if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()));
   }
@@ -2467,7 +2526,7 @@
   }
 
   async function sbFetchTop() {
-    const r = await fetch(SB_URL + '/rest/v1/classifica?select=nickname,score,level,duration_s&order=score.desc,duration_s.asc.nullslast&limit=10', {
+    const r = await fetch(SB_URL + '/rest/v1/classifica?select=nickname,score,level,duration_s&order=score.desc,duration_s.asc.nullslast&limit=10&mode=eq.' + lbMode, {
       headers: { 'apikey': SB_KEY }
     });
     if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -2516,11 +2575,12 @@
   async function autoSubmitRun(run) {
     const st = document.getElementById('lb-status');
     if (!run || run.score <= 0) { st.textContent = ''; return; }
+    if (run.mode === 'zen') { st.textContent = NDI18n.t('lb.zen'); return; }
     const nick = getNick();
     if (!nick) { st.textContent = NDI18n.t('lb.no_name'); return; }
     st.textContent = NDI18n.t('lb.sending');
     try {
-      await sbSubmitScore(nick, run.score, run.level, run.ship, run.duration);
+      await sbSubmitScore(nick, run.score, run.level, run.ship, run.duration, run.mode || 'classic');
       st.textContent = NDI18n.t('lb.sent', {n: nick});
     } catch (e) {
       st.textContent = NDI18n.t('lb.not_sent', {m: motivoErrore(e)});
@@ -2605,7 +2665,7 @@
       totalCores: stateData.totalCores, coresSpent: stateData.coresSpent,
       gamesPlayed: stateData.gamesPlayed, totalGrazes: stateData.totalGrazes,
       supernovaCompletions: stateData.supernovaCompletions,
-      unlocked: stateData.unlocked, equipped: stateData.equipped, resetAt: stateData.resetAt
+      unlocked: stateData.unlocked, equipped: stateData.equipped, resetAt: stateData.resetAt, modes: stateData.modes
     };
   }
   function applyProgress(r) {
@@ -2620,6 +2680,7 @@
     stateData.unlocked = Array.from(new Set(['mk1'].concat(x.unlocked || [])));
     stateData.equipped = (x.equipped && stateData.unlocked.includes(x.equipped)) ? x.equipped : 'mk1';
     stateData.resetAt = x.resetAt || 0;
+    stateData.modes = normalizeModes(x.modes);
     stateData.cores = Math.max(0, stateData.totalCores - stateData.coresSpent);
     saveState();
     refreshMenuUI();
@@ -2711,7 +2772,7 @@
       totalCores: stateData.totalCores, coresSpent: stateData.coresSpent,
       gamesPlayed: stateData.gamesPlayed, totalGrazes: stateData.totalGrazes,
       supernovaCompletions: stateData.supernovaCompletions,
-      unlocked: stateData.unlocked, equipped: stateData.equipped
+      unlocked: stateData.unlocked, equipped: stateData.equipped, modes: stateData.modes
     };
   }
   // Unione: se il reset è più recente del cloud, vince il reset; altrimenti i contatori crescono (vince il massimo)
@@ -2755,6 +2816,7 @@
     stateData.coresSpent = 0;
     stateData.gamesPlayed = 0;
     stateData.totalGrazes = 0;
+    stateData.modes = normalizeModes(null);
     stateData.supernovaCompletions = 0;
     stateData.unlocked = ['mk1'];
     stateData.equipped = 'mk1';

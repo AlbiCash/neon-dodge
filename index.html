@@ -1097,7 +1097,7 @@
         const medal = ['\u{1F947}', '\u{1F948}', '\u{1F949}'];
 
         async function fetchTop() {
-            const r = await fetch(SB_URL + '/rest/v1/classifica?select=nickname,score,level,duration_s&order=score.desc,duration_s.asc.nullslast&limit=10', {
+            const r = await fetch(SB_URL + '/rest/v1/classifica?select=nickname,score,level,duration_s&order=score.desc,duration_s.asc.nullslast&limit=10&mode=eq.classic', {
                 headers: { 'apikey': SB_KEY }
             });
             if (!r.ok) throw new Error('HTTP ' + r.status);
