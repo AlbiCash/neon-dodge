@@ -92,12 +92,10 @@
       Overdrive Edition <span class="ver-pill">v0.9 beta</span>
     </div>
     <h1>NEON DODGE</h1>
-    <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i Nuclei per alzare il moltiplicatore del punteggio fino a x12 e arrivare all'Overdrive che ti rende immune ai laser. Raccogli le lettere bonus per formare le parole PULSAR, SUPERNOVA o BLACK HOLE in base al livello in cui ti trovi. Buona fortuna pilota!</p>
+    <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i nuclei per attivare l'overdrive. Prendi le lettere bonus. Buona fortuna pilota!</p>
 
     <div class="stats-row">
-      <div class="stat-pill"><span data-i18n="menu.best">Record</span><strong id="menu-best">0</strong></div>
-      <div class="stat-pill"><span data-i18n="menu.cores">Nuclei</span><strong id="menu-cores" style="color:var(--gold);">0</strong></div>
-      <div class="stat-pill"><span data-i18n="menu.maxlv">Livello Max</span><strong id="menu-maxlv" style="color:var(--cyan);">1</strong></div>
+      <div class="stat-pill core-pill" data-i18n-attr="aria-label:menu.cores"><span class="core-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7b0"/><stop offset="1" stop-color="#ffc400"/></linearGradient></defs><path d="M12 2 L21 9 L12 22 L3 9 Z" fill="url(#coreGrad)" stroke="#fff4a3" stroke-width="0.8"/><path d="M3 9 H21 M12 2 L8 9 L12 22 L16 9 Z" fill="none" stroke="#7a5a00" stroke-opacity="0.35" stroke-width="0.7"/></svg></span><strong id="menu-cores" style="color:var(--gold);">0</strong></div>
     </div>
 
     <div class="mode-cards" id="mode-row">
@@ -2403,10 +2401,8 @@
   }
   function setMode(m) { selectedMode = m; try { localStorage.setItem('nd_mode', JSON.stringify(m)); } catch (e) {} refreshMenuUI(); }
   function refreshMenuUI() {
-    document.getElementById('menu-best').textContent = stateData.modes[selectedMode].best.toLocaleString(NDI18n.locale);
     renderModeUI();
     document.getElementById('menu-cores').textContent = stateData.cores.toLocaleString(NDI18n.locale);
-    document.getElementById('menu-maxlv').textContent = stateData.maxLevel;
   }
 
   function openModal(id) {
