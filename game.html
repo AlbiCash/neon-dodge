@@ -103,7 +103,7 @@
     <div class="mode-row" id="mode-row">
       <button class="mode-btn" data-mode="classic">CLASSICA</button>
       <button class="mode-btn" data-mode="timed">60 SEC</button>
-      <button class="mode-btn" data-mode="zen">ZEN</button>
+      <button class="mode-btn" data-mode="zen" style="display:none;">ZEN</button>
     </div>
     <div class="mode-desc" id="mode-desc"></div>
     <button class="btn-primary" id="btn-start" data-i18n="menu.play">GIOCA</button>
@@ -517,7 +517,7 @@
     {
       id: 'mk2',
       name: 'MK-II PHANTOM',
-      cost: 120,
+      cost: 600,
       color: '#a855f7',
       get desc() { return NDI18n.t('ship.mk2.desc'); },
       dashCdMult: 0.70,
@@ -533,7 +533,7 @@
     {
       id: 'mk3',
       name: 'MK-III VALKYRIE',
-      cost: 350,
+      cost: 1750,
       color: '#10b981',
       get desc() { return NDI18n.t('ship.mk3.desc'); },
       dashCdMult: 0.90,
@@ -549,7 +549,7 @@
     {
       id: 'mk4',
       name: 'MK-IV AEGIS PRIME',
-      cost: 800,
+      cost: 4000,
       color: '#ffd700',
       get desc() { return NDI18n.t('ship.mk4.desc'); },
       dashCdMult: 0.85,
@@ -583,6 +583,7 @@
 
   /* ================= STATO PERSISTENTE ================= */
   const MODE_IDS = ['classic', 'timed', 'zen'];
+  const ZEN_VISIBLE = false; // ZEN è nascosta (regole e statistiche restano nel codice)
   const TIMED_START_LEVEL = 10;                       // 60 secondi partendo dal livello 10 (uguale per tutti)
   const TIMED_START_TIME = (TIMED_START_LEVEL - 1) * 15;
   const TIMED_END = TIMED_START_TIME + 60;
@@ -592,7 +593,7 @@
     MODE_IDS.forEach(id => { out[id] = Object.assign(emptyModeStats(), (x && x[id]) || {}); });
     return out;
   }
-  let selectedMode = (() => { try { const v = JSON.parse(localStorage.getItem('nd_mode') || '"classic"'); return MODE_IDS.includes(v) ? v : 'classic'; } catch (e) { return 'classic'; } })();
+  let selectedMode = (() => { try { const v = JSON.parse(localStorage.getItem('nd_mode') || '"classic"'); return MODE_IDS.includes(v) && (v !== 'zen' || ZEN_VISIBLE) ? v : 'classic'; } catch (e) { return 'classic'; } })();
   let lbMode = 'classic';
 
   let stateData = {
@@ -1368,7 +1369,7 @@
     player.invulnTimer = 1.6;
     player.dashTimer = 0;
     player.dashCooldown = 0;
-    player.shield = ship.startShield && game.runMode !== 'timed'; // nei 60 secondi niente scudo iniziale
+    player.shield = ship.startShield;
     player.trail = [];
 
     updateSupernovaHUD();
