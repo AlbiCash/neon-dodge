@@ -745,3 +745,8 @@
 @media (prefers-reduced-motion: reduce) {
   #mobile-dash-btn.ready, #mobile-dash-btn.dash-flash { animation: none; }
 }
+
+/* Su telefono la ricarica del dash è nel pulsante DASH: la barra in basso non serve */
+@media (pointer: coarse) {
+  #dash-row { display: none !important; }
+}
