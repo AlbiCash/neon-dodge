@@ -95,7 +95,7 @@
     <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i nuclei per attivare l'overdrive. Prendi le lettere bonus. Buona fortuna pilota!</p>
 
     <div class="stats-row">
-      <div class="stat-pill core-pill" data-i18n-attr="aria-label:menu.cores"><span class="core-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff7b0"/><stop offset="1" stop-color="#ffc400"/></linearGradient></defs><path d="M12 2 L21 9 L12 22 L3 9 Z" fill="url(#coreGrad)" stroke="#fff4a3" stroke-width="0.8"/><path d="M3 9 H21 M12 2 L8 9 L12 22 L16 9 Z" fill="none" stroke="#7a5a00" stroke-opacity="0.35" stroke-width="0.7"/></svg></span><strong id="menu-cores" style="color:var(--gold);">0</strong></div>
+      <div class="stat-pill core-pill" data-i18n-attr="aria-label:menu.cores"><span class="core-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><radialGradient id="coreBallGrad" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#fffbe0"/><stop offset="0.45" stop-color="#ffe14d"/><stop offset="1" stop-color="#e0a800"/></radialGradient></defs><circle cx="12" cy="12" r="9" fill="url(#coreBallGrad)" stroke="#fff4a3" stroke-width="0.6"/></svg></span><strong id="menu-cores" style="color:var(--gold);">0</strong></div>
     </div>
 
     <div class="mode-cards" id="mode-row">
@@ -155,8 +155,13 @@
       <button class="close-modal" data-close="modal-hangar">&times;</button>
     </div>
     <p style="font-size:12.5px;color:#9cb2d6;margin-bottom:12px;">
-      <span data-i18n="hangar.cores_available" data-i18n-html>Nuclei disponibili</span>: <strong style="color:var(--gold);" id="hangar-cores">0</strong>. <span data-i18n="hangar.note" data-i18n-html>Ogni telaio offre abilità passive uniche.</span>
+      <span data-i18n="hangar.cores_available" data-i18n-html>Nuclei disponibili</span>: <strong style="color:var(--gold);" id="hangar-cores">0</strong> <span class="core-ico core-ico-inline" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><radialGradient id="coreBallGrad" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#fffbe0"/><stop offset="0.45" stop-color="#ffe14d"/><stop offset="1" stop-color="#e0a800"/></radialGradient></defs><circle cx="12" cy="12" r="9" fill="url(#coreBallGrad)" stroke="#fff4a3" stroke-width="0.6"/></svg></span>. <span data-i18n="hangar.note" data-i18n-html>Ogni telaio offre abilità passive uniche.</span>
     </p>
+    <div class="mode-row hangar-tabs" id="hangar-tabs">
+      <button class="mode-btn active" data-htab="ships" data-i18n="hangar.tab.ships">NAVI</button>
+      <button class="mode-btn" data-htab="trail" data-i18n="hangar.tab.trail">SCIE</button>
+      <button class="mode-btn" data-htab="tint" data-i18n="hangar.tab.tint">COLORE</button>
+    </div>
     <div class="ship-grid" id="ship-list"></div>
   </div>
 </div>
@@ -581,6 +586,7 @@
   /* ================= STATO PERSISTENTE ================= */
   const MODE_IDS = ['classic', 'timed', 'zen'];
   // Personalizzazioni (si sbloccano con i Nuclei, valgono per tutte le navicelle e le modalità)
+  let hangarTab = 'ships';
   const COSMETICS = {
     trail: [
       { id: 'ship', cost: 0, color: null, size: 7.5, name: { it: 'Classica', en: 'Classic' } },
@@ -2447,6 +2453,11 @@
   document.getElementById('btn-start').addEventListener('click', startNewGame);
   document.querySelectorAll('#mode-row .mode-card').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   document.querySelectorAll('#lb-mode-row .mode-btn').forEach(b => b.addEventListener('click', () => { lbMode = b.dataset.lbmode; renderModeUI(); loadLeaderboard(); }));
+  document.querySelectorAll('#hangar-tabs .mode-btn').forEach(b => b.addEventListener('click', () => {
+    hangarTab = b.dataset.htab;
+    document.querySelectorAll('#hangar-tabs .mode-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderHangar();
+  }));
   document.getElementById('btn-pause-end').addEventListener('click', () => endGame(NDI18n.t('go.r.quit')));
   document.getElementById('btn-retry').addEventListener('click', startNewGame);
   document.getElementById('btn-resume').addEventListener('click', resumeGame);
@@ -2478,7 +2489,7 @@
     document.getElementById('hangar-cores').textContent = stateData.cores.toLocaleString(NDI18n.locale);
     const list = document.getElementById('ship-list');
     list.innerHTML = '';
-    SHIPS.forEach(s => {
+    if (hangarTab === 'ships') SHIPS.forEach(s => {
       const owned = stateData.unlocked.includes(s.id);
       const equipped = stateData.equipped === s.id;
       const card = document.createElement('div');
@@ -2518,55 +2529,45 @@
       });
       list.appendChild(card);
     });
-    renderCosmetics(list);
+    if (hangarTab !== 'ships') renderCosList(list, hangarTab);
   }
 
   function cosOwnedHas(kind, id) { return id === 'ship' || stateData.cosOwned.includes(kind + ':' + id); }
-  function renderCosmetics(list) {
-    const L = COS_LABELS[NDI18n.lang] || COS_LABELS.it;
-    const wrap = document.createElement('div');
-    wrap.className = 'cos-wrap';
-    wrap.innerHTML = '<h3 class="cos-title">' + L.title + '</h3>';
-    ['trail', 'tint'].forEach(kind => {
-      const sub = document.createElement('div');
-      sub.innerHTML = '<div class="cos-label">' + L[kind] + '</div>';
-      COSMETICS[kind].forEach(c => {
-        const owned = cosOwnedHas(kind, c.id);
-        const equipped = stateData.cosEq[kind] === c.id;
-        const col = c.color || '#94a3b8';
-        const name = c.name[NDI18n.lang] || c.name.it;
-        let btnClass = 'locked';
-        let label = c.cost > 0 ? NDI18n.t('ship.cost', {c: c.cost}) : NDI18n.t('ship.in_use');
-        if (equipped) { btnClass = 'active'; label = NDI18n.t('ship.in_use'); }
-        else if (owned) { btnClass = 'equip'; label = NDI18n.t('ship.equip'); }
-        else if (stateData.cores >= c.cost) { btnClass = 'buy'; label = NDI18n.t('ship.unlock', {c: c.cost}); }
-        const card = document.createElement('div');
-        card.className = 'ship-card' + (equipped ? ' equipped' : '');
-        card.innerHTML = '<div class="ship-info"><h3><span class="cos-dot" style="background:' + col + ';color:' + col + ';"></span>' + name + '</h3></div>' +
-          '<button class="ship-action ' + btnClass + '">' + label + '</button>';
-        card.querySelector('button').addEventListener('click', () => {
-          if (equipped) return;
-          if (owned) {
-            stateData.cosEq[kind] = c.id;
-          } else if (stateData.cores >= c.cost) {
-            stateData.cores -= c.cost;
-            stateData.coresSpent += c.cost;
-            stateData.cosOwned.push(kind + ':' + c.id);
-            stateData.cosEq[kind] = c.id;
-            audio.sfxPowerup();
-          } else {
-            return;
-          }
-          saveState();
-          if (session) syncPush();
-          refreshMenuUI();
-          renderHangar();
-        });
-        sub.appendChild(card);
+  function renderCosList(list, kind) {
+    COSMETICS[kind].forEach(c => {
+      const owned = cosOwnedHas(kind, c.id);
+      const equipped = stateData.cosEq[kind] === c.id;
+      const col = c.color || '#94a3b8';
+      const name = c.name[NDI18n.lang] || c.name.it;
+      let btnClass = 'locked';
+      let label = c.cost > 0 ? NDI18n.t('ship.cost', {c: c.cost}) : NDI18n.t('ship.in_use');
+      if (equipped) { btnClass = 'active'; label = NDI18n.t('ship.in_use'); }
+      else if (owned) { btnClass = 'equip'; label = NDI18n.t('ship.equip'); }
+      else if (stateData.cores >= c.cost) { btnClass = 'buy'; label = NDI18n.t('ship.unlock', {c: c.cost}); }
+      const card = document.createElement('div');
+      card.className = 'ship-card' + (equipped ? ' equipped' : '');
+      card.innerHTML = '<div class="ship-info"><h3><span class="cos-dot" style="background:' + col + ';color:' + col + ';"></span>' + name + '</h3></div>' +
+        '<button class="ship-action ' + btnClass + '">' + label + '</button>';
+      card.querySelector('button').addEventListener('click', () => {
+        if (equipped) return;
+        if (owned) {
+          stateData.cosEq[kind] = c.id;
+        } else if (stateData.cores >= c.cost) {
+          stateData.cores -= c.cost;
+          stateData.coresSpent += c.cost;
+          stateData.cosOwned.push(kind + ':' + c.id);
+          stateData.cosEq[kind] = c.id;
+          audio.sfxPowerup();
+        } else {
+          return;
+        }
+        saveState();
+        if (session) syncPush();
+        refreshMenuUI();
+        renderHangar();
       });
-      wrap.appendChild(sub);
+      list.appendChild(card);
     });
-    list.appendChild(wrap);
   }
 
   document.getElementById('btn-hangar').addEventListener('click', () => {
