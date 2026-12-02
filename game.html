@@ -100,12 +100,11 @@
       <div class="stat-pill"><span data-i18n="menu.maxlv">Livello Max</span><strong id="menu-maxlv" style="color:var(--cyan);">1</strong></div>
     </div>
 
-    <div class="mode-row" id="mode-row">
-      <button class="mode-btn" data-mode="classic">CLASSICA</button>
-      <button class="mode-btn" data-mode="timed">60 SEC</button>
-      <button class="mode-btn" data-mode="zen" style="display:none;">ZEN</button>
+    <div class="mode-cards" id="mode-row">
+      <button class="mode-card" data-mode="classic"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
+      <button class="mode-card" data-mode="timed"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
+      <button class="mode-card" data-mode="zen" style="display:none;"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
     </div>
-    <div class="mode-desc" id="mode-desc"></div>
     <button class="btn-primary" id="btn-start" data-i18n="menu.play">GIOCA</button>
     <button class="btn-secondary" id="btn-hangar">&#128640; <span data-i18n="menu.hangar">Hangar</span></button>
 
@@ -2390,15 +2389,17 @@
 
   /* ================= UI, GUIDA, HANGAR & MODALI ================= */
   function renderModeUI() {
-    document.querySelectorAll('#mode-row .mode-btn').forEach(b => {
-      b.textContent = NDI18n.t('mode.' + b.dataset.mode);
-      b.classList.toggle('active', b.dataset.mode === selectedMode);
+    document.querySelectorAll('#mode-row .mode-card').forEach(c => {
+      const id = c.dataset.mode;
+      c.querySelector('.mc-name').textContent = NDI18n.t('mode.' + id);
+      c.querySelector('.mc-desc').textContent = NDI18n.t('mode.short.' + id);
+      c.querySelector('.mc-rec').textContent = NDI18n.t('mode.record', {n: stateData.modes[id].best.toLocaleString(NDI18n.locale)});
+      c.classList.toggle('active', id === selectedMode);
     });
     document.querySelectorAll('#lb-mode-row .mode-btn').forEach(b => {
       b.textContent = NDI18n.t('mode.' + b.dataset.lbmode);
       b.classList.toggle('active', b.dataset.lbmode === lbMode);
     });
-    document.getElementById('mode-desc').textContent = NDI18n.t('mode.desc.' + selectedMode);
   }
   function setMode(m) { selectedMode = m; try { localStorage.setItem('nd_mode', JSON.stringify(m)); } catch (e) {} refreshMenuUI(); }
   function refreshMenuUI() {
@@ -2448,7 +2449,7 @@
   });
 
   document.getElementById('btn-start').addEventListener('click', startNewGame);
-  document.querySelectorAll('#mode-row .mode-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.querySelectorAll('#mode-row .mode-card').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
   document.querySelectorAll('#lb-mode-row .mode-btn').forEach(b => b.addEventListener('click', () => { lbMode = b.dataset.lbmode; renderModeUI(); loadLeaderboard(); }));
   document.getElementById('btn-pause-end').addEventListener('click', () => endGame(NDI18n.t('go.r.quit')));
   document.getElementById('btn-retry').addEventListener('click', startNewGame);
