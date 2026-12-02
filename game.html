@@ -583,6 +583,34 @@
 
   /* ================= STATO PERSISTENTE ================= */
   const MODE_IDS = ['classic', 'timed', 'zen'];
+  // Personalizzazioni (si sbloccano con i Nuclei, valgono per tutte le navicelle e le modalità)
+  const COSMETICS = {
+    trail: [
+      { id: 'ship', cost: 0, color: null, size: 7.5, name: { it: 'Classica', en: 'Classic' } },
+      { id: 'fire', cost: 350, color: '#ff7a18', size: 9, name: { it: 'Fuoco', en: 'Fire' } },
+      { id: 'plasma', cost: 700, color: '#a855f7', size: 8, name: { it: 'Plasma', en: 'Plasma' } },
+      { id: 'glitch', cost: 1100, color: '#22ff88', size: 6.5, name: { it: 'Glitch', en: 'Glitch' } }
+    ],
+    tint: [
+      { id: 'ship', cost: 0, color: null, name: { it: 'Originale', en: 'Original' } },
+      { id: 'rose', cost: 450, color: '#ff4fd8', name: { it: 'Rosa', en: 'Pink' } },
+      { id: 'lime', cost: 600, color: '#a3ff12', name: { it: 'Verde', en: 'Green' } },
+      { id: 'gold', cost: 900, color: '#ffd700', name: { it: 'Oro', en: 'Gold' } }
+    ]
+  };
+  const COS_LABELS = {
+    it: { title: 'Personalizza', trail: 'Scie', tint: 'Colore navicella' },
+    en: { title: 'Customize', trail: 'Trails', tint: 'Ship color' }
+  };
+  function normalizeCosEq(x) {
+    const eq = { trail: 'ship', tint: 'ship' };
+    if (x && typeof x === 'object') {
+      if (COSMETICS.trail.some(c => c.id === x.trail)) eq.trail = x.trail;
+      if (COSMETICS.tint.some(c => c.id === x.tint)) eq.tint = x.tint;
+    }
+    return eq;
+  }
+  function cosItem(kind, id) { return COSMETICS[kind].find(c => c.id === id) || COSMETICS[kind][0]; }
   const ZEN_VISIBLE = false; // ZEN è nascosta (regole e statistiche restano nel codice)
   const TIMED_START_LEVEL = 10;                       // 60 secondi partendo dal livello 10 (uguale per tutti)
   const TIMED_START_TIME = (TIMED_START_LEVEL - 1) * 15;
@@ -609,7 +637,9 @@
     equipped: store.get('nd_equipped', 'mk1'),
     handedness: store.get('nd_handedness', 'right'),
     resetAt: store.get('nd_reset_at', 0),
-    modes: normalizeModes(store.get('nd_modes', null))
+    modes: normalizeModes(store.get('nd_modes', null)),
+    cosOwned: store.get('nd_cos_owned', []),
+    cosEq: normalizeCosEq(store.get('nd_cos_eq', null))
   };
 
   function saveState() {
@@ -626,6 +656,8 @@
     store.set('nd_handedness', stateData.handedness);
     store.set('nd_reset_at', stateData.resetAt);
     store.set('nd_modes', stateData.modes);
+    store.set('nd_cos_owned', stateData.cosOwned);
+    store.set('nd_cos_eq', stateData.cosEq);
   }
 
   function applyHandednessUI() {
@@ -2250,12 +2282,14 @@
       });
 
       const ship = getCurrentShip();
-      const shipColor = (game.overdriveTimer > 0 || game.supernovaBonusTimer > 0) ? '#ffd700' : ship.color;
+      const tintC = cosItem('tint', stateData.cosEq.tint).color;
+      const trailC = cosItem('trail', stateData.cosEq.trail);
+      const shipColor = (game.overdriveTimer > 0 || game.supernovaBonusTimer > 0) ? '#ffd700' : (tintC || ship.color);
       player.trail.forEach(t => {
-        ctx.fillStyle = shipColor;
+        ctx.fillStyle = trailC.color || shipColor;
         ctx.globalAlpha = Math.max(0, t.life * 1.4);
         ctx.beginPath();
-        ctx.arc(t.x, t.y, 7.5 * uiScale, 0, Math.PI * 2);
+        ctx.arc(t.x, t.y, trailC.size * uiScale, 0, Math.PI * 2);
         ctx.fill();
       });
       ctx.globalAlpha = 1;
@@ -2487,6 +2521,55 @@
       });
       list.appendChild(card);
     });
+    renderCosmetics(list);
+  }
+
+  function cosOwnedHas(kind, id) { return id === 'ship' || stateData.cosOwned.includes(kind + ':' + id); }
+  function renderCosmetics(list) {
+    const L = COS_LABELS[NDI18n.lang] || COS_LABELS.it;
+    const wrap = document.createElement('div');
+    wrap.className = 'cos-wrap';
+    wrap.innerHTML = '<h3 class="cos-title">' + L.title + '</h3>';
+    ['trail', 'tint'].forEach(kind => {
+      const sub = document.createElement('div');
+      sub.innerHTML = '<div class="cos-label">' + L[kind] + '</div>';
+      COSMETICS[kind].forEach(c => {
+        const owned = cosOwnedHas(kind, c.id);
+        const equipped = stateData.cosEq[kind] === c.id;
+        const col = c.color || '#94a3b8';
+        const name = c.name[NDI18n.lang] || c.name.it;
+        let btnClass = 'locked';
+        let label = c.cost > 0 ? NDI18n.t('ship.cost', {c: c.cost}) : NDI18n.t('ship.in_use');
+        if (equipped) { btnClass = 'active'; label = NDI18n.t('ship.in_use'); }
+        else if (owned) { btnClass = 'equip'; label = NDI18n.t('ship.equip'); }
+        else if (stateData.cores >= c.cost) { btnClass = 'buy'; label = NDI18n.t('ship.unlock', {c: c.cost}); }
+        const card = document.createElement('div');
+        card.className = 'ship-card' + (equipped ? ' equipped' : '');
+        card.innerHTML = '<div class="ship-info"><h3><span class="cos-dot" style="background:' + col + ';color:' + col + ';"></span>' + name + '</h3></div>' +
+          '<button class="ship-action ' + btnClass + '">' + label + '</button>';
+        card.querySelector('button').addEventListener('click', () => {
+          if (equipped) return;
+          if (owned) {
+            stateData.cosEq[kind] = c.id;
+          } else if (stateData.cores >= c.cost) {
+            stateData.cores -= c.cost;
+            stateData.coresSpent += c.cost;
+            stateData.cosOwned.push(kind + ':' + c.id);
+            stateData.cosEq[kind] = c.id;
+            audio.sfxPowerup();
+          } else {
+            return;
+          }
+          saveState();
+          if (session) syncPush();
+          refreshMenuUI();
+          renderHangar();
+        });
+        sub.appendChild(card);
+      });
+      wrap.appendChild(sub);
+    });
+    list.appendChild(wrap);
   }
 
   document.getElementById('btn-hangar').addEventListener('click', () => {
@@ -2671,7 +2754,8 @@
       totalCores: stateData.totalCores, coresSpent: stateData.coresSpent,
       gamesPlayed: stateData.gamesPlayed, totalGrazes: stateData.totalGrazes,
       supernovaCompletions: stateData.supernovaCompletions,
-      unlocked: stateData.unlocked, equipped: stateData.equipped, resetAt: stateData.resetAt, modes: stateData.modes
+      unlocked: stateData.unlocked, equipped: stateData.equipped, resetAt: stateData.resetAt, modes: stateData.modes,
+      cosOwned: stateData.cosOwned, cosEq: stateData.cosEq
     };
   }
   function applyProgress(r) {
@@ -2687,6 +2771,8 @@
     stateData.equipped = (x.equipped && stateData.unlocked.includes(x.equipped)) ? x.equipped : 'mk1';
     stateData.resetAt = x.resetAt || 0;
     stateData.modes = normalizeModes(x.modes);
+    stateData.cosOwned = Array.isArray(x.cosOwned) ? x.cosOwned : [];
+    stateData.cosEq = normalizeCosEq(x.cosEq);
     stateData.cores = Math.max(0, stateData.totalCores - stateData.coresSpent);
     saveState();
     refreshMenuUI();
@@ -2778,7 +2864,8 @@
       totalCores: stateData.totalCores, coresSpent: stateData.coresSpent,
       gamesPlayed: stateData.gamesPlayed, totalGrazes: stateData.totalGrazes,
       supernovaCompletions: stateData.supernovaCompletions,
-      unlocked: stateData.unlocked, equipped: stateData.equipped, modes: stateData.modes
+      unlocked: stateData.unlocked, equipped: stateData.equipped, modes: stateData.modes,
+      cosOwned: stateData.cosOwned, cosEq: stateData.cosEq
     };
   }
   // Unione: se il reset è più recente del cloud, vince il reset; altrimenti i contatori crescono (vince il massimo)
@@ -2823,6 +2910,8 @@
     stateData.gamesPlayed = 0;
     stateData.totalGrazes = 0;
     stateData.modes = normalizeModes(null);
+    stateData.cosOwned = [];
+    stateData.cosEq = normalizeCosEq(null);
     stateData.supernovaCompletions = 0;
     stateData.unlocked = ['mk1'];
     stateData.equipped = 'mk1';
