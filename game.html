@@ -106,6 +106,7 @@
     <div class="mode-cards" id="mode-row">
       <button class="mode-card" data-mode="classic"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
       <button class="mode-card" data-mode="timed"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
+      <button class="mode-card" data-mode="story"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
       <button class="mode-card" data-mode="zen" style="display:none;"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
     </div>
     <button class="btn-primary" id="btn-start" data-i18n="menu.play">GIOCA</button>
@@ -371,7 +372,6 @@
     <div style="display:flex;flex-direction:column;gap:10px;">
       <button class="btn-secondary" id="btn-lang"><span data-i18n="lang.label">Lingua</span>: <span data-i18n="lang.name">Italiano</span></button>
       <button class="btn-secondary" id="btn-hand-mode">&#9995; <span data-i18n="settings.hand_right" data-i18n-html>Destrorso (Dash SX)</span></button>
-      <button class="btn-secondary" id="btn-music-choice">&#127925; Musica: Generata</button>
       <button class="btn-secondary" id="btn-touch-mode">&#127918; <span data-i18n="settings.touch_direct" data-i18n-html>Controllo tocco: Diretto</span></button>
       <p id="touch-note" style="display:none;font-size:12px;opacity:.85;margin:0 4px;"><span data-i18n="settings.touch_note" data-i18n-html>Con Joystick o Relativo lo scatto si fa solo con il pulsante DASH.</span></p>
       <div id="touch-sens-row" style="display:none;padding:4px 6px 0;">
@@ -589,7 +589,10 @@
   }
 
   /* ================= STATO PERSISTENTE ================= */
-  const MODE_IDS = ['classic', 'timed', 'zen'];
+  const MODE_IDS = ['classic', 'timed', 'zen', 'story'];
+  const STORY_M1_KILLS = 8;
+  const STORY_M1_SECS = 60;
+  const STORY_BOSS_HP = 6;
   // Personalizzazioni (si sbloccano con i Nuclei, valgono per tutte le navicelle e le modalità)
   let hangarTab = 'ships';
   const COSMETICS = {
@@ -719,18 +722,6 @@
     applyTouchUI();
   });
 
-  function applyMusicUI() {
-    const b = document.getElementById('btn-music-choice');
-    if (b) b.innerHTML = '&#127925; ' + NDI18n.t('music.label') + ': ' + NDI18n.t(MUSIC_LABEL[musicChoice]);
-  }
-  document.getElementById('btn-music-choice').addEventListener('click', () => {
-    musicChoice = MUSIC_CHOICES[(MUSIC_CHOICES.indexOf(musicChoice) + 1) % MUSIC_CHOICES.length];
-    try { localStorage.setItem('nd_music', musicChoice); } catch (e) {}
-    trackPlayer.stop();
-    applyMusicUI();
-    if (game.mode === 'playing') audio.startMusic();
-  });
-
   function toggleHandedness() {
     stateData.handedness = stateData.handedness === 'left' ? 'right' : 'left';
     saveState();
@@ -743,13 +734,11 @@
 
   /* ================= TRACCE MUSICALI (file in audio/) ================= */
   const TRACK_FILES = { arcade: 'audio/arcade.mp3', notturna: 'audio/notturna.mp3', turbo: 'audio/turbo.mp3' };
-  const MUSIC_CHOICES = ['gen', 'arcade', 'notturna', 'turbo', 'auto'];
-  const MUSIC_LABEL = { gen: 'music.gen', arcade: 'music.arcade', notturna: 'music.notturna', turbo: 'music.turbo', auto: 'music.auto' };
-  let musicChoice = (() => { try { const v = localStorage.getItem('nd_music'); return MUSIC_CHOICES.includes(v) ? v : 'gen'; } catch (e) { return 'gen'; } })();
+  // Storia: una traccia per missione (missione 1 notturna, missione 2 arcade, boss turbo). Classica e 60 SEC usano la musica generata.
+  const STORY_TRACKS = ['notturna', 'arcade', 'turbo'];
   const trackEls = {};
   let trackNow = null;
   const trackPlayer = {
-    trackFor(level) { return level >= 20 ? 'turbo' : (level >= 10 ? 'arcade' : 'notturna'); },
     get(name) {
       if (!trackEls[name]) {
         const a = new Audio(TRACK_FILES[name]);
@@ -763,12 +752,16 @@
       trackNow = null;
     },
     // Sceglie e avvia la traccia giusta per la modalità e il livello attuali
+    wantFor() {
+      if (game.runMode !== 'story' || !game.story) return null;
+      return STORY_TRACKS[Math.min(game.story.m, STORY_TRACKS.length - 1)];
+    },
     sync() {
-      if (musicChoice === 'gen' || !audio.musicOn || game.mode !== 'playing') {
+      const want = this.wantFor();
+      if (!want || !audio.musicOn || game.mode !== 'playing') {
         if (trackNow) { try { this.get(trackNow).pause(); } catch (e) {} }
         return;
       }
-      const want = musicChoice === 'auto' ? this.trackFor(game.level) : musicChoice;
       if (want !== trackNow) {
         this.stopAll();
         trackNow = want;
@@ -856,7 +849,7 @@
     startMusic() {
       this.init();
       if (this.timer) clearInterval(this.timer);
-      if (musicChoice !== 'gen') { trackPlayer.sync(); return; }
+      if (game.runMode === 'story') { trackPlayer.sync(); return; }
 
       const mainBass = [55, 55, 65.41, 65.41, 49, 49, 73.42, 65.41];
       const mainLead = [220, 0, 261.63, 329.63, 293.66, 0, 246.94, 196];
@@ -1412,6 +1405,8 @@
     game.runMode = selectedMode;
     game.runGrazes = 0;
     if (game.runMode === 'timed') { game.time = TIMED_START_TIME; game.level = TIMED_START_LEVEL; }
+    game.boss = null;
+    game.story = game.runMode === 'story' ? { m: 0, mT: 0, kills: 0 } : null;
     resetBonusCycle();
     game.supernovaBonusTimer = 0;
     game.shockwaves = [];
@@ -1507,6 +1502,16 @@
     fbTimer = setTimeout(maybeFeedbackPrompt, 1200);
   }
 
+  function storyNext() {
+    const S = game.story;
+    S.m += 1;
+    if (S.m === 2) {
+      game.boss = { x: arenaLeft + arenaWidth * 0.5, y: 120 * uiScale, w: 150 * uiScale, h: 30 * uiScale, hp: STORY_BOSS_HP, maxHp: STORY_BOSS_HP, t: 0, shotT: 1.0, hitFlash: 0 };
+    }
+    trackPlayer.sync();
+    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.3, NDI18n.t('story.intro', {m: S.m + 1, goal: NDI18n.t('story.m' + S.m)}), '#00f3ff');
+  }
+
   function absorbHit(reason) {
     if (game.runMode === 'zen') return false; // Zen: non si muore
     if (player.invulnTimer > 0 || game.overdriveTimer > 0) return false;
@@ -1540,15 +1545,42 @@
     game.time += dt;
     if (game.runMode === 'timed' && game.time >= TIMED_END) { endGame(NDI18n.t('go.r.time')); return; }
 
-    const newLevel = Math.floor(game.time / 15) + 1;
-    if (newLevel > game.level) {
-      game.level = newLevel;
-      if (musicChoice === 'auto') trackPlayer.sync();
-      addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.25, NDI18n.t('fx.level', {n: game.level}), '#00f3ff');
-    }
 
     const timeScale = game.slowMoTimer > 0 ? 0.48 : 1.0;
     const effDt = dt * timeScale;
+    // Modalità storia: missione 1 sopravvivi, missione 2 distruggi bersagli col laser, missione 3 boss
+    if (game.runMode === 'story' && game.story) {
+      const S = game.story;
+      if (S.m === 0) {
+        S.mT += effDt;
+        if (S.mT >= STORY_M1_SECS) storyNext();
+      } else if (S.m === 1) {
+        if (S.kills >= STORY_M1_KILLS) storyNext();
+      } else if (S.m === 2 && game.boss) {
+        const bo = game.boss;
+        if (bo.hp <= 0) {
+          game.boss = null;
+          game.score += 1000;
+          endGame(NDI18n.t('go.r.story_win'));
+          return;
+        }
+        bo.t += effDt;
+        bo.x = arenaLeft + arenaWidth * 0.5 + Math.sin(bo.t * 0.9) * arenaWidth * 0.3;
+        if (bo.hitFlash > 0) bo.hitFlash -= effDt;
+        bo.shotT -= effDt;
+        if (bo.shotT <= 0) {
+          bo.shotT = bo.hp <= STORY_BOSS_HP / 2 ? 0.8 : 1.3;
+          const bw = 70 * uiScale;
+          game.bars.push({ x: bo.x - bw / 2, y: bo.y + bo.h, w: bw, h: 16 * uiScale, vy: 230, vx: 0, grazed: false });
+        }
+      }
+    }
+
+    const newLevel = Math.floor(game.time / 15) + 1;
+    if (newLevel > game.level) {
+      game.level = newLevel;
+      addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.25, NDI18n.t('fx.level', {n: game.level}), '#00f3ff');
+    }
 
     if (player.invulnTimer > 0) player.invulnTimer -= dt;
     if (player.laserCooldown > 0) player.laserCooldown = Math.max(0, player.laserCooldown - dt);
@@ -1873,7 +1905,16 @@
           game.score += Math.round(60 * lShip.scoreMult);
           spawnBurst(bx, b.y + b.h / 2, '#ff007f', 14);
           game.bars.splice(i, 1);
+          if (game.story && game.story.m === 1) game.story.kills += 1;
         }
+      }
+      const bo = game.boss;
+      if (bo && !laserBeam.bossHit && bx >= bo.x - bo.w / 2 - beamHalf && bx <= bo.x + bo.w / 2 + beamHalf && bo.y + bo.h < player.y) {
+        bo.hp -= 1;
+        bo.hitFlash = 0.2;
+        laserBeam.bossHit = true;
+        game.score += Math.round(200 * lShip.scoreMult);
+        spawnBurst(bx, bo.y + bo.h, '#ff007f', 18);
       }
       for (let i = game.drones.length - 1; i >= 0; i--) {
         const dr = game.drones[i];
@@ -1882,6 +1923,7 @@
           game.score += Math.round(120 * lShip.scoreMult);
           spawnBurst(dr.x, dr.y, '#ff007f', 16);
           game.drones.splice(i, 1);
+          if (game.story && game.story.m === 1) game.story.kills += 1;
         }
       }
     }
@@ -2064,6 +2106,13 @@
     const mEl = document.getElementById('hud-mode');
     if (game.runMode === 'timed') { mEl.style.display = ''; mEl.textContent = '60 SEC • ' + Math.max(0, Math.ceil(TIMED_END - game.time)) + 's'; }
     else if (game.runMode === 'zen') { mEl.style.display = ''; mEl.textContent = 'ZEN'; }
+    else if (game.runMode === 'story' && game.story) {
+      mEl.style.display = '';
+      const S = game.story;
+      const info = S.m === 0 ? Math.max(0, Math.ceil(STORY_M1_SECS - S.mT)) + 's'
+        : (S.m === 1 ? S.kills + '/' + STORY_M1_KILLS : (game.boss ? 'BOSS ' + Math.max(0, game.boss.hp) + '/' + game.boss.maxHp : ''));
+      mEl.textContent = NDI18n.t('story.hud', {m: S.m + 1, info: info});
+    }
     else { mEl.style.display = 'none'; }
     const sEl = document.getElementById('hud-streak');
     if (game.grazeStreakTimer > 0 && game.grazeStreak >= 2) {
@@ -2354,6 +2403,20 @@
         ctx.restore();
       });
 
+      if (game.boss) {
+        const bo = game.boss;
+        ctx.save();
+        ctx.shadowBlur = 22 * uiScale;
+        ctx.shadowColor = '#ff007f';
+        ctx.fillStyle = bo.hitFlash > 0 ? '#ffffff' : '#ff007f';
+        ctx.fillRect(bo.x - bo.w / 2, bo.y, bo.w, bo.h);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(255,255,255,0.15)';
+        ctx.fillRect(bo.x - bo.w / 2, bo.y - 12 * uiScale, bo.w, 5 * uiScale);
+        ctx.fillStyle = '#ff007f';
+        ctx.fillRect(bo.x - bo.w / 2, bo.y - 12 * uiScale, bo.w * Math.max(0, bo.hp) / bo.maxHp, 5 * uiScale);
+        ctx.restore();
+      }
       if (laserBeam) {
         const la = Math.min(1, laserBeam.timer / LASER_DUR * 2);
         ctx.save();
@@ -2753,7 +2816,7 @@
   async function autoSubmitRun(run) {
     const st = document.getElementById('lb-status');
     if (!run || run.score <= 0) { st.textContent = ''; return; }
-    if (run.mode === 'zen') { st.textContent = NDI18n.t('lb.zen'); return; }
+    if (run.mode === 'zen' || run.mode === 'story') { st.textContent = NDI18n.t(run.mode === 'story' ? 'lb.story' : 'lb.zen'); return; }
     const nick = getNick();
     if (!nick) { st.textContent = NDI18n.t('lb.no_name'); return; }
     st.textContent = NDI18n.t('lb.sending');
@@ -3379,7 +3442,6 @@
 
   applyHandednessUI();
   applyTouchUI();
-  applyMusicUI();
   refreshMenuUI();
   updateAccountUI();
   document.getElementById('btn-lang').addEventListener('click', () => NDI18n.next());

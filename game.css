@@ -768,7 +768,7 @@
 .cos-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; vertical-align: middle; box-shadow: 0 0 10px currentColor; }
 
 /* ---- Schede modalità nel menu: altezza fissa, nessuno spostamento ---- */
-.mode-cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 0 0 14px; }
+.mode-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
 .mode-card {
   display: flex; flex-direction: column; gap: 4px; min-height: 96px; min-width: 0;
   text-align: left; padding: 12px; border-radius: 14px; cursor: pointer;
@@ -822,4 +822,8 @@
 @media (pointer: coarse) {
   #mobile-laser-btn { display: flex; align-items: center; justify-content: center; }
 }
+/* Schede modalità a tre colonne: su schermi stretti testo più piccolo */
+.mode-card { padding: 10px 9px; }
+.mode-card .mc-name { font-size: 13px; }
+.mode-card .mc-desc { font-size: 11px; white-space: normal; }
 
