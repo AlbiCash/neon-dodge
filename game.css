@@ -748,7 +748,7 @@
 
 /* Su telefono la ricarica del dash è nel pulsante DASH: la barra in basso non serve */
 @media (pointer: coarse) {
-  #dash-row { display: none !important; }
+  #dash-row, #laser-row { display: none !important; }
 }
 
 /* ---- Selettore modalità (menu e classifica) ---- */
@@ -798,4 +798,28 @@
 /* ---- Hangar: schede in alto, icona dei Nuclei ---- */
 .hangar-tabs { margin: 0 0 12px; }
 .core-ico-inline { width: 16px; height: 16px; vertical-align: -3px; margin: 0 2px; }
+
+/* ---- Pulsante LASER su telefono (accanto al DASH) ---- */
+#mobile-laser-btn {
+  pointer-events: auto;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 0, 127, 0.42), rgba(255, 0, 127, 0.14));
+  border: 2.5px solid #ff007f;
+  color: #fff;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 1px;
+  box-shadow: 0 0 18px rgba(255, 0, 127, 0.4);
+  cursor: pointer;
+  display: none;
+  position: relative;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+#mobile-laser-btn:active { transform: scale(0.92); }
+#mobile-laser-btn:not(.ready) { opacity: 0.55; }
+@media (pointer: coarse) {
+  #mobile-laser-btn { display: flex; align-items: center; justify-content: center; }
+}
 
