@@ -72,8 +72,10 @@
       </div>
       <div class="ver-hud">v0.9 beta</div>
     </div>
-    <button id="mobile-laser-btn">LASER</button>
-    <button id="mobile-dash-btn">DASH</button>
+    <div class="dash-stack">
+      <button id="mobile-laser-btn">LASER</button>
+      <button id="mobile-dash-btn">DASH</button>
+    </div>
   </div>
 </div>
 
@@ -1179,7 +1181,7 @@
     laserBeam = { x: player.x, timer: LASER_DUR };
     player.laserCooldown = LASER_CD;
     audio.sfxDash();
-    spawnBurst(player.x, player.y, '#ff007f', 12);
+    spawnBurst(player.x, player.y, '#3d8bff', 12);
   }
   document.getElementById('mobile-laser-btn').addEventListener('touchstart', (e) => {
     e.stopPropagation();
@@ -1903,7 +1905,7 @@
         if (!b) continue;
         if (bx >= b.x - beamHalf && bx <= b.x + b.w + beamHalf && b.y + b.h < player.y) {
           game.score += Math.round(60 * lShip.scoreMult);
-          spawnBurst(bx, b.y + b.h / 2, '#ff007f', 14);
+          spawnBurst(bx, b.y + b.h / 2, '#3d8bff', 14);
           game.bars.splice(i, 1);
           if (game.story && game.story.m === 1) game.story.kills += 1;
         }
@@ -1914,14 +1916,14 @@
         bo.hitFlash = 0.2;
         laserBeam.bossHit = true;
         game.score += Math.round(200 * lShip.scoreMult);
-        spawnBurst(bx, bo.y + bo.h, '#ff007f', 18);
+        spawnBurst(bx, bo.y + bo.h, '#3d8bff', 18);
       }
       for (let i = game.drones.length - 1; i >= 0; i--) {
         const dr = game.drones[i];
         if (!dr) continue;
         if (dr.ghost <= 0 && Math.abs(dr.x - bx) < dr.r + beamHalf && dr.y < player.y) {
           game.score += Math.round(120 * lShip.scoreMult);
-          spawnBurst(dr.x, dr.y, '#ff007f', 16);
+          spawnBurst(dr.x, dr.y, '#3d8bff', 16);
           game.drones.splice(i, 1);
           if (game.story && game.story.m === 1) game.story.kills += 1;
         }
@@ -2422,8 +2424,8 @@
         ctx.save();
         ctx.globalAlpha = la;
         ctx.shadowBlur = 20 * uiScale;
-        ctx.shadowColor = '#ff007f';
-        ctx.strokeStyle = '#ff007f';
+        ctx.shadowColor = '#3d8bff';
+        ctx.strokeStyle = '#3d8bff';
         ctx.lineWidth = 7 * uiScale;
         ctx.beginPath();
         ctx.moveTo(laserBeam.x, player.y);
