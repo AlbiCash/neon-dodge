@@ -831,3 +831,30 @@
 /* Il LASER sta sopra e a sinistra del DASH, in entrambe le impostazioni della mano */
 .dash-stack { position: relative; flex-shrink: 0; }
 
+/* ---- Schermata di vittoria della storia ---- */
+.victory-overlay { background: radial-gradient(circle at 50% 30%, rgba(255, 215, 0, 0.2), rgba(5, 5, 16, 0.94)); }
+.victory-card {
+  position: relative; z-index: 1;
+  border-color: rgba(255, 215, 0, 0.6);
+  box-shadow: 0 0 60px rgba(255, 215, 0, 0.35);
+  animation: victoryIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.victory-title {
+  font-size: 30px;
+  background: linear-gradient(90deg, #ffd700, #fff4a3, #ff007f, #ffd700);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: victoryShine 3s linear infinite;
+}
+.confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.confetti i {
+  position: absolute; top: -20px; width: 8px; height: 14px; border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); } }
+@keyframes victoryIn { from { opacity: 0; transform: translateY(24px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes victoryShine { to { background-position: 300% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .confetti i, .victory-title, .victory-card { animation: none; }
+}
+

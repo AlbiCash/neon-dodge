@@ -155,6 +155,21 @@
   </div>
 </div>
 
+<div class="overlay victory-overlay" id="victory-overlay" style="display:none;">
+  <div class="confetti" id="vic-confetti" aria-hidden="true"></div>
+  <div class="card victory-card">
+    <div class="title-badge" style="border-color:#ffd700;color:#fff4a3;" data-i18n="story.win_badge">OVERSEER SCONFITTO</div>
+    <h1 class="victory-title" data-i18n="story.win_title">MISSIONE COMPLETATA</h1>
+    <p class="subtitle" data-i18n="story.win_sub">Il settore è libero. Il pilota torna a casa.</p>
+    <div class="stats-row">
+      <div class="stat-pill"><span data-i18n="go.points">Punti</span><strong id="vic-score">0</strong></div>
+      <div class="stat-pill"><span data-i18n="go.cores">Nuclei +</span><strong id="vic-cores" style="color:var(--gold);">0</strong></div>
+    </div>
+    <button class="btn-primary" id="btn-vic-again" data-i18n="go.retry">RIGIOCA</button>
+    <button class="btn-secondary" id="btn-vic-menu" style="border-color:rgba(255,255,255,0.2);"><span data-i18n="go.menu">Menu Principale</span></button>
+  </div>
+</div>
+
 <!-- MODALE HANGAR -->
 <div class="modal" id="modal-hangar">
   <div class="modal-card">
@@ -1463,16 +1478,40 @@
     trackPlayer.sync();
   }
 
-  function endGame(reason) {
+  function buildConfetti() {
+    const box = document.getElementById('vic-confetti');
+    box.innerHTML = '';
+    const cols = ['#ffd700', '#ff007f', '#3d8bff', '#00f3ff', '#fff4a3'];
+    for (let i = 0; i < 70; i++) {
+      const e = document.createElement('i');
+      e.style.left = (Math.random() * 100) + '%';
+      e.style.background = cols[i % cols.length];
+      e.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
+      e.style.animationDelay = (Math.random() * 1.4) + 's';
+      box.appendChild(e);
+    }
+  }
+  document.getElementById('btn-vic-again').addEventListener('click', () => {
+    document.getElementById('victory-overlay').style.display = 'none';
+    document.getElementById('btn-retry').click();
+  });
+  document.getElementById('btn-vic-menu').addEventListener('click', () => {
+    document.getElementById('victory-overlay').style.display = 'none';
+    document.getElementById('btn-go-menu').click();
+  });
+
+  function endGame(reason, victory) {
     game.mode = 'gameover';
     const rm = game.runMode || 'classic';
     trackPlayer.stop();
     game.supernovaBonusTimer = 0;
     game.grazeStreak = 0;
     game.grazeStreakTimer = 0;
-    audio.sfxCrash();
-    game.shake = 14;
-    spawnBurst(player.x, player.y, '#ff007f', 32);
+    if (!victory) {
+      audio.sfxCrash();
+      game.shake = 14;
+      spawnBurst(player.x, player.y, '#ff007f', 32);
+    }
 
     const finalScore = Math.floor(game.score);
     if (rm === 'classic' && finalScore > stateData.bestScore) stateData.bestScore = finalScore;
@@ -1499,6 +1538,14 @@
     document.getElementById('go-cores').textContent = '+' + game.runCores;
     lastRun = { score: finalScore, level: game.level, ship: getCurrentShip().name, duration: runSecs, mode: rm };
     autoSubmitRun(lastRun);
+    if (victory) {
+      document.getElementById('vic-score').textContent = finalScore.toLocaleString(NDI18n.locale);
+      document.getElementById('vic-cores').textContent = '+' + game.runCores;
+      buildConfetti();
+      document.getElementById('victory-overlay').style.display = 'flex';
+      refreshMenuUI();
+      return;
+    }
     document.getElementById('gameover-overlay').style.display = 'flex';
     refreshMenuUI();
     fbTimer = setTimeout(maybeFeedbackPrompt, 1200);
@@ -1561,19 +1608,37 @@
       } else if (S.m === 2 && game.boss) {
         const bo = game.boss;
         if (bo.hp <= 0) {
-          game.boss = null;
-          game.score += 1000;
-          endGame(NDI18n.t('go.r.story_win'));
-          return;
-        }
-        bo.t += effDt;
-        bo.x = arenaLeft + arenaWidth * 0.5 + Math.sin(bo.t * 0.9) * arenaWidth * 0.3;
-        if (bo.hitFlash > 0) bo.hitFlash -= effDt;
-        bo.shotT -= effDt;
-        if (bo.shotT <= 0) {
-          bo.shotT = bo.hp <= STORY_BOSS_HP / 2 ? 0.8 : 1.3;
-          const bw = 70 * uiScale;
-          game.bars.push({ x: bo.x - bw / 2, y: bo.y + bo.h, w: bw, h: 16 * uiScale, vy: 230, vx: 0, grazed: false });
+          // Esplosione del boss: scoppi, scossa, poi schermata di vittoria
+          const prev = bo.dying || 0;
+          bo.dying = prev + effDt;
+          if (prev === 0) {
+            game.shake = 22;
+            game.bars = [];
+            game.drones = [];
+            game.lasers = [];
+            player.invulnTimer = 10;
+            audio.sfxPowerup();
+          }
+          if (Math.floor(bo.dying / 0.14) !== Math.floor(prev / 0.14)) {
+            spawnBurst(bo.x + (Math.random() - 0.5) * bo.w, bo.y + Math.random() * bo.h, Math.random() < 0.5 ? '#ffd700' : '#ff007f', 20);
+            game.shake = Math.max(game.shake, 10);
+          }
+          if (bo.dying >= 2.8) {
+            game.boss = null;
+            game.score += 1000;
+            endGame(NDI18n.t('go.r.story_win'), true);
+            return;
+          }
+        } else {
+          bo.t += effDt;
+          bo.x = arenaLeft + arenaWidth * 0.5 + Math.sin(bo.t * 0.9) * arenaWidth * 0.3;
+          if (bo.hitFlash > 0) bo.hitFlash -= effDt;
+          bo.shotT -= effDt;
+          if (bo.shotT <= 0) {
+            bo.shotT = bo.hp <= STORY_BOSS_HP / 2 ? 0.8 : 1.3;
+            const bw = 70 * uiScale;
+            game.bars.push({ x: bo.x - bw / 2, y: bo.y + bo.h, w: bw, h: 16 * uiScale, vy: 230, vx: 0, grazed: false });
+          }
         }
       }
     }
@@ -1911,7 +1976,7 @@
         }
       }
       const bo = game.boss;
-      if (bo && !laserBeam.bossHit && bx >= bo.x - bo.w / 2 - beamHalf && bx <= bo.x + bo.w / 2 + beamHalf && bo.y + bo.h < player.y) {
+      if (bo && bo.hp > 0 && !laserBeam.bossHit && bx >= bo.x - bo.w / 2 - beamHalf && bx <= bo.x + bo.w / 2 + beamHalf && bo.y + bo.h < player.y) {
         bo.hp -= 1;
         bo.hitFlash = 0.2;
         laserBeam.bossHit = true;
@@ -2407,7 +2472,11 @@
 
       if (game.boss) {
         const bo = game.boss;
+        const dk = bo.hp <= 0 ? Math.max(0, 1 - (bo.dying || 0) / 2.8) : 1;
+        const jit = bo.hp <= 0 ? (Math.random() - 0.5) * 10 * uiScale : 0;
         ctx.save();
+        ctx.globalAlpha = dk;
+        ctx.translate(jit, jit);
         ctx.shadowBlur = 22 * uiScale;
         ctx.shadowColor = '#ff007f';
         ctx.fillStyle = bo.hitFlash > 0 ? '#ffffff' : '#ff007f';
