@@ -1423,6 +1423,7 @@
     game.runGrazes = 0;
     if (game.runMode === 'timed') { game.time = TIMED_START_TIME; game.level = TIMED_START_LEVEL; }
     game.boss = null;
+    bgSnap();
     game.story = game.runMode === 'story' ? { m: 0, mT: 0, kills: 0 } : null;
     resetBonusCycle();
     game.supernovaBonusTimer = 0;
@@ -1643,6 +1644,7 @@
       }
     }
 
+    bgLerp(dt);
     const newLevel = Math.floor(game.time / 15) + 1;
     if (newLevel > game.level) {
       game.level = newLevel;
@@ -2194,6 +2196,30 @@
     }
   }
 
+  /* ================= SFONDI PER LIVELLO ================= */
+  // Ogni livello cambia sfondo (ciclico). Colori scuri, senza rosso/rosa (nemici), blu (laser) e ciano (HUD).
+  const BG_PALETTES = [
+    { bg: [7, 7, 17],    grid: [0, 243, 255, 0.08] },   // base (livello 1)
+    { bg: [6, 18, 12],   grid: [74, 222, 128, 0.09] },  // verde foresta
+    { bg: [17, 18, 10],  grid: [190, 200, 90, 0.09] },  // oliva
+    { bg: [14, 15, 18],  grid: [200, 205, 215, 0.08] }, // grafite
+    { bg: [19, 13, 5],   grid: [255, 170, 60, 0.08] }   // ambra scuro
+  ];
+  let bgCur = { bg: BG_PALETTES[0].bg.slice(), grid: BG_PALETTES[0].grid.slice() };
+  function bgTargetPalette() {
+    return BG_PALETTES[(Math.max(1, game.level) - 1) % BG_PALETTES.length];
+  }
+  function bgSnap() {
+    const t = bgTargetPalette();
+    bgCur = { bg: t.bg.slice(), grid: t.grid.slice() };
+  }
+  function bgLerp(dt) {
+    const t = bgTargetPalette();
+    const k = Math.min(1, dt * 1.5);
+    for (let i = 0; i < 3; i++) bgCur.bg[i] += (t.bg[i] - bgCur.bg[i]) * k;
+    for (let i = 0; i < 4; i++) bgCur.grid[i] += (t.grid[i] - bgCur.grid[i]) * k;
+  }
+
   /* ================= RENDERING SCALATO SU CANVAS ================= */
   function draw() {
     ctx.save();
@@ -2206,7 +2232,8 @@
     } else if (game.slowMoTimer > 0) {
       ctx.fillStyle = '#0b071c';
     } else {
-      ctx.fillStyle = '#070711';
+      const bgc = bgCur.bg;
+      ctx.fillStyle = 'rgb(' + Math.round(bgc[0]) + ',' + Math.round(bgc[1]) + ',' + Math.round(bgc[2]) + ')';
     }
     ctx.fillRect(0, 0, W, H);
 
@@ -2237,7 +2264,8 @@
     } else if (game.overdriveTimer > 0) {
       ctx.strokeStyle = 'rgba(255, 215, 0, 0.14)';
     } else {
-      ctx.strokeStyle = 'rgba(0, 243, 255, 0.08)';
+      const gc = bgCur.grid;
+      ctx.strokeStyle = 'rgba(' + Math.round(gc[0]) + ',' + Math.round(gc[1]) + ',' + Math.round(gc[2]) + ',' + gc[3].toFixed(3) + ')';
     }
     ctx.lineWidth = 1;
     const step = 48 * uiScale;
