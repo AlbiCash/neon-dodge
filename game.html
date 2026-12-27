@@ -389,6 +389,7 @@
     <div style="display:flex;flex-direction:column;gap:10px;">
       <button class="btn-secondary" id="btn-lang"><span data-i18n="lang.label">Lingua</span>: <span data-i18n="lang.name">Italiano</span></button>
       <button class="btn-secondary" id="btn-hand-mode">&#9995; <span data-i18n="settings.hand_right" data-i18n-html>Destrorso (Dash SX)</span></button>
+      <button class="btn-secondary" id="btn-fx-mode">&#10024; <span>Effetti: Completi</span></button>
       <button class="btn-secondary" id="btn-touch-mode">&#127918; <span data-i18n="settings.touch_direct" data-i18n-html>Controllo tocco: Diretto</span></button>
       <p id="touch-note" style="display:none;font-size:12px;opacity:.85;margin:0 4px;"><span data-i18n="settings.touch_note" data-i18n-html>Con Joystick o Relativo lo scatto si fa solo con il pulsante DASH.</span></p>
       <div id="touch-sens-row" style="display:none;padding:4px 6px 0;">
@@ -1005,6 +1006,9 @@
   resize();
 
   const game = {
+    hitStop: 0,
+    hitFx: 0,
+    rings: [],
     mode: 'menu',
     time: 0,
     score: 0,
@@ -1066,6 +1070,19 @@
   const LASER_CD = 4.0;
   const LASER_DUR = 0.45;
   let laserBeam = null;
+  // Effetti grafici: 'completi' o 'ridotti' (accessibilità: meno glow e scosse)
+  let fxReduced = (() => { try { return JSON.parse(localStorage.getItem('nd_fx_reduced')) === true; } catch (e) { return false; } })();
+  function fxGlow() { return fxReduced ? 0.35 : 1; }
+  function fxShake() { return fxReduced ? 0.3 : 1; }
+  function applyFxUI() {
+    const b = document.getElementById('btn-fx-mode');
+    if (b) b.querySelector('span').textContent = NDI18n.t(fxReduced ? 'settings.fx_reduced' : 'settings.fx_full');
+  }
+  function toggleFxReduced() {
+    fxReduced = !fxReduced;
+    try { localStorage.setItem('nd_fx_reduced', JSON.stringify(fxReduced)); } catch (e) {}
+    applyFxUI();
+  }
   window.addEventListener('keydown', (e) => {
     // Mentre si scrive in un campo di testo (es. nickname) i tasti non sono comandi di gioco
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) return;
@@ -1424,6 +1441,9 @@
     if (game.runMode === 'timed') { game.time = TIMED_START_TIME; game.level = TIMED_START_LEVEL; }
     game.boss = null;
     bgSnap();
+    game.hitStop = 0;
+    game.hitFx = 0;
+    game.rings = [];
     game.story = game.runMode === 'story' ? { m: 0, mT: 0, kills: 0 } : null;
     resetBonusCycle();
     game.supernovaBonusTimer = 0;
@@ -1569,6 +1589,8 @@
       player.shield = false;
       player.invulnTimer = 1.2;
       game.shake = 10;
+      game.hitStop = 0.06;
+      game.hitFx = 0.22;
       audio.sfxShieldBreak();
       addFloatText(player.x, player.y - 26 * uiScale, NDI18n.t('fx.shield_broken'), '#00f3ff');
       spawnBurst(player.x, player.y, '#00f3ff', 22);
@@ -1579,6 +1601,8 @@
       }
       return false;
     }
+    game.hitStop = 0.08;
+    game.hitFx = 0.3;
     endGame(reason);
     return true;
   }
@@ -1588,8 +1612,16 @@
     game.gridOffset = (game.gridOffset + dt * (game.mode === 'playing' ? 140 + difLevel() * 12 : 55)) % (48 * uiScale);
 
     if (game.shake > 0) game.shake = Math.max(0, game.shake - dt * 35);
+    if (game.hitFx > 0) game.hitFx = Math.max(0, game.hitFx - dt);
+    for (let i = game.rings.length - 1; i >= 0; i--) {
+      const rg = game.rings[i];
+      rg.life -= dt;
+      rg.r += dt * 520 * uiScale;
+      if (rg.life <= 0) game.rings.splice(i, 1);
+    }
 
     if (game.mode !== 'playing') return;
+    if (game.hitStop > 0) { game.hitStop -= dt; return; }
 
     const ship = getCurrentShip();
     game.time += dt;
@@ -1649,6 +1681,7 @@
     if (newLevel > game.level) {
       game.level = newLevel;
       addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.25, NDI18n.t('fx.level', {n: game.level}), '#00f3ff');
+      game.rings.push({ x: arenaLeft + arenaWidth * 0.5, y: H * 0.5, r: 12 * uiScale, life: 0.9, max: 0.9, color: '#ffd700' });
     }
 
     if (player.invulnTimer > 0) player.invulnTimer -= dt;
@@ -2224,7 +2257,7 @@
   function draw() {
     ctx.save();
     if (game.shake > 0) {
-      ctx.translate((Math.random() - 0.5) * game.shake, (Math.random() - 0.5) * game.shake);
+      ctx.translate((Math.random() - 0.5) * game.shake * fxShake(), (Math.random() - 0.5) * game.shake * fxShake());
     }
 
     if (game.supernovaBonusTimer > 0) {
@@ -2289,7 +2322,7 @@
 
       const railColor = game.supernovaBonusTimer > 0 ? '#ffd700' : '#00f3ff';
       ctx.save();
-      ctx.shadowBlur = 14;
+      ctx.shadowBlur = fxGlow() * 14;
       ctx.shadowColor = railColor;
       ctx.strokeStyle = game.supernovaBonusTimer > 0 ? 'rgba(255, 215, 0, 0.7)' : 'rgba(0, 243, 255, 0.55)';
       ctx.lineWidth = 2;
@@ -2311,7 +2344,7 @@
       game.shockwaves.forEach(sw => {
         ctx.save();
         ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
-        ctx.shadowBlur = 24 * uiScale;
+        ctx.shadowBlur = fxGlow() * 24 * uiScale;
         ctx.shadowColor = sw.color;
         ctx.strokeStyle = sw.color;
         ctx.lineWidth = sw.width;
@@ -2332,7 +2365,7 @@
           ctx.stroke();
           ctx.setLineDash([]);
         } else {
-          ctx.shadowBlur = 18 * uiScale;
+          ctx.shadowBlur = fxGlow() * 18 * uiScale;
           ctx.shadowColor = '#ff007f';
           ctx.strokeStyle = '#ff007f';
           ctx.lineWidth = 12 * uiScale;
@@ -2344,22 +2377,22 @@
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 4 * uiScale;
           ctx.stroke();
-          ctx.shadowBlur = 0;
+          ctx.shadowBlur = fxGlow() * 0;
         }
       });
 
       game.bars.forEach(b => {
-        ctx.shadowBlur = 14 * uiScale;
+        ctx.shadowBlur = fxGlow() * 14 * uiScale;
         ctx.shadowColor = b.vx !== 0 ? '#a855f7' : '#ff007f';
         ctx.fillStyle = b.vx !== 0 ? '#a855f7' : '#ff007f';
         ctx.fillRect(b.x, b.y, b.w, b.h);
         ctx.fillStyle = 'rgba(255,255,255,0.68)';
         ctx.fillRect(b.x + 3 * uiScale, b.y + 4 * uiScale, Math.max(0, b.w - 6 * uiScale), 4 * uiScale);
-        ctx.shadowBlur = 0;
+        ctx.shadowBlur = fxGlow() * 0;
       });
 
       game.cores.forEach(c => {
-        ctx.shadowBlur = 14 * uiScale;
+        ctx.shadowBlur = fxGlow() * 14 * uiScale;
         ctx.shadowColor = '#ffd700';
         ctx.fillStyle = '#ffd700';
         ctx.beginPath();
@@ -2369,7 +2402,7 @@
         ctx.beginPath();
         ctx.arc(c.x - 2 * uiScale, c.y - 2 * uiScale, 3.6 * uiScale, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.shadowBlur = fxGlow() * 0;
       });
 
       game.letters.forEach(lt => {
@@ -2377,7 +2410,7 @@
         if (lt.life < 1.3 && Math.floor(lt.life * 12) % 2 === 0) {
           ctx.globalAlpha = 0.32;
         }
-        ctx.shadowBlur = 16 * uiScale;
+        ctx.shadowBlur = fxGlow() * 16 * uiScale;
         ctx.shadowColor = '#00f3ff';
         ctx.fillStyle = 'rgba(10, 18, 40, 0.9)';
         ctx.strokeStyle = '#ffd700';
@@ -2414,7 +2447,7 @@
 
         ctx.save();
         ctx.rotate(p.rot);
-        ctx.shadowBlur = 16 * uiScale;
+        ctx.shadowBlur = fxGlow() * 16 * uiScale;
         ctx.shadowColor = col;
         ctx.fillStyle = fillBg;
         ctx.strokeStyle = col;
@@ -2484,7 +2517,7 @@
           ctx.arc(0, 0, dr.r + 5 * uiScale, 0, Math.PI * 2);
           ctx.stroke();
         } else {
-          ctx.shadowBlur = 14 * uiScale;
+          ctx.shadowBlur = fxGlow() * 14 * uiScale;
           ctx.shadowColor = droneCol;
           ctx.fillStyle = droneCol;
           ctx.beginPath();
@@ -2505,11 +2538,11 @@
         ctx.save();
         ctx.globalAlpha = dk;
         ctx.translate(jit, jit);
-        ctx.shadowBlur = 22 * uiScale;
+        ctx.shadowBlur = fxGlow() * 22 * uiScale;
         ctx.shadowColor = '#ff007f';
         ctx.fillStyle = bo.hitFlash > 0 ? '#ffffff' : '#ff007f';
         ctx.fillRect(bo.x - bo.w / 2, bo.y, bo.w, bo.h);
-        ctx.shadowBlur = 0;
+        ctx.shadowBlur = fxGlow() * 0;
         ctx.fillStyle = 'rgba(255,255,255,0.15)';
         ctx.fillRect(bo.x - bo.w / 2, bo.y - 12 * uiScale, bo.w, 5 * uiScale);
         ctx.fillStyle = '#ff007f';
@@ -2520,7 +2553,7 @@
         const la = Math.min(1, laserBeam.timer / LASER_DUR * 2);
         ctx.save();
         ctx.globalAlpha = la;
-        ctx.shadowBlur = 20 * uiScale;
+        ctx.shadowBlur = fxGlow() * 20 * uiScale;
         ctx.shadowColor = '#3d8bff';
         ctx.strokeStyle = '#3d8bff';
         ctx.lineWidth = 7 * uiScale;
@@ -2528,7 +2561,7 @@
         ctx.moveTo(laserBeam.x, player.y);
         ctx.lineTo(laserBeam.x, 0);
         ctx.stroke();
-        ctx.shadowBlur = 0;
+        ctx.shadowBlur = fxGlow() * 0;
         ctx.strokeStyle = '#fff';
         ctx.lineWidth = 2 * uiScale;
         ctx.beginPath();
@@ -2555,7 +2588,7 @@
       if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 18) % 2 === 0) {
         ctx.globalAlpha = 0.55;
       }
-      ctx.shadowBlur = 18 * uiScale;
+      ctx.shadowBlur = fxGlow() * 18 * uiScale;
       ctx.shadowColor = shipColor;
       ctx.strokeStyle = shipColor;
       ctx.fillStyle = 'rgba(10, 15, 30, 0.88)';
@@ -2631,6 +2664,31 @@
     });
     ctx.globalAlpha = 1;
 
+    // Bordo cromatico all'impatto (rosso a sinistra, ciano a destra)
+    if (game.hitFx > 0 && !fxReduced) {
+      const ha = game.hitFx / 0.3;
+      ctx.save();
+      ctx.lineWidth = 5 * uiScale;
+      ctx.globalAlpha = 0.6 * ha;
+      ctx.strokeStyle = '#ff2b5e';
+      ctx.strokeRect(-6 * uiScale * ha, 0, W, H);
+      ctx.strokeStyle = '#00f3ff';
+      ctx.strokeRect(6 * uiScale * ha, 0, W, H);
+      ctx.restore();
+    }
+    // Anelli d'onda (cambio livello)
+    for (const rg of game.rings) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, rg.life / rg.max) * 0.8;
+      ctx.strokeStyle = rg.color;
+      ctx.lineWidth = 3 * uiScale;
+      ctx.shadowBlur = fxGlow() * 14 * uiScale;
+      ctx.shadowColor = rg.color;
+      ctx.beginPath();
+      ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
     ctx.restore();
   }
 
@@ -2719,6 +2777,8 @@
   window.addEventListener('blur', pauseGame);
   document.getElementById('btn-pause').addEventListener('click', pauseGame);
   document.getElementById('btn-hand-mode').addEventListener('click', toggleHandedness);
+  document.getElementById('btn-fx-mode').addEventListener('click', toggleFxReduced);
+  applyFxUI();
   document.getElementById('btn-pause-hand').addEventListener('click', toggleHandedness);
   document.getElementById('btn-pause-menu').addEventListener('click', () => {
     game.mode = 'menu';
@@ -3544,7 +3604,7 @@
   refreshMenuUI();
   updateAccountUI();
   document.getElementById('btn-lang').addEventListener('click', () => NDI18n.next());
-  document.addEventListener('ndlangchange', () => { refreshMenuUI(); updateAccountUI(); });
+  document.addEventListener('ndlangchange', () => { refreshMenuUI(); updateAccountUI(); applyFxUI(); });
   checkRecoveryHash();
   // Arrivo dal sito con ?auth=1: apri direttamente Accedi / Registrati
   const wantAuth = new URLSearchParams(location.search).get('auth') === '1';
