@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.11 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.12 beta</title>
     <link rel="stylesheet" href="game.css">
     <script src="i18n.js"></script>
 </head>
@@ -70,7 +70,7 @@
         <div class="bar-head"><span data-i18n="hud.od_label">Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.11 beta</div>
+      <div class="ver-hud">v0.12 beta</div>
     </div>
     <div class="dash-stack">
       <button id="mobile-laser-btn">LASER</button>
@@ -96,7 +96,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.11 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.12 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i nuclei per attivare l'overdrive. Prendi le lettere bonus. Buona fortuna pilota!</p>
@@ -1450,7 +1450,7 @@
     game.shockwaves = [];
     game.shake = 0;
 
-    game.spawnTimers = { bar: 0.4, core: 1.0, laser: 3.5, drone: 4.5, powerup: 7.0, letter: 2.8 };
+    game.spawnTimers = { bar: 0.4, core: 1.0, laser: 3.5, drone: 4.5, powerup: 7.0, letter: 2.8, sniper: 5.0, swarm: 8.0 };
     game.bars = [];
     game.cores = [];
     game.lasers = [];
@@ -1825,6 +1825,40 @@
       }
     }
 
+    // Cecchino: un raggio che segue il giocatore durante l'avviso, poi si blocca (si può schivare)
+    if (game.level >= 5 && game.time > 4) {
+      game.spawnTimers.sniper -= effDt;
+      if (game.spawnTimers.sniper <= 0) {
+        game.spawnTimers.sniper = Math.max(4.5, 8 - difLevel() * 0.1);
+        const warn = 1.7;
+        game.lasers.push({ horiz: false, pos: player.x, warn, maxWarn: warn, fire: 0.4, grazed: false, tracking: true });
+      }
+    }
+
+    // Sciame: quattro piccoli droni che scendono ondeggiando, senza inseguire
+    if (game.level >= 7 && game.time > 4) {
+      game.spawnTimers.swarm -= effDt;
+      if (game.spawnTimers.swarm <= 0) {
+        game.spawnTimers.swarm = Math.max(7, 11 - difLevel() * 0.12);
+        const cx = arenaLeft + 50 + Math.random() * Math.max(40, arenaWidth - 100);
+        for (let k = 0; k < 4; k++) {
+          const bx = cx + (k - 1.5) * 26 * uiScale;
+          game.drones.push({
+            x: bx,
+            y: -20 * uiScale - k * 16 * uiScale,
+            ghost: 0.4,
+            life: 7,
+            speed: 120 + difLevel() * 2,
+            chaseLeft: 0,
+            elite: false,
+            swarm: true,
+            r: 8 * uiScale,
+            wave: { bx, a: 38 * uiScale, f: 2.2, p: k * 1.1, t: 0 }
+          });
+        }
+      }
+    }
+
     if (game.time > 2.8) {
       game.spawnTimers.drone -= effDt;
       if (game.spawnTimers.drone <= 0) {
@@ -2035,6 +2069,7 @@
       const l = game.lasers[i];
       if (!l) continue;
       if (l.warn > 0) {
+        if (l.tracking && l.warn > 0.5) l.pos = l.horiz ? player.y : player.x;
         l.warn -= effDt;
       } else {
         l.fire -= effDt;
@@ -2062,6 +2097,11 @@
       const dx = player.x - dr.x;
       const dy = player.y - dr.y;
       const dist = Math.hypot(dx, dy);
+      if (dr.wave) {
+        dr.wave.t += effDt;
+        dr.y += dr.speed * effDt;
+        dr.x = dr.wave.bx + Math.sin(dr.wave.t * dr.wave.f + dr.wave.p) * dr.wave.a;
+      }
       // Il drone insegue per un tempo limitato, poi prosegue dritto nella direzione presa
       if (dr.chaseLeft > 0) {
         dr.chaseLeft -= effDt;
@@ -2933,7 +2973,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.11';
+  const GAME_VERSION = 'v0.12';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
