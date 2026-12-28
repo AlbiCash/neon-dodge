@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.12 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.13 beta</title>
     <link rel="stylesheet" href="game.css">
     <script src="i18n.js"></script>
 </head>
@@ -70,7 +70,7 @@
         <div class="bar-head"><span data-i18n="hud.od_label">Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.12 beta</div>
+      <div class="ver-hud">v0.13 beta</div>
     </div>
     <div class="dash-stack">
       <button id="mobile-laser-btn">LASER</button>
@@ -96,7 +96,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.12 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.13 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i nuclei per attivare l'overdrive. Prendi le lettere bonus. Buona fortuna pilota!</p>
@@ -167,6 +167,17 @@
     </div>
     <button class="btn-primary" id="btn-vic-again" data-i18n="go.retry">RIGIOCA</button>
     <button class="btn-secondary" id="btn-vic-menu" style="border-color:rgba(255,255,255,0.2);"><span data-i18n="go.menu">Menu Principale</span></button>
+  </div>
+</div>
+
+<div class="overlay" id="station-overlay" style="display:none;">
+  <div class="card station-card">
+    <div class="title-badge" style="border-color:#ffd700;color:#fff4a3;" data-i18n="st.title">STAZIONE</div>
+    <h2 class="station-sector" id="st-sector"></h2>
+    <div class="station-map" id="st-map"></div>
+    <p class="subtitle"><span data-i18n="st.cores">Nuclei di viaggio</span>: <strong id="st-cores" style="color:var(--gold);">0</strong></p>
+    <div class="station-items" id="st-items"></div>
+    <button class="btn-primary" id="btn-st-go" data-i18n="st.go">PARTI</button>
   </div>
 </div>
 
@@ -608,8 +619,10 @@
 
   /* ================= STATO PERSISTENTE ================= */
   const MODE_IDS = ['classic', 'timed', 'zen', 'story'];
-  const STORY_M1_KILLS = 8;
-  const STORY_M1_SECS = 60;
+  const STORY_M1_KILLS = 6;
+  const STORY_M1_SECS = 45;
+  const STORY_SECTORS = 9;
+  const STORY_POLICY_RATE = 0.3;
   const STORY_BOSS_HP = 6;
   // Personalizzazioni (si sbloccano con i Nuclei, valgono per tutte le navicelle e le modalità)
   let hangarTab = 'ships';
@@ -1211,7 +1224,7 @@
   function triggerLaser() {
     if (game.mode !== 'playing' || player.laserCooldown > 0 || laserBeam) return;
     laserBeam = { x: player.x, timer: LASER_DUR };
-    player.laserCooldown = LASER_CD;
+    player.laserCooldown = LASER_CD * (1 - 0.2 * storyUpg('laser'));
     audio.sfxDash();
     spawnBurst(player.x, player.y, '#3d8bff', 12);
   }
@@ -1444,7 +1457,8 @@
     game.hitStop = 0;
     game.hitFx = 0;
     game.rings = [];
-    game.story = game.runMode === 'story' ? { m: 0, mT: 0, kills: 0 } : null;
+    game.story = game.runMode === 'story' ? { m: 0, mT: 0, kills: 0, sector: 0, route: generateStoryRoute(), upg: { laser: 0, beam: 0, reserve: 0 }, policies: 0 } : null;
+    if (game.story) game.story.m = game.story.route[0];
     resetBonusCycle();
     game.supernovaBonusTimer = 0;
     game.shockwaves = [];
@@ -1512,6 +1526,7 @@
       box.appendChild(e);
     }
   }
+  document.getElementById('btn-st-go').addEventListener('click', closeStation);
   document.getElementById('btn-vic-again').addEventListener('click', () => {
     document.getElementById('victory-overlay').style.display = 'none';
     document.getElementById('btn-retry').click();
@@ -1545,7 +1560,8 @@
     ms.time += runSecs;
     if (finalScore > ms.best) ms.best = finalScore;
     if (game.level > ms.maxLevel) ms.maxLevel = game.level;
-    stateData.cores += game.runCores;
+    const storyPolicies = game.story ? game.story.policies : 0;
+    stateData.cores += (rm === 'story' && !victory) ? Math.floor(game.runCores * STORY_POLICY_RATE * Math.min(2, storyPolicies)) : game.runCores;
     stateData.totalCores += game.runCores;
     stateData.gamesPlayed += 1;
     saveState();
@@ -1572,19 +1588,104 @@
     fbTimer = setTimeout(maybeFeedbackPrompt, 1200);
   }
 
-  function storyNext() {
+  function storyUpg(k) {
+    return (game.runMode === 'story' && game.story) ? game.story.upg[k] : 0;
+  }
+  // Mappa: 9 settori, due stazioni tra il 3 e il 7, il boss sempre all'ultimo
+  function generateStoryRoute() {
+    const route = [];
+    for (let i = 0; i < STORY_SECTORS - 1; i++) route.push(Math.random() < 0.5 ? 0 : 1);
+    const pool = [2, 3, 4, 5, 6];
+    for (let k = 0; k < 2; k++) {
+      const idx = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      route[idx] = 3;
+    }
+    route.push(2);
+    return route;
+  }
+  function storyEnter(idx) {
     const S = game.story;
-    S.m += 1;
+    S.sector = idx;
+    S.m = S.route[idx];
+    S.mT = 0;
+    S.kills = 0;
+    if (S.m === 3) {
+      game.bars = [];
+      game.drones = [];
+      game.lasers = [];
+      openStation();
+      return;
+    }
     if (S.m === 2) {
       game.boss = { x: arenaLeft + arenaWidth * 0.5, y: 120 * uiScale, w: 150 * uiScale, h: 30 * uiScale, hp: STORY_BOSS_HP, maxHp: STORY_BOSS_HP, t: 0, shotT: 1.0, hitFlash: 0 };
     }
     trackPlayer.sync();
-    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.3, NDI18n.t('story.intro', {m: S.m + 1, goal: NDI18n.t('story.m' + S.m)}), '#00f3ff');
+    addFloatText(arenaLeft + arenaWidth * 0.5, H * 0.3, NDI18n.t('story.intro', {m: idx + 1, goal: NDI18n.t('story.m' + S.m)}), '#00f3ff');
+  }
+  function storyNext() {
+    storyEnter(game.story.sector + 1);
+  }
+  function openStation() {
+    game.mode = 'paused';
+    renderStation();
+    document.getElementById('station-overlay').style.display = 'flex';
+  }
+  function closeStation() {
+    document.getElementById('station-overlay').style.display = 'none';
+    game.mode = 'playing';
+    storyNext();
+  }
+  function renderStation() {
+    const S = game.story;
+    document.getElementById('st-cores').textContent = game.runCores;
+    document.getElementById('st-sector').textContent = NDI18n.t('st.sector', {n: S.sector + 1, t: STORY_SECTORS});
+    const map = document.getElementById('st-map');
+    map.innerHTML = '';
+    for (let i = 0; i < STORY_SECTORS; i++) {
+      const t = S.route[i];
+      const n = document.createElement('span');
+      const pos = i < S.sector ? 'st-done' : (i === S.sector ? 'st-now' : '');
+      const kind = t === 3 ? 'st-station' : (t === 2 ? 'st-boss' : '');
+      n.className = 'st-node ' + pos + ' ' + kind;
+      n.textContent = t === 3 ? 'S' : (t === 2 ? 'B' : '•');
+      map.appendChild(n);
+    }
+    const box = document.getElementById('st-items');
+    box.innerHTML = '';
+    const items = [
+      { key: 'st.laser', lvl: S.upg.laser, max: 2, cost: 25 + S.upg.laser * 15, act: () => { S.upg.laser++; } },
+      { key: 'st.beam', lvl: S.upg.beam, max: 2, cost: 20 + S.upg.beam * 15, act: () => { S.upg.beam++; } },
+      { key: 'st.reserve', lvl: S.upg.reserve, max: 2, cost: 35, act: () => { S.upg.reserve++; } },
+      { key: 'st.policy', lvl: S.policies, max: 2, cost: 40, act: () => { S.policies++; } }
+    ];
+    for (const it of items) {
+      const b = document.createElement('button');
+      b.className = 'btn-secondary';
+      const done = it.lvl >= it.max;
+      const can = !done && game.runCores >= it.cost;
+      b.textContent = NDI18n.t(it.key) + ' · ' + it.lvl + '/' + it.max + (done ? '' : ' · ' + it.cost);
+      b.disabled = !can;
+      b.addEventListener('click', () => {
+        if (!can) return;
+        game.runCores -= it.cost;
+        it.act();
+        renderStation();
+      });
+      box.appendChild(b);
+    }
   }
 
   function absorbHit(reason) {
     if (game.runMode === 'zen') return false; // Zen: non si muore
     if (player.invulnTimer > 0 || game.overdriveTimer > 0) return false;
+    if (game.runMode === 'story' && game.story && game.story.upg.reserve > 0) {
+      game.story.upg.reserve -= 1;
+      player.invulnTimer = 1.2;
+      game.shake = 10;
+      spawnBurst(player.x, player.y, '#00f3ff', 18);
+      addFloatText(player.x, player.y - 30 * uiScale, NDI18n.t('st.reserve_used'), '#00f3ff');
+      return false;
+    }
     if (player.shield) {
       player.shield = false;
       player.invulnTimer = 1.2;
@@ -2031,7 +2132,7 @@
       if (laserBeam.timer <= 0) laserBeam = null;
     }
     if (laserBeam) {
-      const beamHalf = 6 * uiScale;
+      const beamHalf = 6 * uiScale * (1 + 0.25 * storyUpg('beam'));
       const bx = laserBeam.x;
       const lShip = getCurrentShip();
       for (let i = game.bars.length - 1; i >= 0; i--) {
@@ -2252,8 +2353,8 @@
       mEl.style.display = '';
       const S = game.story;
       const info = S.m === 0 ? Math.max(0, Math.ceil(STORY_M1_SECS - S.mT)) + 's'
-        : (S.m === 1 ? S.kills + '/' + STORY_M1_KILLS : (game.boss ? 'BOSS ' + Math.max(0, game.boss.hp) + '/' + game.boss.maxHp : ''));
-      mEl.textContent = NDI18n.t('story.hud', {m: S.m + 1, info: info});
+        : (S.m === 1 ? S.kills + '/' + STORY_M1_KILLS : (S.m === 3 ? NDI18n.t('st.title') : (game.boss ? 'BOSS ' + Math.max(0, game.boss.hp) + '/' + game.boss.maxHp : '')));
+      mEl.textContent = NDI18n.t('story.hud', {m: S.sector + 1, info: info});
     }
     else { mEl.style.display = 'none'; }
     const sEl = document.getElementById('hud-streak');
@@ -2973,7 +3074,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.12';
+  const GAME_VERSION = 'v0.13';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
