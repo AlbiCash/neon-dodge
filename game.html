@@ -2583,8 +2583,17 @@
       });
       ctx.globalAlpha = 1;
 
+      // Inclinazione nella direzione del movimento, respiro da fermo e velocità per le fiamme
+      const shipDx = player.x - (player.drawPrevX === undefined ? player.x : player.drawPrevX);
+      player.drawPrevX = player.x;
+      const bankTarget = Math.max(-0.32, Math.min(0.32, shipDx * 0.06));
+      player.bank = (player.bank || 0) + (bankTarget - (player.bank || 0)) * 0.18;
+      const shipT = performance.now() / 1000;
+      const shipHover = Math.sin(shipT * 2.4) * 2.2 * uiScale;
+      const shipSpeed = Math.min(1, Math.abs(shipDx) / 4);
       ctx.save();
-      ctx.translate(player.x, player.y);
+      ctx.translate(player.x, player.y + shipHover);
+      ctx.rotate(player.bank);
       if (player.invulnTimer > 0 && Math.floor(player.invulnTimer * 18) % 2 === 0) {
         ctx.globalAlpha = 0.55;
       }
@@ -2593,6 +2602,28 @@
       ctx.strokeStyle = shipColor;
       ctx.fillStyle = 'rgba(10, 15, 30, 0.88)';
       ctx.lineWidth = 2.6 * uiScale;
+
+      // Fiamme dei motori: più lunghe e luminose quando la navicella accelera
+      {
+        const flick = 0.85 + 0.15 * Math.sin(shipT * 42);
+        const flameLen = (5 + shipSpeed * 13) * flick * uiScale;
+        ctx.save();
+        ctx.globalAlpha = 0.5 + shipSpeed * 0.4;
+        ctx.fillStyle = shipColor;
+        ctx.shadowBlur = fxGlow() * 10 * uiScale;
+        ctx.shadowColor = shipColor;
+        for (const sx of [-7, 7]) {
+          const fx0 = sx * uiScale;
+          const fy0 = 11 * uiScale;
+          ctx.beginPath();
+          ctx.moveTo(fx0 - 2.6 * uiScale, fy0);
+          ctx.lineTo(fx0, fy0 + flameLen);
+          ctx.lineTo(fx0 + 2.6 * uiScale, fy0);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
 
       ctx.beginPath();
       if (ship.id === 'mk2') {
@@ -2619,6 +2650,12 @@
       ctx.closePath();
       ctx.fill();
       ctx.stroke();
+
+      // Abitacolo luminoso (doppio tono con il contorno)
+      ctx.fillStyle = shipColor;
+      ctx.beginPath();
+      ctx.ellipse(0, -6 * uiScale, 3.4 * uiScale, 5.6 * uiScale, 0, 0, Math.PI * 2);
+      ctx.fill();
 
       ctx.fillStyle = '#ffffff';
       ctx.beginPath();
