@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.13 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.14 beta</title>
     <link rel="stylesheet" href="game.css">
     <script src="i18n.js"></script>
 </head>
@@ -70,7 +70,7 @@
         <div class="bar-head"><span data-i18n="hud.od_label">Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.13 beta</div>
+      <div class="ver-hud">v0.14 beta</div>
     </div>
     <div class="dash-stack">
       <button id="mobile-laser-btn">LASER</button>
@@ -96,7 +96,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.13 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.14 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i nuclei per attivare l'overdrive. Prendi le lettere bonus. Buona fortuna pilota!</p>
@@ -177,6 +177,8 @@
     <div class="station-map" id="st-map"></div>
     <p class="subtitle"><span data-i18n="st.cores">Nuclei di viaggio</span>: <strong id="st-cores" style="color:var(--gold);">0</strong></p>
     <div class="station-items" id="st-items"></div>
+    <p class="subtitle" data-i18n="mod.title">MODULI (max 4 equipaggiati)</p>
+    <div class="station-items" id="st-loot"></div>
     <button class="btn-primary" id="btn-st-go" data-i18n="st.go">PARTI</button>
   </div>
 </div>
@@ -623,6 +625,16 @@
   const STORY_M1_SECS = 45;
   const STORY_SECTORS = 9;
   const STORY_POLICY_RATE = 0.3;
+  // Moduli: effetti moltiplicativi, rarità c (comune), r (raro), e (epico)
+  const MODULES = {
+    mot: { r: 'c', fx: { dash: 0.85 } },
+    ric: { r: 'c', fx: { laser: 0.85 } },
+    ott: { r: 'c', fx: { beam: 1.3 } },
+    sco: { r: 'r', fx: { reserve: 1 } },
+    cad: { r: 'r', fx: { laser: 0.9, dash: 0.9 } },
+    ele: { r: 'e', fx: { laser: 0.75, beam: 1.5 } }
+  };
+  const MOD_RARITY_COLOR = { c: '#94a3b8', r: '#3d8bff', e: '#ffd700' };
   const STORY_BOSS_HP = 6;
   // Personalizzazioni (si sbloccano con i Nuclei, valgono per tutte le navicelle e le modalità)
   let hangarTab = 'ships';
@@ -681,7 +693,8 @@
     resetAt: store.get('nd_reset_at', 0),
     modes: normalizeModes(store.get('nd_modes', null)),
     cosOwned: store.get('nd_cos_owned', []),
-    cosEq: normalizeCosEq(store.get('nd_cos_eq', null))
+    cosEq: normalizeCosEq(store.get('nd_cos_eq', null)),
+    vault: store.get('nd_vault', []) || []
   };
 
   function saveState() {
@@ -700,6 +713,7 @@
     store.set('nd_modes', stateData.modes);
     store.set('nd_cos_owned', stateData.cosOwned);
     store.set('nd_cos_eq', stateData.cosEq);
+    store.set('nd_vault', stateData.vault);
   }
 
   function applyHandednessUI() {
@@ -1022,6 +1036,7 @@
     hitStop: 0,
     hitFx: 0,
     rings: [],
+    modDrops: [],
     mode: 'menu',
     time: 0,
     score: 0,
@@ -1224,7 +1239,7 @@
   function triggerLaser() {
     if (game.mode !== 'playing' || player.laserCooldown > 0 || laserBeam) return;
     laserBeam = { x: player.x, timer: LASER_DUR };
-    player.laserCooldown = LASER_CD * (1 - 0.2 * storyUpg('laser'));
+    player.laserCooldown = LASER_CD * (1 - 0.2 * storyUpg('laser')) * storyMod('laser');
     audio.sfxDash();
     spawnBurst(player.x, player.y, '#3d8bff', 12);
   }
@@ -1242,7 +1257,7 @@
     const ship = getCurrentShip();
     player.dashTimer = 0.26 * ship.dashDurMult;
     player.invulnTimer = Math.max(player.invulnTimer, player.dashTimer + 0.06);
-    player.dashCooldown = 2.6 * ship.dashCdMult;
+    player.dashCooldown = 2.6 * ship.dashCdMult * storyMod('dash');
 
     let dx = 0, dy = 0;
     if (keys['ArrowLeft'] || keys['KeyA']) dx -= 1;
@@ -1459,6 +1474,15 @@
     game.rings = [];
     game.story = game.runMode === 'story' ? { m: 0, mT: 0, kills: 0, sector: 0, route: generateStoryRoute(), upg: { laser: 0, beam: 0, reserve: 0 }, policies: 0 } : null;
     if (game.story) game.story.m = game.story.route[0];
+    game.modDrops = [];
+    if (game.story) {
+      game.story.loot = stateData.vault.map(id => ({ uid: Math.random(), id, eq: false }));
+      stateData.vault = [];
+      game.story.loot.slice(0, 4).forEach(it => { it.eq = true; });
+      const resBonus = game.story.loot.filter(it => it.eq).reduce((s, it) => s + (MODULES[it.id].fx.reserve || 0), 0);
+      game.story.upg.reserve = Math.min(2, resBonus);
+      saveState();
+    }
     resetBonusCycle();
     game.supernovaBonusTimer = 0;
     game.shockwaves = [];
@@ -1562,6 +1586,17 @@
     if (game.level > ms.maxLevel) ms.maxLevel = game.level;
     const storyPolicies = game.story ? game.story.policies : 0;
     stateData.cores += (rm === 'story' && !victory) ? Math.floor(game.runCores * STORY_POLICY_RATE * Math.min(2, storyPolicies)) : game.runCores;
+    if (rm === 'story' && game.story) {
+      const L = game.story.loot;
+      if (victory) {
+        stateData.vault = stateData.vault.concat(L.map(it => it.id));
+      } else {
+        const keep = Math.floor(L.length * STORY_POLICY_RATE * Math.min(2, game.story.policies));
+        const shuffled = L.slice().sort(() => Math.random() - 0.5);
+        stateData.vault = stateData.vault.concat(shuffled.slice(0, keep).map(it => it.id));
+      }
+      saveState();
+    }
     stateData.totalCores += game.runCores;
     stateData.gamesPlayed += 1;
     saveState();
@@ -1588,6 +1623,27 @@
     fbTimer = setTimeout(maybeFeedbackPrompt, 1200);
   }
 
+  function storyMod(k) {
+    if (!(game.runMode === 'story' && game.story)) return 1;
+    let m = 1;
+    for (const it of game.story.loot) {
+      if (it.eq && MODULES[it.id].fx[k] !== undefined) m *= MODULES[it.id].fx[k];
+    }
+    return m;
+  }
+  function pickModuleId() {
+    const roll = Math.random();
+    const r = roll < 0.7 ? 'c' : (roll < 0.95 ? 'r' : 'e');
+    const ids = Object.keys(MODULES).filter(k => MODULES[k].r === r);
+    return ids[Math.floor(Math.random() * ids.length)];
+  }
+  function dropModule(x, y) {
+    game.modDrops.push({ x, y, vy: 90 * uiScale, id: pickModuleId(), rot: 0 });
+  }
+  function maybeDrop(x, y, chance) {
+    if (!(game.runMode === 'story' && game.story) || Math.random() > chance) return;
+    dropModule(x, y);
+  }
   function storyUpg(k) {
     return (game.runMode === 'story' && game.story) ? game.story.upg[k] : 0;
   }
@@ -1673,6 +1729,29 @@
       });
       box.appendChild(b);
     }
+    const lootBox = document.getElementById('st-loot');
+    lootBox.innerHTML = '';
+    const eqCount = S.loot.filter(it => it.eq).length;
+    if (!S.loot.length) {
+      const p = document.createElement('p');
+      p.className = 'subtitle';
+      p.textContent = NDI18n.t('mod.none');
+      lootBox.appendChild(p);
+    }
+    for (const it of S.loot) {
+      const b = document.createElement('button');
+      b.className = 'btn-secondary';
+      b.style.borderColor = MOD_RARITY_COLOR[MODULES[it.id].r];
+      const can = it.eq || eqCount < 4;
+      b.textContent = NDI18n.t('mod.' + it.id) + ' · ' + (it.eq ? NDI18n.t('mod.unequip') : NDI18n.t('mod.equip') + ' (' + eqCount + '/4)');
+      b.disabled = !can;
+      b.addEventListener('click', () => {
+        if (!can) return;
+        it.eq = !it.eq;
+        renderStation();
+      });
+      lootBox.appendChild(b);
+    }
   }
 
   function absorbHit(reason) {
@@ -1751,6 +1830,8 @@
             game.drones = [];
             game.lasers = [];
             player.invulnTimer = 10;
+            dropModule(bo.x - 40 * uiScale, bo.y + bo.h + 20 * uiScale);
+            dropModule(bo.x + 40 * uiScale, bo.y + bo.h + 20 * uiScale);
             audio.sfxPowerup();
           }
           if (Math.floor(bo.dying / 0.14) !== Math.floor(prev / 0.14)) {
@@ -2132,7 +2213,7 @@
       if (laserBeam.timer <= 0) laserBeam = null;
     }
     if (laserBeam) {
-      const beamHalf = 6 * uiScale * (1 + 0.25 * storyUpg('beam'));
+      const beamHalf = 6 * uiScale * (1 + 0.25 * storyUpg('beam')) * storyMod('beam');
       const bx = laserBeam.x;
       const lShip = getCurrentShip();
       for (let i = game.bars.length - 1; i >= 0; i--) {
@@ -2143,6 +2224,7 @@
           spawnBurst(bx, b.y + b.h / 2, '#3d8bff', 14);
           game.bars.splice(i, 1);
           if (game.story && game.story.m === 1) game.story.kills += 1;
+          maybeDrop(bx, b.y + b.h / 2, 0.12);
         }
       }
       const bo = game.boss;
@@ -2161,6 +2243,7 @@
           spawnBurst(dr.x, dr.y, '#3d8bff', 16);
           game.drones.splice(i, 1);
           if (game.story && game.story.m === 1) game.story.kills += 1;
+          maybeDrop(dr.x, dr.y, dr.swarm ? 0.2 : 0.15);
         }
       }
     }
@@ -2228,6 +2311,19 @@
       }
     }
 
+    for (let i = game.modDrops.length - 1; i >= 0; i--) {
+      const md = game.modDrops[i];
+      if (!md) continue;
+      md.y += md.vy * dt;
+      md.rot += 2 * dt;
+      if (game.story && Math.hypot(player.x - md.x, player.y - md.y) < player.visualRadius + 14 * uiScale) {
+        game.story.loot.push({ uid: Math.random(), id: md.id, eq: false });
+        addFloatText(md.x, md.y - 20 * uiScale, NDI18n.t('mod.got', {n: NDI18n.t('mod.' + md.id)}), MOD_RARITY_COLOR[MODULES[md.id].r]);
+        game.modDrops.splice(i, 1);
+        continue;
+      }
+      if (md.y > H + 30 * uiScale) game.modDrops.splice(i, 1);
+    }
     for (let i = game.powerups.length - 1; i >= 0; i--) {
       const p = game.powerups[i];
       if (!p) continue;
@@ -2672,6 +2768,24 @@
         ctx.restore();
       });
 
+      for (const md of game.modDrops) {
+        const col = MOD_RARITY_COLOR[MODULES[md.id].r];
+        ctx.save();
+        ctx.translate(md.x, md.y);
+        ctx.rotate(md.rot);
+        ctx.shadowBlur = fxGlow() * 12 * uiScale;
+        ctx.shadowColor = col;
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2 * uiScale;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+        const ms = 9 * uiScale;
+        ctx.beginPath();
+        ctx.moveTo(0, -ms); ctx.lineTo(ms, 0); ctx.lineTo(0, ms); ctx.lineTo(-ms, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
       if (game.boss) {
         const bo = game.boss;
         const dk = bo.hp <= 0 ? Math.max(0, 1 - (bo.dying || 0) / 2.8) : 1;
@@ -3074,7 +3188,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.13';
+  const GAME_VERSION = 'v0.14';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3400,6 +3514,7 @@
     stateData.totalGrazes = 0;
     stateData.modes = normalizeModes(null);
     stateData.cosOwned = [];
+    stateData.vault = [];
     stateData.cosEq = normalizeCosEq(null);
     stateData.supernovaCompletions = 0;
     stateData.unlocked = ['mk1'];
