@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.15 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.16 beta</title>
     <link rel="stylesheet" href="game.css">
     <script src="i18n.js"></script>
 </head>
@@ -70,7 +70,7 @@
         <div class="bar-head"><span data-i18n="hud.od_label">Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.15 beta</div>
+      <div class="ver-hud">v0.16 beta</div>
     </div>
     <div class="dash-stack">
       <button id="mobile-laser-btn">LASER</button>
@@ -96,7 +96,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.15 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.16 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i nuclei per attivare l'overdrive. Prendi le lettere bonus. Buona fortuna pilota!</p>
@@ -2592,14 +2592,32 @@
 
       game.lasers.forEach(l => {
         if (l.warn > 0) {
-          ctx.strokeStyle = 'rgba(255, 0, 127, 0.5)';
+          const prog = 1 - l.warn / l.maxWarn;
+          const blink = l.warn < 0.5 && Math.floor(l.warn * 14) % 2 === 0;
+          ctx.save();
+          ctx.globalAlpha = blink ? 0.35 : 0.35 + 0.4 * prog;
+          ctx.strokeStyle = '#ff007f';
           ctx.setLineDash([8 * uiScale, 8 * uiScale]);
-          ctx.lineWidth = 2 * uiScale;
+          ctx.lineWidth = (1.5 + 1.5 * prog) * uiScale;
           ctx.beginPath();
           if (l.horiz) { ctx.moveTo(arenaLeft, l.pos); ctx.lineTo(arenaRight, l.pos); }
           else { ctx.moveTo(l.pos, 0); ctx.lineTo(l.pos, H); }
           ctx.stroke();
           ctx.setLineDash([]);
+          // emettitori ai bordi che si caricano fino allo sparo
+          const ends = l.horiz ? [[arenaLeft, l.pos], [arenaRight, l.pos]] : [[l.pos, 0], [l.pos, H]];
+          const rad = (2.5 + 5 * prog) * uiScale;
+          ends.forEach(([ex, ey]) => {
+            ctx.globalAlpha = blink ? 0.4 : 0.9;
+            ctx.shadowBlur = fxGlow() * 16 * uiScale;
+            ctx.shadowColor = '#ff007f';
+            ctx.fillStyle = '#ff007f';
+            ctx.beginPath(); ctx.arc(ex, ey, rad, 0, Math.PI * 2); ctx.fill();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(ex, ey, rad * 0.4, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.restore();
         } else {
           ctx.shadowBlur = fxGlow() * 18 * uiScale;
           ctx.shadowColor = '#ff007f';
@@ -2618,13 +2636,48 @@
       });
 
       game.bars.forEach(b => {
+        const moving = b.vx !== 0;
+        const base = moving ? '#a855f7' : '#ff007f';
+        const dark = moving ? '#1e0a38' : '#33031a';
+        ctx.save();
         ctx.shadowBlur = fxGlow() * 14 * uiScale;
-        ctx.shadowColor = b.vx !== 0 ? '#a855f7' : '#ff007f';
-        ctx.fillStyle = b.vx !== 0 ? '#a855f7' : '#ff007f';
+        ctx.shadowColor = base;
+        const grad = ctx.createLinearGradient(0, b.y, 0, b.y + b.h);
+        grad.addColorStop(0, base);
+        grad.addColorStop(1, dark);
+        ctx.fillStyle = grad;
         ctx.fillRect(b.x, b.y, b.w, b.h);
-        ctx.fillStyle = 'rgba(255,255,255,0.68)';
-        ctx.fillRect(b.x + 3 * uiScale, b.y + 4 * uiScale, Math.max(0, b.w - 6 * uiScale), 4 * uiScale);
-        ctx.shadowBlur = fxGlow() * 0;
+        ctx.shadowBlur = 0;
+        // strisce diagonali di avvertimento per le barre mobili
+        if (moving) {
+          ctx.save();
+          ctx.beginPath(); ctx.rect(b.x, b.y, b.w, b.h); ctx.clip();
+          ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+          ctx.lineWidth = 5 * uiScale;
+          for (let sx = b.x - b.h; sx < b.x + b.w; sx += 14 * uiScale) {
+            ctx.beginPath();
+            ctx.moveTo(sx, b.y + b.h);
+            ctx.lineTo(sx + b.h, b.y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        // bordo luminoso
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 1.5 * uiScale;
+        ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1);
+        // scanline in alto
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.fillRect(b.x + 3 * uiScale, b.y + 3 * uiScale, Math.max(0, b.w - 6 * uiScale), 3 * uiScale);
+        // bulloni agli angoli, solo se la barra è abbastanza alta
+        if (b.h > 14 * uiScale && b.w > 20 * uiScale) {
+          ctx.fillStyle = 'rgba(0,0,0,0.55)';
+          const o = 5 * uiScale, rv = 1.6 * uiScale;
+          [[b.x + o, b.y + b.h - o], [b.x + b.w - o, b.y + b.h - o]].forEach(([cx, cy]) => {
+            ctx.beginPath(); ctx.arc(cx, cy, rv, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+        ctx.restore();
       });
 
       game.cores.forEach(c => {
@@ -2744,25 +2797,78 @@
         ctx.save();
         ctx.translate(dr.x, dr.y);
         const droneCol = dr.elite ? '#a855f7' : '#ff3b30';
+        const droneHi = dr.elite ? '#f3e8ff' : '#ffe0d8';
+        const dark = dr.elite ? '#1c0830' : '#240606';
+        const r = dr.r;
         if (dr.ghost > 0) {
           ctx.globalAlpha = 0.45;
           ctx.strokeStyle = droneCol;
           ctx.lineWidth = 2 * uiScale;
           ctx.setLineDash([4 * uiScale, 4 * uiScale]);
           ctx.beginPath();
-          ctx.arc(0, 0, dr.r + 5 * uiScale, 0, Math.PI * 2);
+          ctx.arc(0, 0, r + 5 * uiScale, 0, Math.PI * 2);
           ctx.stroke();
         } else {
+          // scia: tre copie sfumate che seguono la discesa
+          for (let i = 3; i >= 1; i--) {
+            ctx.globalAlpha = 0.18 / i;
+            ctx.fillStyle = droneCol;
+            const sr = r * (1 - 0.18 * i);
+            const sy = -i * 7 * uiScale;
+            ctx.beginPath();
+            ctx.moveTo(0, sy - sr); ctx.lineTo(sr, sy); ctx.lineTo(0, sy + sr); ctx.lineTo(-sr, sy);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          // alone: due ali a freccia
           ctx.shadowBlur = fxGlow() * 14 * uiScale;
           ctx.shadowColor = droneCol;
-          ctx.fillStyle = droneCol;
+          ctx.fillStyle = dark;
+          ctx.strokeStyle = droneCol;
+          ctx.lineWidth = 2 * uiScale;
+          ctx.lineJoin = 'round';
           ctx.beginPath();
-          ctx.moveTo(0, -dr.r);
-          ctx.lineTo(dr.r, 0);
-          ctx.lineTo(0, dr.r);
-          ctx.lineTo(-dr.r, 0);
+          ctx.moveTo(0, -r * 0.95);
+          ctx.lineTo(r * 1.1, r * 0.38);
+          ctx.lineTo(r * 0.38, r * 0.14);
+          ctx.lineTo(0, r * 0.72);
+          ctx.lineTo(-r * 0.38, r * 0.14);
+          ctx.lineTo(-r * 1.1, r * 0.38);
           ctx.closePath();
           ctx.fill();
+          ctx.stroke();
+          // nucleo scuro con occhio che guarda il giocatore
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+          ctx.fillStyle = dark;
+          ctx.fill();
+          ctx.strokeStyle = droneHi;
+          ctx.lineWidth = 1.2 * uiScale;
+          ctx.stroke();
+          const dx = player.x - dr.x, dy = player.y - dr.y;
+          const dl = Math.hypot(dx, dy) || 1;
+          const ex = (dx / dl) * r * 0.12, ey = (dy / dl) * r * 0.12;
+          ctx.fillStyle = droneHi;
+          ctx.shadowBlur = fxGlow() * 8 * uiScale;
+          ctx.shadowColor = droneCol;
+          ctx.beginPath();
+          ctx.arc(ex, ey, r * 0.17, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          // elite: anello tratteggiato rotante
+          if (dr.elite) {
+            ctx.save();
+            ctx.rotate(game.time * 2.2);
+            ctx.strokeStyle = droneCol;
+            ctx.lineWidth = 1.6 * uiScale;
+            ctx.setLineDash([5 * uiScale, 4 * uiScale]);
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 1.45, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
         }
         ctx.restore();
       });
@@ -3188,7 +3294,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.15';
+  const GAME_VERSION = 'v0.16';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
