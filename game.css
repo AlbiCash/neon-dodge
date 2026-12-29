@@ -875,3 +875,14 @@
 .station-items { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 14px; }
 .station-items button:disabled { opacity: 0.4; cursor: not-allowed; }
 
+
+/* ---- Scheda STORIA evidenziata nel menu ---- */
+.mode-card-story { position: relative; border-color: #ff007f; background: linear-gradient(160deg, rgba(255, 0, 127, 0.16), rgba(0, 243, 255, 0.08)); animation: storyPulse 2.4s ease-in-out infinite; }
+.mode-card-story .mc-name { color: #ffd6ea; text-shadow: 0 0 10px rgba(255, 0, 127, 0.8); }
+.mode-card-story .mc-rec { color: #00f3ff; }
+.mode-card-story .mc-badge { position: absolute; top: -8px; right: 8px; font-size: 10px; font-weight: 900; letter-spacing: 1px; padding: 2px 7px; border-radius: 999px; background: #ff007f; color: #fff; box-shadow: 0 0 10px rgba(255, 0, 127, 0.7); }
+@keyframes storyPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 127, 0.35); }
+  50% { box-shadow: 0 0 22px rgba(255, 0, 127, 0.75); }
+}
+@media (prefers-reduced-motion: reduce) { .mode-card-story { animation: none; } }

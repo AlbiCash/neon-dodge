@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>NEON DODGE // OVERDRIVE v0.14 beta</title>
+<title>NEON DODGE // OVERDRIVE v0.15 beta</title>
     <link rel="stylesheet" href="game.css">
     <script src="i18n.js"></script>
 </head>
@@ -70,7 +70,7 @@
         <div class="bar-head"><span data-i18n="hud.od_label">Overdrive (x12)</span><span id="od-txt">0%</span></div>
         <div class="bar-track"><div class="bar-fill" id="od-bar"></div></div>
       </div>
-      <div class="ver-hud">v0.14 beta</div>
+      <div class="ver-hud">v0.15 beta</div>
     </div>
     <div class="dash-stack">
       <button id="mobile-laser-btn">LASER</button>
@@ -96,7 +96,7 @@
 <div class="overlay" id="menu-overlay">
   <div class="card">
     <div class="title-badge">
-      Overdrive Edition <span class="ver-pill">v0.14 beta</span>
+      Overdrive Edition <span class="ver-pill">v0.15 beta</span>
     </div>
     <h1>NEON DODGE</h1>
     <p class="subtitle" id="menu-subtitle" data-i18n="menu.subtitle">Schiva laser, barriere e droni. Raccogli i nuclei per attivare l'overdrive. Prendi le lettere bonus. Buona fortuna pilota!</p>
@@ -108,7 +108,7 @@
     <div class="mode-cards" id="mode-row">
       <button class="mode-card" data-mode="classic"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
       <button class="mode-card" data-mode="timed"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
-      <button class="mode-card" data-mode="story"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
+      <button class="mode-card mode-card-story" data-mode="story"><span class="mc-badge" data-i18n="mode.badge">NUOVA</span><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
       <button class="mode-card" data-mode="zen" style="display:none;"><span class="mc-name"></span><span class="mc-desc"></span><span class="mc-rec"></span></button>
     </div>
     <button class="btn-primary" id="btn-start" data-i18n="menu.play">GIOCA</button>
@@ -798,8 +798,8 @@
     },
     // Sceglie e avvia la traccia giusta per la modalità e il livello attuali
     wantFor() {
-      if (game.runMode !== 'story' || !game.story) return null;
-      return STORY_TRACKS[Math.min(game.story.m, STORY_TRACKS.length - 1)];
+      // Tutte le modalità, storia compresa, usano la musica generata: nessuna traccia MP3
+      return null;
     },
     sync() {
       const want = this.wantFor();
@@ -894,7 +894,6 @@
     startMusic() {
       this.init();
       if (this.timer) clearInterval(this.timer);
-      if (game.runMode === 'story') { trackPlayer.sync(); return; }
 
       const mainBass = [55, 55, 65.41, 65.41, 49, 49, 73.42, 65.41];
       const mainLead = [220, 0, 261.63, 329.63, 293.66, 0, 246.94, 196];
@@ -3000,7 +2999,8 @@
       const id = c.dataset.mode;
       c.querySelector('.mc-name').textContent = NDI18n.t('mode.' + id);
       c.querySelector('.mc-desc').textContent = NDI18n.t('mode.short.' + id);
-      c.querySelector('.mc-rec').textContent = NDI18n.t('mode.record', {n: stateData.modes[id].best.toLocaleString(NDI18n.locale)});
+      const best = stateData.modes[id].best;
+      c.querySelector('.mc-rec').textContent = (id === 'story' && !best) ? NDI18n.t('mode.story_new') : NDI18n.t('mode.record', {n: best.toLocaleString(NDI18n.locale)});
       c.classList.toggle('active', id === selectedMode);
     });
     document.querySelectorAll('#lb-mode-row .mode-btn').forEach(b => {
@@ -3188,7 +3188,7 @@
   /* ---------- CLASSIFICA ONLINE (Supabase) ---------- */
   const SB_URL = 'https://ligydjbefnuzdcobyqqd.supabase.co';
   const SB_KEY = 'sb_publishable_C_ItoYFnNgTrRQEtsH9ZrQ_SRDQi0Et';
-  const GAME_VERSION = 'v0.14';
+  const GAME_VERSION = 'v0.15';
   let lastRun = null;
 
   const esc = (v) => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
